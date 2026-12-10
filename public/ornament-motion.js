@@ -68,13 +68,15 @@ const fragmentSource = `
     sampleAt = swayTassel(p, sampleAt, u_garland.y, u_tassels.x, 2.92);
     sampleAt = swayBell(p, sampleAt, u_leftBell, .52, 1.77);
     sampleAt = swayBell(p, sampleAt, u_rightBell, 2.82, 1.53);
-    vec3 shifted = texture2D(u_image, vec2(sampleAt.x, sampleAt.y / u_aspect)).rgb;
-    gl_FragColor = vec4(shifted, 1.0 - smoothstep(.955, 1.0, v_uv.y));
+    // Settle back onto the original pixels before the cropped canvas ends.
+    float edge = smoothstep(.94, .99, v_uv.y);
+    vec2 shifted = vec2(sampleAt.x, sampleAt.y / u_aspect);
+    gl_FragColor = vec4(texture2D(u_image, mix(shifted, v_uv, edge)).rgb, 1.0);
   }
 `;
 
 function makeRenderer(canvas) {
-  const gl = canvas.getContext('webgl', {alpha:true, antialias:false, depth:false, stencil:false, premultipliedAlpha:false});
+  const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:false, stencil:false});
   if (!gl) return null;
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
@@ -108,9 +110,8 @@ function makeRenderer(canvas) {
   const cropContext = crop.getContext('2d', {alpha:false});
   return {
     prepare({source, rows, width, height, foliage, bells, drapes, hanging}) {
-      const ratio = Math.min(1, 2200 / source.width);
-      canvas.width = crop.width = Math.max(1, Math.round(source.width * ratio));
-      canvas.height = crop.height = Math.max(1, Math.round(rows * ratio));
+      canvas.width = crop.width = source.width;
+      canvas.height = crop.height = rows;
       cropContext.drawImage(source, 0, 0, source.width, rows, 0, 0, crop.width, crop.height);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, crop);
