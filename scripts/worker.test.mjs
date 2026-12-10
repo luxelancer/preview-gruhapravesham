@@ -1,5 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { event } from '../event-config.js';
+import { venue } from '../public/location-config.js';
 import worker from '../worker/index.js';
 
 test('Worker serves the invitation', async () => {
@@ -11,4 +14,22 @@ test('Worker serves the invitation', async () => {
 test('Worker rejects requests to the retired RSVP endpoint', async () => {
   const request = new Request('https://example.test/api/rsvp', { method: 'POST' });
   assert.equal((await worker.fetch(request, {})).status, 404);
+});
+
+test('Save the Date links to Google Calendar with the event prefilled', async () => {
+  const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  const [, href] = html.match(/class="muhurtham-calendar" href="([^"]+)"/);
+  const link = new URL(href.replaceAll('&amp;', '&'));
+  const fields = link.searchParams;
+  const times = [event.ceremonies.housewarming, event.calendarEndsAt].map(time =>
+    new Date(`${event.date}T${time}:00+05:30`).toISOString().replace(/[-:]/g, '').replace('.000', ''));
+
+  assert.equal(link.origin + link.pathname, 'https://calendar.google.com/calendar/render');
+  assert.equal(fields.get('action'), 'TEMPLATE');
+  assert.equal(fields.get('text'), "Yagna & Manasa's Gruhapravesham");
+  assert.equal(fields.get('dates'), times.join('/'));
+  assert.equal(fields.get('stz'), 'Asia/Kolkata');
+  assert.equal(fields.get('etz'), 'Asia/Kolkata');
+  assert.equal(fields.get('location'), venue.address);
+  assert.ok(fields.get('details').split('\n').includes(venue.mapsUrl));
 });

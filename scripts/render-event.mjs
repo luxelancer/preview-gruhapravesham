@@ -60,7 +60,8 @@ function calendarUrl() {
     times(lunch).en + ' — Lunch',
     note, maps, event.siteUrl && new URL(event.siteUrl).href,
   ].filter(Boolean).join('\n');
-  const url = new URL('https://calendar.google.com/calendar/r/eventedit');
+  // The render entry point preserves template fields when opened from mobile.
+  const url = new URL('https://calendar.google.com/calendar/render');
   url.search = new URLSearchParams({
     action: 'TEMPLATE',
     text: "Yagna & Manasa's Gruhapravesham",
