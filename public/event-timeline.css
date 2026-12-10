@@ -88,7 +88,8 @@
  letter-spacing:-.028em;min-height:0;text-wrap:balance;
 }
 .timeline-copy p{margin:0 0 .46rem;color:var(--timeline-ink);text-transform:none;font:400 clamp(.93rem,1.15vw,1.04rem)/1.4 var(--font-utility);letter-spacing:0}
-:root[lang=en] .timeline-copy > h3 + p{text-transform:uppercase;letter-spacing:.045em}
+:root[lang=en] .timeline-copy > h3 + p{font-weight:500;text-transform:uppercase;letter-spacing:.045em}
+:root[lang=en] .timeline .timeline-copy > time{-webkit-text-stroke:.014em currentColor;paint-order:stroke fill}
 .timeline .timeline-event .timeline-lotus{margin-top:auto;width:2.32rem;height:1.55rem;display:block;color:#a76523;opacity:1}
 @media (max-width:42rem){
  .timeline.schedule{--seal:4.38rem;padding-inline:1.28rem;padding-top:clamp(6.5rem,19vw,8.1rem)}

@@ -19,14 +19,20 @@ function times(time) {
 }
 
 function renderPage(html) {
-  const longDate = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+  const calendarDate = { day: 'numeric', month: 'long', year: 'numeric' };
+  const weekday = { weekday: 'long' };
+  const longDate = { ...weekday, ...calendarDate };
   const shortDate = { day: 'numeric', month: 'long' };
   const enDate = format('en-GB', longDate);
   const teDate = format('te-IN', longDate);
   const ceremony = times(event.ceremonies.housewarming);
   return html
     .replace(/(<meta name="description" content=")[^"]+"/, '$1A housewarming invitation. ' + enDate + '."')
-    .replace(/<time data-event="(\w+)"[^>]*>[^<]*<\/time>/g, (_, key) => {
+    .replace(/<time data-event="([\w-]+)"[^>]*>[\s\S]*?<\/time>/g, (_, key) => {
+      if (key === 'hero-date') {
+        const label = options => `<span data-te="${format('te-IN', options)}">${format('en-GB', options)}</span>`;
+        return `<time data-event="${key}" datetime="${event.date}">${label(weekday)} ${label(calendarDate)}</time>`;
+      }
       const time = event.ceremonies[key];
       const isDate = key === 'date';
       if (!isDate && !time) throw new Error('Unknown ceremony ' + key);

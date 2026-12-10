@@ -123,7 +123,13 @@
  font:400 clamp(1.18rem,3.25vw,2.05rem)/1.18 var(--font-title);
  letter-spacing:.085em;overflow-wrap:anywhere;
 }
-.hero-home-name > span{flex-shrink:0;max-inline-size:calc(100% - 1.8rem)}
+.hero-home-name > span{
+ flex-shrink:0;max-inline-size:calc(100% - 1.8rem);
+ padding:.08em .55em .12em;
+ border:1px solid #b77b376e;border-radius:.45em;
+ background:linear-gradient(135deg,#fff4d6,#f2cf8e);
+ box-shadow:inset 0 1px #fff8e6,0 2px 6px #74401a1f;
+}
 .hero-home-name::before,.hero-home-name::after{
  content:"";inline-size:clamp(.55rem,3.8vw,2.5rem);block-size:1px;
  background:linear-gradient(90deg,transparent,#a56520);
@@ -165,14 +171,17 @@
  position:relative;left:50%;transform:translateX(-50%);
  padding:.4em 1.1em .42em;
  border:1px solid #cc9651;
- border-radius:999px;
+ border-radius:1.15rem;
  color:#fff0cf;
  background:#681823;
  box-shadow:inset 0 0 0 1px #fff1b22f,0 3px 9px #692c2526;
  line-height:1.25;
  text-wrap:balance;overflow-wrap:anywhere;
 }
+.welcome .date time > span{display:block}
+.welcome .date time > span:first-child{font-size:.86em;color:#f2ce91}
 :root[lang=en] .welcome .welcome-copy .date time {letter-spacing:.055em}
+:root[lang=en] .welcome .date time > span:first-child{letter-spacing:.11em}
 @media(max-height:30rem) and (min-aspect-ratio:901/1000) {
  .welcome .welcome-copy .date,:root[lang=te] .welcome .welcome-copy .date {margin-top:.55rem}
  .welcome .welcome-copy .date time {padding-block:.29em}
