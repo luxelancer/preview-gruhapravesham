@@ -50,6 +50,7 @@
 <link rel="stylesheet" href="countdown-plaque.css">
 <link rel="stylesheet" href="invitation-flow.css">
 <link rel="stylesheet" href="entrance-music.css">
+<link rel="stylesheet" href="falling-petals.css">
 <script src="location.js" type="module"></script>
 <script src="language.js" defer></script>
 <script src="invite.js" defer></script>
@@ -57,6 +58,7 @@
 <script src="hero-sway.js" defer></script>
 <script src="timeline-frame.js" defer></script>
 <script src="footer-muggulu.js" defer></script>
+<script src="falling-petals.js" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -77,11 +79,31 @@
  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.4V6.5l9-2v10.9M10 17.4c0 1.1-1.3 2.2-2.9 2.5-1.6.3-2.9-.4-2.9-1.5s1.3-2.2 2.9-2.5c1.6-.3 2.9.4 2.9 1.5Zm9-2c0 1.1-1.3 2.2-2.9 2.5-1.6.3-2.9-.4-2.9-1.5s1.3-2.2 2.9-2.5c1.6-.3 2.9.4 2.9 1.5Z"/></svg>
  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></svg>
 </button>
+<button class="petal-toggle" type="button" aria-label="Falling petals" data-te-label="రాలే పూల రేకులు" aria-pressed="true" hidden>
+ <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 21C4 18 4 11 6 4c7 1 12 5 12 10 0 3-2 6-6 7Zm0 0c1-4 0-7-2-10"/>
+  <path class="petal-toggle-slash" d="M4 20 20 4"/>
+ </svg>
+</button>
 <div class="language-switch" role="group" aria-label="Invitation language" data-te-label="ఆహ్వాన భాష" hidden>
  <button type="button" data-language="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
  <button type="button" data-language="te" lang="te" aria-label="తెలుగు" aria-pressed="false">తె</button>
 </div>
 </header>
+<div class="falling-petals" aria-hidden="true" hidden>
+ <i style="--x:5%;--drift:30px;--size:12px;--fall:12s;--delay:-3s"></i>
+ <i style="--x:16%;--drift:-34px;--size:10px;--fall:15s;--delay:-10s"></i>
+ <i style="--x:29%;--drift:46px;--size:9px;--fall:13s;--delay:-5s"></i>
+ <i style="--x:47%;--drift:-25px;--size:7px;--fall:16s;--delay:-13s"></i>
+ <i style="--x:66%;--drift:33px;--size:8px;--fall:14s;--delay:-8s"></i>
+ <i style="--x:77%;--drift:-46px;--size:13px;--fall:12s;--delay:-1s"></i>
+ <i style="--x:89%;--drift:24px;--size:11px;--fall:15s;--delay:-7s"></i>
+ <i style="--x:96%;--drift:-32px;--size:9px;--fall:13s;--delay:-11s"></i>
+ <i style="--x:11%;--drift:58px;--size:14px;--fall:16s;--delay:-9s"></i>
+ <i style="--x:22%;--drift:-52px;--size:13px;--fall:14s;--delay:-12s"></i>
+ <i style="--x:58%;--drift:44px;--size:8px;--fall:17s;--delay:-3s"></i>
+ <i style="--x:84%;--drift:-44px;--size:14px;--fall:13s;--delay:-6s"></i>
+</div>
 <section class="gate" id="entrance" aria-label="Invitation entrance" data-te-label="ఆహ్వాన ప్రవేశం">
  <div class="gate-ambient" aria-hidden="true"></div>
  <div class="gate-frame">
