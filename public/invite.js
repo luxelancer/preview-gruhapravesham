@@ -58,7 +58,6 @@
     gate.classList.remove('is-opening');
     gate.removeAttribute('style');
     main.classList.remove('synced-arrival');
-    main.removeAttribute('style');
     main.inert = false;
     root.classList.remove('at-entrance');
     window.scrollTo({top:0,left:0,behavior:'instant'});
@@ -108,9 +107,6 @@
     gate.style.setProperty('--walk-progress',smooth(980,entranceDuration,ms).toFixed(4));
     gate.style.setProperty('--threshold-opacity',(1-smooth(2400,entranceDuration,ms)).toFixed(4));
     gate.style.setProperty('--aperture-shadow',(1-smooth(780,3020,ms)).toFixed(4));
-    main.style.setProperty('--intro-progress',smooth(1970,2870,ms).toFixed(4));
-    main.style.setProperty('--name-progress',smooth(2150,3270,ms).toFixed(4));
-    main.style.setProperty('--details-progress',smooth(2570,3670,ms).toFixed(4));
   }
   function startVisual() {
     visualEpoch = performance.now();

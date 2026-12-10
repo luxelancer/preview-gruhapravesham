@@ -34,9 +34,7 @@ function renderPage(html) {
       return `<time data-event="${key}" datetime="${isDate ? event.date : localStart(time)}" data-te="${te}${isDate ? '' : ' గంటలకు'}">${en}</time>`;
     })
     .replace(/<p id="count-text"[^>]*>[^<]*<\/p>/,
-      `<p id="count-text" data-te="${format('te-IN', shortDate)} · ${ceremony.te} (భారత కాలమానం)">${format('en-GB', shortDate)} · ${ceremony.en} IST</p>`)
-    .replace(/data-closes-at="[^"]*"/,
-      `data-closes-at="${event.rsvpClosesAt}"`);
+      `<p id="count-text" data-te="${format('te-IN', shortDate)} · ${ceremony.te} (భారత కాలమానం)">${format('en-GB', shortDate)} · ${ceremony.en} IST</p>`);
 }
 
 const calendarText = text => text.replaceAll('\\', '\\\\').replace(/\r\n?|\n/g, '\\n').replace(/[,;]/g, '\\$&');

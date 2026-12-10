@@ -110,7 +110,7 @@
  padding-inline:.18em;
 }
 :root[lang=te] .hero-title-en,.hero-title-te{display:none}
-:root[lang=te] .hero-title-te{display:inline}
+:root[lang=te] .hero-title-te{display:inline-block}
 @media(max-height:30rem) and (orientation:landscape){
  .hero-title-en{margin-block:.12rem .2rem;font-size:min(calc(.65rem + 6vw),calc(.45rem + 8.5svh))}
 }
@@ -166,9 +166,6 @@
  opacity:1;transition:opacity .5s ease,background .2s ease;
 }
 .at-entrance .welcome .hero-scroll-cue{visibility:hidden;pointer-events:none}
-.at-entrance .synced-arrival .welcome .hero-scroll-cue{
- visibility:visible;opacity:var(--details-progress,0);transition:none;
-}
 .welcome .hero-scroll-cue svg{
  inline-size:1.48rem;block-size:1.48rem;fill:none;stroke:currentColor;
  stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55;pointer-events:none;
@@ -178,6 +175,9 @@
 .welcome .hero-scroll-cue:active{background:#623022}
 @media(hover:hover){.welcome .hero-scroll-cue:hover{background:#623022}}
 @media(prefers-reduced-motion:no-preference){
+ .at-entrance .synced-arrival .welcome .hero-scroll-cue{
+  visibility:visible;animation:threshold-type-in .65s 2.9s both;
+ }
  :root:not(.at-entrance) .hero-scroll-cue svg{animation:hero-cue-drift 2.65s cubic-bezier(.4,0,.35,1) .4s 4}
  .welcome .hero-scroll-cue:is(:hover,:focus-visible) svg{animation-play-state:paused}
  @keyframes hero-cue-drift{

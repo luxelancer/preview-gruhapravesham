@@ -46,13 +46,11 @@
 <link rel="stylesheet" href="hero-layout.css">
 <link rel="stylesheet" href="footer-muggulu.css">
 <link rel="stylesheet" href="telugu-reading.css">
-<link rel="stylesheet" href="rsvp.css">
 <link rel="stylesheet" href="location.css">
 <link rel="stylesheet" href="countdown-plaque.css">
 <link rel="stylesheet" href="invitation-flow.css">
 <link rel="stylesheet" href="entrance-music.css">
 <script src="location.js" type="module"></script>
-<script src="rsvp.js" type="module"></script>
 <script src="language.js" defer></script>
 <script src="invite.js" defer></script>
 <script src="depth.js" defer></script>
@@ -263,65 +261,6 @@
     <p class="venue-demo-note" data-te="ఇది నమూనా స్థలం మాత్రమే. అసలు వేడుక వేదిక ఇంకా నిర్ధారణ కాలేదు." hidden>Sample pin only. The actual venue is not yet confirmed.</p>
     <p class="venue-pending" data-te="ముందస్తు వీక్షణ మాత్రమే · మ్యాప్స్ పిన్ ఇంకా నిర్ధారించబడలేదు." hidden>Design preview only. The Maps pin isn’t confirmed yet.</p>
    </div>
-  </div>
- </section>
- <section class="guest-rsvp" id="rsvp" aria-labelledby="rsvp-title">
-  <div class="guest-rsvp-paper">
-   <svg class="rsvp-frame" viewBox="0 0 520 760" preserveAspectRatio="none" aria-hidden="true"><defs>
-    <linearGradient id="rsvp-paper-wash" x2="1" y2="1"><stop stop-color="#fff3de"/><stop offset=".52" stop-color="#f9ead4"/><stop offset="1" stop-color="#f5e3c8"/></linearGradient>
-    <path id="rsvp-plaque" d="M260 5c48 0 73 16 87 43h37c23 0 35 12 42 32 27 2 43 18 49 39 10 0 16 6 20 14h11v543h-9c-6 25-26 44-55 46-8 19-24 30-49 30H127c-25 0-41-11-49-30-29-2-49-21-55-46h-9V133h11c4-8 10-14 20-14 6-21 22-37 49-39 7-20 19-32 42-32h37c14-27 39-43 87-43Z"/>
-   </defs><use href="#rsvp-plaque" fill="url(#rsvp-paper-wash)" stroke="#e6c595" stroke-width="4" vector-effect="non-scaling-stroke"/><use href="#rsvp-plaque" transform="translate(6 6) scale(.977 .984)" fill="none" stroke="#b48548" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-   <svg class="rsvp-icon-defs" aria-hidden="true">
-    <symbol id="rsvp-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.15"/><path d="M5 20v-1.5a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5V20"/></symbol>
-    <symbol id="rsvp-people" viewBox="0 0 24 24"><circle cx="10.5" cy="7.6" r="3"/><path d="M4 19.5v-1.6a5.1 5.1 0 0 1 5.1-5.1h2.8a5.1 5.1 0 0 1 5.1 5.1v1.6M16 5a2.8 2.8 0 1 1 0 5.6m2.4 3.1a4.4 4.4 0 0 1 2.5 4v1.7"/></symbol>
-    <symbol id="rsvp-note" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3V5Z"/><path d="M8 9h8m-8 3.5h5"/></symbol>
-    <symbol id="rsvp-check" viewBox="0 0 24 24"><path d="m5 12 4.6 4.5L19 7.2"/></symbol>
-    <symbol id="rsvp-cross" viewBox="0 0 24 24"><path d="m6.8 6.8 10.4 10.4m0-10.4L6.8 17.2"/></symbol>
-   </svg>
-   <div class="guest-rsvp-heading" data-rsvp-reveal>
-    <img class="rsvp-house" src="art/rsvp-house-crest.svg" width="180" height="104" alt="" loading="lazy" decoding="async">
-    <h2 id="rsvp-title" data-te="మీ రాకను తెలియజేయండి">RSVP</h2>
-    <p data-te="మా గృహప్రవేశ వేడుకకు మీరు వస్తున్నారా?">Will you be joining our Housewarming?</p>
-    <div class="rsvp-lotus-rule" aria-hidden="true"><svg viewBox="0 0 72 44"><use href="#lotus"/></svg></div>
-   </div>
-   <form class="guest-rsvp-form" novalidate data-closes-at="2026-12-25T00:00:00+05:30" hidden>
-    <label class="guest-rsvp-field" data-rsvp-reveal>
-     <span class="rsvp-label"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#rsvp-person"/></svg><span data-te="మీ పేరు">Your Name</span><i aria-hidden="true">*</i></span>
-     <input name="name" placeholder="Enter your name" autocomplete="name" maxlength="80" required>
-    </label>
-    <fieldset data-rsvp-reveal>
-     <legend><span class="rsvp-label"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#rsvp-people"/></svg><span data-te="మీ సమాధానం">Your Response</span><i aria-hidden="true">*</i></span></legend>
-     <div class="guest-rsvp-choices">
-      <label class="rsvp-yes"><input type="radio" name="attendance" value="yes" required><span class="rsvp-choice-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#rsvp-check"/></svg></span><span data-te="వస్తున్నాను">Yes, I’ll be there</span></label>
-      <label class="rsvp-no"><input type="radio" name="attendance" value="no" required><span class="rsvp-choice-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#rsvp-cross"/></svg></span><span data-te="రాలేకపోతున్నాను">Sorry, I can’t make it</span></label>
-     </div>
-    </fieldset>
-    <fieldset id="rsvp-party" aria-describedby="rsvp-count-help" hidden disabled>
-     <legend data-te="అతిథుల సంఖ్య">Number of Guests</legend>
-     <div class="rsvp-stepper">
-      <button type="button" data-party-step="-1" aria-label="Remove one guest" data-te-label="ఒక అతిథిని తగ్గించండి" aria-disabled="true">
-       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
-      </button>
-      <output id="rsvp-count" aria-live="polite" aria-atomic="true">1</output>
-      <button type="button" data-party-step="1" aria-label="Add one guest" data-te-label="ఒక అతిథిని చేర్చండి">
-       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg>
-      </button>
-      <input type="hidden" name="partySize" value="1">
-     </div>
-     <p class="rsvp-help" id="rsvp-count-help" data-te="మీతో కలిపి మొత్తం సంఖ్య.">Please include yourself.</p>
-    </fieldset>
-    <label class="guest-rsvp-field" data-rsvp-reveal>
-     <span class="rsvp-label"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#rsvp-note"/></svg><span data-te="సందేశం">Message</span><small data-te="(ఐచ్ఛికం)">(Optional)</small></span>
-     <textarea name="message" placeholder="Leave us a note…" maxlength="320" rows="2"></textarea>
-    </label>
-    <div class="guest-rsvp-actions" data-rsvp-reveal>
-     <p class="rsvp-help" data-te="WhatsAppలో ఆతిథేయుల చాట్‌ను ఎంచుకుని మీ సమాధానాన్ని పంపండి.">Choose the hosts’ chat in WhatsApp and send your RSVP there.</p>
-     <button class="guest-rsvp-send" type="submit"><span data-te="WhatsApp తెరవండి">Continue to WhatsApp</span></button>
-    </div>
-   </form>
-   <p class="guest-rsvp-status" id="rsvp-status" role="status" aria-live="polite" aria-atomic="true"></p>
-   <noscript><p>Enable JavaScript to send your RSVP. / సమాధానం పంపడానికి JavaScript ప్రారంభించండి.</p></noscript>
-   <img class="rsvp-landscape" src="art/rsvp-house-vignette.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
   </div>
  </section>
  <footer id="invitation-footer" class="muggulu-footer">

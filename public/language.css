@@ -55,9 +55,6 @@
 }
 .invocation--hero{margin:0 0 .27rem}
 .timeline .timeline-copy .invocation--pooja{margin:.5rem 0 .35rem;color:#743b25}
-@media(prefers-reduced-motion:no-preference){
- .synced-arrival .invocation--hero{opacity:var(--intro-progress,0)}
-}
 @media(prefers-reduced-motion:reduce){.language-switch button,.language-switch button::before{transition:none}}
 
 /* Aim the longer Telugu wording at the clear wall above the floor artwork. */

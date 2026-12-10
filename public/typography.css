@@ -83,8 +83,7 @@ h1,h2,h3{font-weight:400}
 .clock div+div{border-left:1px solid #c3a36d70}
 footer .footer-note{font:400 clamp(1rem,2.4vw,1.16rem)/1.45 var(--font-copy);color:var(--teak)}
 footer .sign{font:500 clamp(1.75rem,6vw,2.75rem)/1.24 var(--font-copy);color:var(--sacred)}
-button,.rsvp-form input,.rsvp-form select,.rsvp-form textarea{font-family:var(--font-utility)}
-.rsvp-form input,.rsvp-form select,.rsvp-form textarea{font-size:1rem}
+button{font-family:var(--font-utility)}
 @media(min-width:46rem){
  .welcome h1{font-size:clamp(2.7rem,6.2vw,5rem)}
  .host-names{font-size:clamp(2.28rem,4.55vw,3.5rem)}

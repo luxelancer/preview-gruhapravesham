@@ -9,5 +9,4 @@ export const event = {
   },
   calendarEndsAt: '14:00',
   siteUrl: '', // Set to the public invitation URL when it's ready to share.
-  rsvpClosesAt: '2026-12-25T00:00:00+05:30',
 };
