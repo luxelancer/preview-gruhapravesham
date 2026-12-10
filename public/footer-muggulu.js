@@ -1,12 +1,11 @@
 (() => {
-  const footer = document.querySelector('.muggulu-footer');
-  if (!footer || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const vignette = document.querySelector('.footer-vignette');
+  if (!vignette || !('IntersectionObserver' in window)) return;
+  const footer = vignette.closest('.muggulu-footer');
   footer.classList.add('muggulu-armed');
-  const observer = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting)) {
-      footer.classList.add('muggulu-drawn');
-      observer.disconnect();
-    }
-  }, { threshold: .18 });
-  observer.observe(footer);
+  const observer = new IntersectionObserver(([entry]) => {
+    footer.classList.toggle('muggulu-in-view', entry.isIntersecting);
+    if (entry.isIntersecting) footer.classList.add('muggulu-drawn');
+  });
+  observer.observe(vignette);
 })();

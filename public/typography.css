@@ -1,11 +1,13 @@
 /* Self-hosted Latin subsets. Telugu styles activate only when Telugu copy exists. */
 @font-face{font-family:Marcellus;src:url(art/fonts/marcellus-latin-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Eczar;src:url(art/fonts/eczar-latin-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Eczar;src:url(art/fonts/eczar-latin-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:VenueScript;src:url(art/cormorant-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
 @font-face{font-family:Jost;src:url(art/fonts/jost-latin-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Jost;src:url(art/fonts/jost-latin-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 :root{
  --font-title:Marcellus,Georgia,"Times New Roman",serif;
- --font-copy:VenueScript,Georgia,"Times New Roman",serif;
+ --font-copy:Eczar,Georgia,"Times New Roman",serif;
  --font-utility:Jost,system-ui,sans-serif;
  --font-telugu:"Tiro Telugu","Noto Serif Telugu","Noto Sans Telugu",serif;
  --teak:#492c1d;--sacred:#46532c;--terracotta:#8c3025;--antique:#96703a;--ivory:#f5e9d5;
