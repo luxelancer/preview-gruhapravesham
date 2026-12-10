@@ -26,21 +26,22 @@
  .gate.is-opening .leaf.left,.gate.is-opening .leaf.right{animation:none;filter:brightness(var(--door-light,1))}
  .gate.is-opening .leaf.left{transform:rotateY(var(--hinge-angle,0deg))}
  .gate.is-opening .leaf.right{transform:rotateY(calc(-1 * var(--hinge-angle,0deg)))}
- .synced-arrival .welcome-copy > .invocation--hero{
-  animation:threshold-type-in .7s 1.88s cubic-bezier(.2,.75,.24,1) both;
+ .synced-arrival{--hero-reveal-delay:1.88s}
+ :is(.synced-arrival,.hero-replaying) .welcome-copy > .invocation--hero{
+  animation:threshold-type-in .7s var(--hero-reveal-delay,0s) cubic-bezier(.2,.75,.24,1) both;
  }
- .synced-arrival :is(.hero-title-main,.hero-title-script,.hero-title-te){
-  animation:threshold-type-in 1s 2.03s cubic-bezier(.2,.75,.24,1) both;
+ :is(.synced-arrival,.hero-replaying) :is(.hero-title-main,.hero-title-script,.hero-title-te){
+  animation:threshold-type-in 1s calc(var(--hero-reveal-delay,0s) + .15s) cubic-bezier(.2,.75,.24,1) both;
  }
- .synced-arrival .hero-title-script{animation-delay:2.2s}
- .synced-arrival .hero-home-name{
-  animation:threshold-type-in .8s 2.42s cubic-bezier(.2,.75,.24,1) both;
+ :is(.synced-arrival,.hero-replaying) .hero-title-script{animation-delay:calc(var(--hero-reveal-delay,0s) + .32s)}
+ :is(.synced-arrival,.hero-replaying) .hero-home-name{
+  animation:threshold-type-in .8s calc(var(--hero-reveal-delay,0s) + .54s) cubic-bezier(.2,.75,.24,1) both;
  }
- .synced-arrival .welcome-copy > .welcome-line{
-  animation:threshold-type-in .8s 2.53s cubic-bezier(.2,.75,.24,1) both;
+ :is(.synced-arrival,.hero-replaying) .welcome-copy > .welcome-line{
+  animation:threshold-type-in .8s calc(var(--hero-reveal-delay,0s) + .65s) cubic-bezier(.2,.75,.24,1) both;
  }
- .synced-arrival .welcome-copy > .date{
-  animation:threshold-type-in .8s 2.65s cubic-bezier(.2,.75,.24,1) both;
+ :is(.synced-arrival,.hero-replaying) .welcome-copy > .date{
+  animation:threshold-type-in .8s calc(var(--hero-reveal-delay,0s) + .77s) cubic-bezier(.2,.75,.24,1) both;
  }
  @keyframes threshold-type-in{
   from{opacity:0;transform:translate3d(0,.48rem,0)}

@@ -5,8 +5,9 @@ import { venue, googleMapsLink } from '../public/location-config.js';
 const localStart = time => event.date + 'T' + time + ':00+05:30';
 const start = new Date(localStart(event.ceremonies.housewarming));
 const calendarTimestamp = date => date.toISOString().replace(/[-:]/g, '').replace('.000', '');
+const timeZone = 'Asia/Kolkata';
 function format(locale, options, date = start) {
-  return date.toLocaleString(locale, { timeZone: 'Asia/Kolkata', ...options });
+  return date.toLocaleString(locale, { timeZone, ...options });
 }
 function times(time) {
   const date = new Date(localStart(time));
@@ -39,49 +40,41 @@ function renderPage(html) {
       const { en, te } = isDate ? { en: enDate, te: teDate } : times(time);
       return `<time data-event="${key}" datetime="${isDate ? event.date : localStart(time)}" data-te="${te}${isDate ? '' : ' గంటలకు'}">${en}</time>`;
     })
+    .replace(/(<a class="muhurtham-calendar" href=")[^"]+/, (_, prefix) =>
+      prefix + calendarUrl().replaceAll('&', '&amp;'))
     .replace(/<p id="count-text"[^>]*>[^<]*<\/p>/,
       `<p id="count-text" data-te="${format('te-IN', shortDate)} · ${ceremony.te} (భారత కాలమానం)">${format('en-GB', shortDate)} · ${ceremony.en} IST</p>`);
 }
 
-const calendarText = text => text.replaceAll('\\', '\\\\').replace(/\r\n?|\n/g, '\\n').replace(/[,;]/g, '\\$&');
-function foldLine(line) {
-  let folded = '', bytes = 0;
-  for (const character of line) {
-    const size = Buffer.byteLength(character);
-    if (bytes + size > 75) { folded += '\r\n '; bytes = 1; }
-    folded += character;
-    bytes += size;
-  }
-  return folded;
-}
-function renderCalendar() {
+function calendarUrl() {
   const location = (venue.sample ? 'Sample location: ' : '') + venue.address;
   const maps = googleMapsLink(venue.mapsUrl);
   const note = venue.sample ? 'Sample pin only. Check the invitation for confirmed directions.' : 'Directions';
   const { housewarming, pooja, lunch } = event.ceremonies;
   const end = new Date(localStart(event.calendarEndsAt));
   if (!(end > new Date(localStart(lunch)))) throw new Error('The calendar end must be after lunch.');
-  const description = [
+  const details = [
     'Schedule (India Standard Time)',
     times(housewarming).en + ' — Gruhapravesham',
     times(pooja).en + ' — Satyanarayana Swamy Pooja',
     times(lunch).en + ' — Lunch',
-    note, maps,
+    note, maps, event.siteUrl && new URL(event.siteUrl).href,
   ].filter(Boolean).join('\n');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Luxelancer//Temple Garden Invitation//EN',
-    'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + event.uid,
-    'DTSTAMP:20261210T080000Z', 'DTSTART:' + calendarTimestamp(start), 'DTEND:' + calendarTimestamp(end),
-    "SUMMARY:Yagna & Manasa's Gruhapravesham", 'LOCATION:' + calendarText(location),
-    'DESCRIPTION:' + calendarText(description),
-    ...(event.siteUrl ? ['URL:' + new URL(event.siteUrl).href] : []),
-    'END:VEVENT', 'END:VCALENDAR', ''
-  ].map(foldLine).join('\r\n');
+  const url = new URL('https://calendar.google.com/calendar/r/eventedit');
+  url.search = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: "Yagna & Manasa's Gruhapravesham",
+    dates: `${calendarTimestamp(start)}/${calendarTimestamp(end)}`,
+    stz: timeZone,
+    etz: timeZone,
+    details,
+    location,
+  });
+  return url.href;
 }
 export async function renderEventFiles() {
-  const page = 'public/index.html', calendar = 'public/gruhapravesham.ics';
+  const page = 'public/index.html';
   const original = await readFile(page, 'utf8');
   const html = renderPage(original);
   if (html !== original) await writeFile(page, html);
-  const ics = renderCalendar();
-  if (ics !== await readFile(calendar, 'utf8')) await writeFile(calendar, ics);
 }

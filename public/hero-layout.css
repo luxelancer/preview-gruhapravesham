@@ -209,7 +209,7 @@
  .at-entrance .synced-arrival .welcome .hero-scroll-cue{
   visibility:visible;animation:threshold-type-in .65s 2.9s both;
  }
- :root:not(.at-entrance) .hero-scroll-cue svg{animation:hero-cue-drift 2.65s cubic-bezier(.4,0,.35,1) .4s 4}
+ :root:not(.at-entrance) .welcome:not(.hero-out-of-view) .hero-scroll-cue svg{animation:hero-cue-drift 2.65s cubic-bezier(.4,0,.35,1) .4s 4}
  .welcome .hero-scroll-cue:is(:hover,:focus-visible) svg{animation-play-state:paused}
  @keyframes hero-cue-drift{
   0%,100%{transform:translateY(0)}

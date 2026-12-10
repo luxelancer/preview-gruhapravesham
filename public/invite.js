@@ -6,6 +6,7 @@
   const root = document.documentElement;
   const atEntrance = root.classList.contains('at-entrance');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = heading.closest('.welcome');
   const scrollCue = main.querySelector('.hero-scroll-cue');
   const schedule = main.querySelector('#schedule');
   scrollCue?.addEventListener('click', event => {
@@ -112,6 +113,14 @@
       enter();
     }
   });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([{isIntersecting}]) => {
+      if (!gate.hidden) return;
+      const returning = isIntersecting && hero.classList.contains('hero-out-of-view');
+      hero.classList.toggle('hero-out-of-view', !isIntersecting);
+      hero.classList.toggle('hero-replaying', returning);
+    }).observe(heading);
+  }
   if ('IntersectionObserver' in window && !reduce.matches) {
     const appear = new IntersectionObserver(entries => {
       entries.forEach(({isIntersecting, target}) => {

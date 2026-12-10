@@ -13,6 +13,6 @@ Run `npm test` for the routing checks.
 
 ## Configuration and hosting
 
-Edit `event-config.js` for ceremony times and the calendar end time. Set `siteUrl` there when the public invitation URL is confirmed. Keep the event UID stable for calendar imports. Edit `public/location-config.js` for the venue. Charminar is currently labeled as a sample. The preview and build refresh the bilingual HTML and calendar from these settings.
+Edit `event-config.js` for ceremony times and the calendar end time. Set `siteUrl` there when the public invitation URL is confirmed. Edit `public/location-config.js` for the venue. Charminar is currently labeled as a sample. The preview and build refresh the bilingual HTML and prefilled Google Calendar link from these settings.
 
 Run `npm run build` and publish `dist/client/` to a static host. The build also includes a Cloudflare Worker entry point at `dist/server/index.js` for hosting with the `ASSETS` binding. The included audio is the track supplied for this invitation. Confirm usage rights before republishing it elsewhere.
