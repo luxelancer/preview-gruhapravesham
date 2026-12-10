@@ -19,7 +19,7 @@
 <link rel="preload" href="art/fonts/marcellus-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/fonts/eczar-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/golden-doorway.webp" as="image" media="(max-aspect-ratio: 1/1)">
-<link rel="preload" href="art/golden-veranda.webp" as="image" media="(aspect-ratio > 1/1)">
+<link rel="preload" href="art/golden-pavilion.webp" as="image" media="(aspect-ratio > 1/1)">
 <link rel="stylesheet" href="typography.css">
 <link rel="stylesheet" href="event-timeline.css">
 <link rel="stylesheet" href="timeline-temple.css">
@@ -71,22 +71,50 @@
  <div class="gate-frame">
   <div class="gate-art" aria-hidden="true"></div>
   <div class="portal" aria-hidden="true"><div></div></div><i class="leaf left" aria-hidden="true"></i><i class="leaf right" aria-hidden="true"></i>
+  <button id="open" class="door-open" type="button" aria-label="Open the invitation" data-te-label="ఆహ్వానాన్ని తెరవండి" aria-controls="invitation"></button>
  </div>
  <div class="door-lettering">
   <svg class="door-emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#timeline-kalash"/></svg>
   <p data-te="మా నూతన గృహప్రవేశానికి ఇదే ఆహ్వానం">You are cordially invited to our</p>
   <h2 data-te="గృహప్రవేశం">Gruhapravesham</h2>
-  <div class="door-rule" aria-hidden="true"><svg viewBox="0 0 72 44"><use href="#lotus"/></svg></div>
+  <div class="door-rule" aria-hidden="true">
+   <svg viewBox="0 0 144 44">
+    <use href="#lotus" x="36" width="72" height="44"/>
+    <path d="M0 25h17c6 0 7-9 12-9 4 0 5 5 10 6l8 3-8 3c-5 1-6 6-10 6-5 0-6-9-12-9H0m144 0h-17c-6 0-7-9-12-9-4 0-5 5-10 6l-8 3 8 3c5 1 6 6 10 6 5 0 6-9 12-9h17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+   </svg>
+  </div>
  </div>
  <div class="door-date">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 9h14M8 3v4m8-4v4m-8 5h2m4 0h2m-8 3h2m4 0h2"/></svg>
+  <svg class="door-plaque" viewBox="0 0 320 76" preserveAspectRatio="none" aria-hidden="true">
+   <defs>
+    <path id="door-plaque-frame" d="M25 3h270c10 0 12 10 15 20 2 7 5 12 8 15-3 3-6 8-8 15-3 10-5 20-15 20H25c-10 0-12-10-15-20-2-7-5-12-8-15 3-3 6-8 8-15C13 13 15 3 25 3Z"/>
+    <linearGradient id="door-plaque-gold" x2=".2" y2="1">
+     <stop stop-color="#f9e29b"/><stop offset=".5" stop-color="#b47720"/><stop offset="1" stop-color="#ffe19a"/>
+    </linearGradient>
+    <radialGradient id="door-plaque-cream">
+     <stop stop-color="#ffedb9"/><stop offset=".78" stop-color="#f5d38a"/><stop offset="1" stop-color="#e6b95f"/>
+    </radialGradient>
+    <linearGradient id="door-plaque-red" x2="0" y2="1">
+     <stop stop-color="#a01b13"/><stop offset=".35" stop-color="#831007"/><stop offset="1" stop-color="#5c0703"/>
+    </linearGradient>
+   </defs>
+   <use href="#door-plaque-frame" fill="url(#door-plaque-cream)"/>
+   <use href="#door-plaque-frame" class="door-plaque-rim"/>
+   <use href="#door-plaque-frame" class="door-plaque-inset" transform="translate(7 5) scale(.956 .868)"/>
+  </svg>
+  <svg class="door-calendar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 9h14M8 3v4m8-4v4m-8 5h2m4 0h2m-8 3h2m4 0h2"/></svg>
   <time data-door-date datetime="2026-12-24" data-te="24 డిసెంబర్, 2026">24 December 2026</time>
   <small data-door-day data-te="గురువారం">Thursday</small>
  </div>
- <a class="quiet-entry" href="#schedule"><span data-te="కార్యక్రమ వివరాలు">View Event Details</span> <b aria-hidden="true">›</b></a>
- <button id="open" class="door-open" type="button" aria-label="Open the invitation" data-te-label="ఆహ్వానాన్ని తెరవండి" aria-controls="invitation">
-  <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span>
- </button>
+ <a class="quiet-entry" href="#schedule">
+  <svg class="door-plaque" viewBox="0 0 320 76" preserveAspectRatio="none" aria-hidden="true">
+   <use href="#door-plaque-frame" fill="url(#door-plaque-red)"/>
+   <use href="#door-plaque-frame" class="door-plaque-rim"/>
+   <use href="#door-plaque-frame" class="door-plaque-inset" transform="translate(7 5) scale(.956 .868)"/>
+  </svg>
+  <span data-te="కార్యక్రమ వివరాలు">View Event Details</span>
+  <svg class="door-link-chevron" viewBox="0 0 12 16" aria-hidden="true"><path d="m3 2 6 6-6 6"/></svg>
+ </a>
 </section>
 <main class="card" id="invitation">
  <section class="welcome" aria-labelledby="heading">
