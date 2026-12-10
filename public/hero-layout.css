@@ -99,7 +99,7 @@
  inline-size:max-content;max-inline-size:calc(100vw - 1.5rem);
  position:relative;left:50%;transform:translateX(-50%);
  margin:.32rem 0 .42rem;
- font-size:min(calc(.6rem + 6.5vw),5.2rem,calc(.25rem + var(--stage-height)*.113));
+ font-size:min(calc(.85rem + 7.1vw),5.85rem,calc(.4rem + var(--stage-height)*.12));
 }
 .hero-title-main{
  color:#681823;font:600 1em/1.02 Cormorant,Georgia,serif;
@@ -112,9 +112,34 @@
 :root[lang=te] .hero-title-en,.hero-title-te{display:none}
 :root[lang=te] .hero-title-te{display:inline-block}
 @media(max-height:30rem) and (orientation:landscape){
- .hero-title-en{margin-block:.12rem .2rem;font-size:min(calc(.65rem + 6vw),calc(.45rem + 8.5svh))}
+ .hero-title-en{margin-block:.12rem .2rem;font-size:min(calc(.75rem + 6.5vw),calc(.5rem + 9.3svh))}
 }
 
+.hero-home-name{
+ display:flex;align-items:center;justify-content:center;gap:clamp(.35rem,1.4vw,.9rem);
+ inline-size:max-content;max-inline-size:100%;
+ margin:clamp(.15rem,1.2svh,.7rem) auto 0;
+ color:#701d29;
+ font:400 clamp(1.18rem,3.25vw,2.05rem)/1.18 var(--font-title);
+ letter-spacing:.085em;overflow-wrap:anywhere;
+}
+.hero-home-name > span{flex-shrink:0;max-inline-size:calc(100% - 1.8rem)}
+.hero-home-name::before,.hero-home-name::after{
+ content:"";inline-size:clamp(.55rem,3.8vw,2.5rem);block-size:1px;
+ background:linear-gradient(90deg,transparent,#a56520);
+}
+.hero-home-name::after{scale:-1 1}
+:root[lang=te] .hero-home-name{
+ font-family:var(--invitation-telugu);
+ font-size:clamp(1.35rem,3.6vw,2.35rem);
+ letter-spacing:.025em;
+}
+@media(max-height:30rem) and (orientation:landscape){
+ .hero-home-name,:root[lang=te] .hero-home-name{
+  font-size:clamp(1.05rem,4.5svh,1.45rem);
+  margin-block-start:.22rem;
+ }
+}
 
 /* A small date seal ties the hero back to the title's burgundy and gold. */
 .welcome .welcome-copy .welcome-line {

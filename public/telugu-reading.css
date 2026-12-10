@@ -79,7 +79,7 @@
 /* Give the Telugu hero title clear priority without moving the date or artwork. */
 :root[lang=te] .welcome h1#heading{
  color:#741c2c;
- font-size:min(clamp(1.38rem,calc(.4rem + 5.2vw),4.3rem),calc(.55rem + 6.1svh));
+ font-size:min(clamp(1.52rem,calc(.48rem + 5.6vw),4.7rem),calc(.6rem + 6.6svh));
  line-height:1.19;
  text-wrap:balance;overflow-wrap:anywhere;
 }

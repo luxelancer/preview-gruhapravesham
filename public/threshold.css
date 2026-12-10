@@ -33,6 +33,9 @@
   animation:threshold-type-in 1s 2.03s cubic-bezier(.2,.75,.24,1) both;
  }
  .synced-arrival .hero-title-script{animation-delay:2.2s}
+ .synced-arrival .hero-home-name{
+  animation:threshold-type-in .8s 2.42s cubic-bezier(.2,.75,.24,1) both;
+ }
  .synced-arrival .welcome-copy > .welcome-line{
   animation:threshold-type-in .8s 2.53s cubic-bezier(.2,.75,.24,1) both;
  }
