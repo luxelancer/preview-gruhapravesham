@@ -68,7 +68,7 @@
   width:100%;max-width:none;text-wrap:wrap;line-height:1.24;
  }
  :root[lang=te] #heading ~ .date{line-height:1.22}
- .welcome .invocation--hero{font-size:.82rem;line-height:1.2;margin-bottom:.13rem}
+ .welcome .invocation--hero{margin-bottom:.13rem}
 }
 
 /* Keep longer family names centred in the clear wall, away from the altar props. */

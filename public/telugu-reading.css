@@ -20,10 +20,12 @@
  :root[lang=te] .welcome .welcome-copy .date{font-size:1.08rem}
  :root[lang=te] .welcome .welcome-copy .date time{padding-inline:.58em}
 }
-:root[lang=te] .invocation.invocation--hero {
- font-size:clamp(1.13rem,2vw,1.38rem);
- line-height:1.4;
+.welcome .invocation.invocation--hero {
+ font-size:clamp(1.3rem,2.15vw,1.6rem);
+ line-height:1.25;
  color:#522d1e;
+ text-wrap:balance;
+ overflow-wrap:anywhere;
 }
 :root[lang=te] #schedule .schedule-intro .label {
  font-size:clamp(1.4rem,2.45vw,1.85rem);
@@ -72,7 +74,6 @@
 @media (max-height:30rem) and (orientation:landscape) {
  :root[lang=te] .welcome .welcome-line,
  :root[lang=te] .welcome .welcome-copy .date {font-size:1.2rem}
- :root[lang=te] .invocation.invocation--hero {font-size:1.1rem}
 }
 
 /* Give the Telugu hero title clear priority without moving the date or artwork. */
