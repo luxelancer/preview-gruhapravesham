@@ -5,7 +5,7 @@
 :root{--invitation-telugu:NTR,"Noto Sans Telugu",var(--font-copy)}
 .language-switch{
  position:fixed;z-index:100;isolation:isolate;inset-block-start:max(.24rem,env(safe-area-inset-top));
- inset-inline-end:max(.54rem,env(safe-area-inset-right));display:inline-flex;align-items:center;color:#fff0d3;
+ inset-inline-end:max(.54rem,env(safe-area-inset-right));display:inline-grid;grid-template-columns:repeat(2,1fr);align-items:center;color:#fff0d3;
 }
 .language-switch[hidden]{display:none}
 .language-switch::before{
@@ -25,7 +25,15 @@
  content:"";position:absolute;z-index:-1;inset:9px 2px;border-radius:999px;
  background:transparent;transition:background-color .18s ease;pointer-events:none;
 }
-.language-switch button[aria-pressed=true]::before{background:#f2dfb7}
+.language-switch::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ inset:9px auto 9px 2px;width:calc(50% - 4px);
+ border-radius:999px;background:#f2dfb7;
+}
+:root[lang=te] .language-switch::after{transform:translateX(calc(100% + 4px))}
+@media(prefers-reduced-motion:no-preference){
+ .language-switch::after{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+}
 .language-switch button:focus-visible{outline:none}
 .language-switch button:focus-visible::before{outline:2px solid #fff2cd;outline-offset:2px}
 :root[lang=te] .card,

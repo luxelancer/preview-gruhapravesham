@@ -40,6 +40,15 @@
  padding:.65rem 1.4rem;font-size:1rem;line-height:1.15;
 }
 .muhurtham-calendar svg,.venue-maps-button svg{inline-size:1.1rem;block-size:1.1rem}
+@media(prefers-reduced-motion:no-preference){
+ :is(.muhurtham-calendar,a.venue-maps-button,.guest-rsvp-send,.quiet-entry){
+  transition:translate .2s ease-out,scale .15s ease-out,box-shadow .2s ease-out;
+ }
+ @media(hover:hover) and (pointer:fine){
+  :is(.muhurtham-calendar,a.venue-maps-button,.guest-rsvp-send,.quiet-entry):hover{translate:0 -2px}
+ }
+ :is(.muhurtham-calendar,a.venue-maps-button,.guest-rsvp-send,.quiet-entry):active{translate:0 0;scale:.98}
+}
 :root[lang=te] .venue-location .venue-maps-button{font:400 1.12rem/1.18 var(--invitation-telugu),sans-serif}
 /* One italic family for the three companion English headings. */
 :root[lang=en] .card :is(#schedule-title,#count-title,#venue-heading){

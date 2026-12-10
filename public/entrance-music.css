@@ -1,17 +1,13 @@
 :root{
- --controls-height:calc(max(44px,2.75rem) + env(safe-area-inset-top,0px) + 1px);
- scroll-padding-block-start:calc(var(--controls-height) + .5rem);
+ scroll-padding-block-start:calc(max(44px,2.75rem) + env(safe-area-inset-top,0px) + 1rem);
 }
 .invitation-controls{
- position:sticky;inset-block-start:0;z-index:100;
- display:flex;align-items:center;justify-content:flex-end;gap:.18rem;
- padding:env(safe-area-inset-top,0px) max(.54rem,env(safe-area-inset-right)) 0;
- background:#f6e8cd;border-bottom:1px solid #cdb58b;
+ position:fixed;z-index:100;
+ inset-block-start:max(.25rem,env(safe-area-inset-top));
+ inset-inline-end:max(.5rem,env(safe-area-inset-right));
+ display:flex;align-items:center;gap:.18rem;
 }
 .invitation-controls:has(> [hidden] + [hidden]){display:none}
-.at-entrance .invitation-controls{
- position:fixed;inset-inline-end:0;background:transparent;border:0;
-}
 .invitation-controls .language-switch{position:relative;inset:auto;z-index:auto}
 .invitation-music{
  position:relative;isolation:isolate;display:grid;place-items:center;appearance:none;
@@ -30,3 +26,9 @@
 .invitation-music:focus-visible{outline:none}
 .invitation-music:focus-visible::before{outline:2px solid #fff2cd;outline-offset:2px}
 @media(hover:hover){.invitation-music:hover::before{background:#4d3826}}
+@media(prefers-reduced-motion:no-preference){
+ .invitation-music:not([hidden]){animation:music-arrive .32s cubic-bezier(.2,.8,.2,1)}
+ .invitation-music svg{animation:music-symbol .22s ease-out}
+ @keyframes music-arrive{from{opacity:0;translate:.35rem 0}to{opacity:1;translate:0 0}}
+ @keyframes music-symbol{from{scale:.78;rotate:-8deg}to{scale:1;rotate:0deg}}
+}

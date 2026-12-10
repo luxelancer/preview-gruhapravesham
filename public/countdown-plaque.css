@@ -49,6 +49,13 @@
  #count .clock{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:no-preference){
+ .muhurtham-plaque.motion-in .clock-unit{
+  animation:dial-arrive .48s var(--dial-delay,0ms) cubic-bezier(.2,.8,.2,1) backwards;
+ }
+ .clock-unit:nth-child(2){--dial-delay:55ms}
+ .clock-unit:nth-child(3){--dial-delay:110ms}
+ .clock-unit:nth-child(4){--dial-delay:165ms}
+ @keyframes dial-arrive{from{opacity:.25;translate:0 .35rem;scale:.95}to{opacity:1;translate:0 0;scale:1}}
  .dial-bead.roll{transition:transform 720ms linear}
  .muhurtham-calendar{transition:background .25s,box-shadow .25s}
 }

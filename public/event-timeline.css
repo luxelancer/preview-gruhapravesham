@@ -46,6 +46,14 @@
 .timeline-divider::before,.timeline-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b36a23 36%,#b36a23)}
 .timeline-divider::after{transform:scaleX(-1)}
 .timeline-divider svg{width:2.9rem;height:1.75rem}
+@media(prefers-reduced-motion:no-preference){
+ .motion-in .timeline-divider::before,.motion-in .timeline-divider::after{
+  animation:timeline-rule .65s .12s cubic-bezier(.2,.8,.2,1) backwards;
+ }
+ .motion-in .timeline-divider::before{transform-origin:right}
+ .motion-in .timeline-divider::after{transform-origin:left}
+ @keyframes timeline-rule{from{scale:0 1}to{scale:1 1}}
+}
 .timeline .section-date{font:500 1rem/1.3 var(--font-utility);color:var(--timeline-ink);margin:0}
 .timeline-sequence{position:relative;width:min(100%,clamp(19rem,34vw,26rem));margin:auto}
 .timeline .timeline-events{

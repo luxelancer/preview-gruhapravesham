@@ -15,7 +15,7 @@
  min-height:var(--stage-height);background:#e9cb9d;
 }
 @supports(height:100svh){.welcome{--viewport-hero:100svh}}
-.welcome.is-framed{--stage-height:max(calc(var(--viewport-hero) - var(--controls-height)),21rem)}
+.welcome.is-framed{--stage-height:max(var(--viewport-hero),21rem)}
 .welcome::before{display:none}
 /* The rendered scene is one continuous frame. The native image is the no-script fallback. */
 .supplied-hero-art,.hero-stage-art,.hero-ornament-motion{

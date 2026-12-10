@@ -97,6 +97,10 @@
  .guest-rsvp-send{max-inline-size:100%;padding-inline:min(1.48rem,5vw)}
 }
 @media(prefers-reduced-motion:no-preference){
+ .guest-rsvp-choices input:checked + .rsvp-choice-icon{
+  animation:rsvp-select .32s cubic-bezier(.2,.8,.2,1);
+ }
+ @keyframes rsvp-select{0%{scale:.78}65%{scale:1.12}100%{scale:1}}
  .guest-rsvp .is-rsvp-revealed{animation:rsvp-arrive .7s cubic-bezier(.17,.68,.29,1) both}
  #rsvp-party:not([hidden]){animation:rsvp-arrive .28s ease-out both}
  @keyframes rsvp-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
