@@ -1,30 +1,22 @@
 # Temple Garden · Gruhapravesham
 
-Housewarming invitation based on the published version 69 snapshot.
-
 ## Run locally
 
-Use Node.js 24 on Windows, macOS, or Linux. There are no npm dependencies to install. The direct commands below use the Node executable on your PATH.
+Use Node.js 20.19.5 or later. The project has no npm dependencies to install.
 
 ```sh
-node --test scripts/rsvp.test.mjs
-node scripts/dev.mjs
+npm run dev
 ```
 
-Open `http://127.0.0.1:4173/`. This preview runs the RSVP backend with a temporary in-memory SQLite database. It never writes to the live database. Stop it with Ctrl+C.
+Open http://127.0.0.1:4173/ and press Ctrl+C in the terminal to stop the preview.
+Run `npm test` for the RSVP and routing checks.
 
-## Project layout
+## Guest responses
 
-- `public/`: HTML, CSS, JavaScript, English and Telugu text, fonts, original site artwork, audio, and calendar download.
-- `worker/index.js`: RSVP endpoint and static asset serving.
-- `drizzle/`: RSVP database schema migrations, without guest records.
-- `scripts/`: build, local preview, database fixture, and tests.
-- `.openai/hosting.json`: the original Site identifier and RSVP database binding name. It is configuration, not a credential.
+The bilingual RSVP form prepares a WhatsApp message. Guests select the hosts’ chat and send it themselves. The invitation stores no guest list and requires no database or account credentials.
 
-## Build and hosting
+## Configuration and hosting
 
-Edit `event-config.js` to change the ceremony times, date, or RSVP deadline. Keep the event UID stable for calendar imports and RSVP receipts. The preview and build commands refresh the bilingual HTML and calendar in `public/` from the event and venue settings. Restart the preview after configuration changes.
+Edit `event-config.js` for ceremony times and the RSVP deadline. Keep the event UID stable for calendar imports. Edit `public/location-config.js` for the venue. Charminar is currently labeled as a sample. The preview and build refresh the bilingual HTML and calendar from these settings.
 
-Run `npm run build` to generate `dist/`. The frontend is in `dist/client/`; the backend entry point is `dist/server/index.js`. Static-only hosting doesn't handle RSVP submissions. To host the full project independently, use a Cloudflare Worker with the `ASSETS` and `RSVP_DB` bindings, provision your own D1 database, and apply the included migrations in order. The build emits a placeholder database ID that you must replace with your own for an independent deployment.
-
-The Maps pin is still the labeled sample location. Confirm and replace it in `public/location-config.js` before sharing the invitation with guests. The included audio is the track supplied for this invitation; confirm usage rights before republishing it elsewhere.
+Run `npm run build` and publish `dist/client/` to a static host. The build also includes a Cloudflare Worker entry point at `dist/server/index.js` for hosting with the `ASSETS` binding. The included audio is the track supplied for this invitation. Confirm usage rights before republishing it elsewhere.

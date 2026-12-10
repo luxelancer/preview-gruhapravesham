@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="entrance-music.css">
 <script src="location.js" type="module"></script>
 <script src="language.js" defer></script>
-<script src="rsvp.js" defer></script>
+<script src="rsvp.js" type="module"></script>
 <script src="invite.js" defer></script>
 <script src="depth.js" defer></script>
 <script src="hero-sway.js" defer></script>
@@ -266,7 +266,7 @@
     <p data-te="మా గృహప్రవేశ వేడుకకు మీరు వస్తున్నారా?">Will you be joining our Housewarming?</p>
     <div class="rsvp-lotus-rule" aria-hidden="true"><svg viewBox="0 0 72 44"><use href="#lotus"/></svg></div>
    </div>
-   <form class="guest-rsvp-form" data-closes-at="2026-12-25T00:00:00+05:30" data-event-id="temple-garden-20261224@luxelancer.com" hidden>
+   <form class="guest-rsvp-form" data-closes-at="2026-12-25T00:00:00+05:30" hidden>
     <label class="guest-rsvp-field" data-rsvp-reveal>
      <span class="rsvp-label"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#rsvp-person"/></svg><span data-te="మీ పేరు">Your Name</span><i aria-hidden="true">*</i></span>
      <input name="name" placeholder="Enter your name" autocomplete="name" maxlength="80" required>
@@ -296,9 +296,9 @@
      <span class="rsvp-label"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#rsvp-note"/></svg><span data-te="సందేశం">Message</span><small data-te="(ఐచ్ఛికం)">(Optional)</small></span>
      <textarea name="message" placeholder="Leave us a note…" maxlength="320" rows="2"></textarea>
     </label>
-    <div hidden aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="guest-rsvp-actions" data-rsvp-reveal>
-     <button class="guest-rsvp-send" type="submit"><span data-te="హాజరు సమాధానం పంపండి">Confirm RSVP</span></button>
+     <p class="rsvp-help" data-te="WhatsAppలో ఆతిథేయుల చాట్‌ను ఎంచుకుని మీ సమాధానాన్ని పంపండి.">Choose the hosts’ chat in WhatsApp and send your RSVP there.</p>
+     <button class="guest-rsvp-send" type="submit"><span data-te="WhatsApp తెరవండి">Continue to WhatsApp</span></button>
     </div>
    </form>
    <p class="guest-rsvp-status" id="rsvp-status" role="status" aria-live="polite" aria-atomic="true"></p>

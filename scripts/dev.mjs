@@ -3,11 +3,9 @@ import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {Readable} from 'node:stream';
 import worker from '../worker/index.js';
-import {fixture} from './preview-db.mjs';
 import { renderEventFiles } from './render-event.mjs';
 await renderEventFiles();
 const root=resolve('public');
-const {binding}=fixture();
 const types={'.ics':'text/calendar; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.mp3':'audio/mpeg'};
 const ASSETS={async fetch(request){
   const path=resolve(root,'.'+(new URL(request.url).pathname==='/'?'/index.html':new URL(request.url).pathname));
@@ -23,8 +21,8 @@ createServer(async (req,res)=>{
     const host=req.headers.host||'localhost';
     const base=origin && new URL(origin).host===host ? origin : protocol+'://'+host;
     const request=new Request(new URL(req.url,base),{method,headers:req.headers,...(['GET','HEAD'].includes(method)?{}:{body:Readable.toWeb(req),duplex:'half'})});
-    const reply=await worker.fetch(request,{ASSETS,RSVP_DB:binding});
+    const reply=await worker.fetch(request,{ASSETS});
     res.writeHead(reply.status,Object.fromEntries(reply.headers));
     res.end(Buffer.from(await reply.arrayBuffer()));
   }catch{res.writeHead(500).end();}
-}).listen(port,'127.0.0.1',()=>console.log('RSVP preview on port '+port+' (local test data only)'));
+}).listen(port,'127.0.0.1',()=>console.log('Invitation preview on http://127.0.0.1:'+port));

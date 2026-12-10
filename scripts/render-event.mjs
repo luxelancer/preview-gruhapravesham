@@ -34,8 +34,8 @@ function renderPage(html) {
     })
     .replace(/<p id="count-text"[^>]*>[^<]*<\/p>/,
       `<p id="count-text" data-te="${format('te-IN', shortDate)} · ${ceremony.te} (భారత కాలమానం)">${format('en-GB', shortDate)} · ${ceremony.en} IST</p>`)
-    .replace(/data-closes-at="[^"]*" data-event-id="[^"]*"/,
-      `data-closes-at="${event.rsvpClosesAt}" data-event-id="${event.uid}"`);
+    .replace(/data-closes-at="[^"]*"/,
+      `data-closes-at="${event.rsvpClosesAt}"`);
 }
 
 const calendarText = text => text.replaceAll('\\', '\\\\').replace(/\r\n?|\n/g, '\\n').replace(/[,;]/g, '\\$&');
