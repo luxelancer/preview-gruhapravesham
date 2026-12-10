@@ -14,7 +14,6 @@ html{-webkit-tap-highlight-color:transparent}
 .defs,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .card{position:relative;margin:auto;width:min(100%,45rem);min-height:100vh;background:var(--paper);box-shadow:0 0 80px #0c180c66;overflow:hidden}
 .card::before{content:"";position:absolute;z-index:2;inset:10px;border:1px solid #a87338;outline:1px solid #c49b58;outline-offset:4px;pointer-events:none}
-.at-entrance{overflow:hidden}
 .gate{position:fixed;z-index:10;inset:0;display:grid;place-items:center;background:#1d291b;isolation:isolate;transition:opacity .35s .97s ease}
 .gate-ambient{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 46%,#a37836 0%,transparent 56%),repeating-linear-gradient(112deg,#202e1a 0 12px,#23301c 12px 14px);opacity:.74}
 .gate-frame{position:relative;width:min(100%,calc(100svh * var(--art-ratio,.66667)));aspect-ratio:var(--art-ratio,.66667);box-shadow:0 0 90px #0b1509bb;isolation:isolate;overflow:hidden;perspective:950px}

@@ -13,26 +13,6 @@
 }
 .timeline.schedule::after{inset:13px;outline:0;box-shadow:none;border-color:#c78a41}
 .timeline-scenery{position:absolute;z-index:-1;inset:0;pointer-events:none}
-.timeline-hangings{
- position:absolute;inset:0 0 auto;display:block;height:clamp(8.5rem,15.5vw,13rem);
-}
-.timeline-hangings::before{
- content:"";position:absolute;inset:.5rem .48rem auto;height:4px;
- background:linear-gradient(#ffefb2,#ba8243 44%,#925321 67%,#f0c87a);
- border-radius:2px;box-shadow:0 2px 4px #8a461c30;
-}
-.timeline-garlands{position:absolute;inset:.48rem .5rem auto;display:flex;justify-content:center}
-.timeline-garlands img{
- width:25.25%;max-width:17.6rem;height:auto;flex:0 0 25.25%;
- align-self:start;object-fit:contain;transform-origin:50% 1%;
- filter:drop-shadow(2px 5px 6px #5f371745);
-}
-.timeline-garlands img + img{margin-left:-.35%}
-.timeline-bell{
- position:absolute;top:.52rem;width:auto;height:clamp(6.1rem,13.3vw,11.4rem);
- transform-origin:50% 0;filter:drop-shadow(4px 5px 4px #6f411e4a);
-}
-.bell-left{left:12.3%}.bell-right{right:12.3%}
 .timeline .schedule-intro{position:relative;padding:0;margin:0 auto clamp(1.55rem,3.4vw,2.2rem)}
 .timeline-crest{display:block;width:clamp(8.25rem,23vw,16rem);height:auto;margin:0 auto -.32rem;color:#ae621d;opacity:.75}
 .timeline h2{
@@ -108,33 +88,14 @@
 }
 .timeline-copy p{margin:0 0 .46rem;color:var(--timeline-ink);text-transform:uppercase;font:500 clamp(.73rem,1.05vw,.84rem)/1.4 var(--font-utility);letter-spacing:.135em}
 .timeline .timeline-event .timeline-lotus{margin-top:auto;width:2.32rem;height:1.55rem;display:block;color:#a76523;opacity:1}
-.timeline-still{position:relative;margin:clamp(1.4rem,2.75vw,2.8rem) auto clamp(.5rem,1.1vw,1.2rem);width:min(100%,64rem);pointer-events:none}
-.timeline-still img{width:100%;height:auto;display:block}
 @media (max-width:42rem){
  .timeline.schedule{--seal:4.38rem;padding-inline:1.28rem;padding-top:clamp(6.5rem,19vw,8.1rem)}
- .timeline-garlands img{width:50.25%;flex-basis:50.25%;max-width:15rem}
- .timeline-garlands img:nth-child(n+3){display:none}
- .bell-left{left:11%}.bell-right{right:11%}
- .timeline-bell{height:clamp(6.5rem,25vw,9.75rem)}
  .timeline .label{letter-spacing:.17em}
  .timeline-sequence{width:min(100%,18rem)}
  .timeline .timeline-event .timeline-copy{min-height:7.3rem;padding:.63rem 1.08rem 1.16rem}
  .timeline .timeline-event h3{font-size:clamp(1.42rem,6.4vw,1.8rem);margin:.52rem 0 .35rem}
- .timeline-still{width:calc(100% + 1.25rem);margin-inline:-.625rem;min-height:5.2rem;margin-top:1.15rem;display:grid;align-items:end}
 }
 @media (prefers-reduced-motion:no-preference){
- .timeline-garlands img{animation:swag-breeze 9.4s ease-in-out infinite;animation-play-state:paused}
- .timeline-garlands img:nth-child(2){animation-delay:-2.7s;animation-duration:10.6s}
- .timeline-garlands img:nth-child(3){animation-delay:-6.2s;animation-duration:11.9s}
- .timeline-garlands img:nth-child(4){animation-delay:-1.8s;animation-duration:9.9s}
- .timeline-bell{animation:brass-pendulum 7.5s ease-in-out infinite;animation-play-state:paused}
- .bell-right{animation-delay:-2.2s;animation-duration:8.7s}
- .timeline-hangings.is-in-view :is(.timeline-garlands img,.timeline-bell){animation-play-state:running}
- @keyframes swag-breeze{
-  0%,100%{transform:perspective(560px) rotateX(-5deg) skewX(-1.1deg)}
-  48%{transform:perspective(560px) rotateX(8deg) skewX(1.25deg)}
- }
- @keyframes brass-pendulum{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4.7deg)}}
  .timeline .timeline-event.motion-wait:not(:focus-within){opacity:0;transform:none}
  .timeline .timeline-event.motion-in{animation:timeline-rise .88s cubic-bezier(.18,.67,.28,1) both}
  .timeline .timeline-event.motion-in .timeline-medallion{animation:timeline-seal .76s .08s cubic-bezier(.18,.67,.28,1) both}
@@ -147,38 +108,9 @@
  @keyframes timeline-content{from{translate:0 12px}to{translate:0 0}}
  @keyframes timeline-seal{from{opacity:0;transform:translateY(-4px) scale(.96)}to{opacity:1;transform:none}}
 }
-.timeline-side-trim{
- position:absolute;z-index:1;inset:.45rem 0 auto;pointer-events:none;
- height:clamp(15.75rem,43vw,35rem);
-}
-.timeline-side-strand{
- position:absolute;top:0;left:clamp(.25rem,.54vw,.6rem);
- display:block;height:100%;width:auto;transform-origin:50% 0;
- filter:drop-shadow(2px 3px 3px #733c214a);
-}
-.timeline-side-strand--right{
- left:auto;right:clamp(.25rem,.54vw,.6rem);height:98.5%;
- transform:scaleX(-1);filter:drop-shadow(-2px 3px 3px #733c214a);
-}
-@media(prefers-reduced-motion:no-preference){
- .timeline-side-strand{
-  animation:timeline-edge-sway 8.9s ease-in-out infinite paused;
-  --edge-sway-a:.61deg;--edge-sway-b:-1.55deg;
- }
- .timeline-side-strand--right{
-  animation-duration:10.1s;animation-delay:-2.7s;
-  --edge-sway-a:-.54deg;--edge-sway-b:1.38deg;
- }
- .timeline-side-trim.is-in-view .timeline-side-strand{animation-play-state:running}
- @keyframes timeline-edge-sway{
-  0%,100%{rotate:var(--edge-sway-a)}
-  50%{rotate:var(--edge-sway-b)}
- }
-}
 @media(min-width:42.001rem){
  .timeline.schedule{padding-top:clamp(6.2rem,11.1vw,8.65rem)}
  .timeline .timeline-event .timeline-copy{min-height:clamp(9.35rem,14vw,10.35rem)}
- .timeline-still{width:min(100%,53.5rem)}
 }
 /* A decorative SVG must not set the height of its responsive card. */
 .timeline .timeline-event .timeline-plate{
@@ -211,7 +143,6 @@
 
 /* Allow the lower scenes to breathe on wide screens without stretching the illustrations or text. */
 @media(min-width:74rem){
- .timeline-still{width:min(100%,clamp(53.5rem,56vw,65rem))}
  .countdown{padding-block:clamp(3.55rem,4.4vw,5.2rem)}
  .countdown .clock{width:min(100%,clamp(43rem,48vw,57rem))}
  .card > footer{padding-block:clamp(2.6rem,3.6vw,4.2rem)}

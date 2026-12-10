@@ -85,7 +85,7 @@
 .guest-rsvp-status[data-state=saved]{color:#24452d;border-color:#779175;background:#e9efdf}
 .guest-rsvp-status[data-state=error]{color:#752920;border-color:#b57865;background:#fff1e5}
 :root[lang=te] .guest-rsvp :is(h2,p,label,legend,button,input,textarea,.rsvp-label,.rsvp-help){font-family:var(--invitation-telugu),sans-serif}
-:root[lang=te] .guest-rsvp h2{font-size:clamp(1.9rem,6.6vw,3.25rem);line-height:1.17;letter-spacing:0}
+:root[lang=te] .guest-rsvp h2{font-size:clamp(1.9rem,6.6vw,3.25rem);line-height:1.17;letter-spacing:0;margin-block-end:.45rem}
 :root[lang=te] .guest-rsvp-heading p{font-style:normal;font-weight:400}
 :root[lang=te] .guest-rsvp :is(.rsvp-label,.guest-rsvp-choices label,.guest-rsvp-send){font-size:1.08rem}
 @media(max-width:32rem){

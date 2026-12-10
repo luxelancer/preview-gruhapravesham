@@ -25,10 +25,7 @@ body{background:var(--mat)}
 .welcome-line{font-size:clamp(.94rem,3.05cqw,1.2rem);color:#513a28;max-width:19rem;margin:.8rem auto 0;text-wrap:balance;line-height:1.45}
 .welcome-copy .rule{margin:.8rem auto;width:min(55%,11rem);color:#a87e43}
 .welcome-copy .date{font-size:clamp(.89rem,3.15cqw,1.18rem);font-weight:700;color:#3f422b;margin:0}
-.welcome-controls{min-height:6.05rem;display:flex;justify-content:center;align-items:center;gap:clamp(.5rem,4vw,1.75rem);margin:0 auto;max-width:38rem}
-.welcome-controls .bell{margin:0;color:#47382a;display:flex;align-items:center;gap:.37rem;padding:.32rem;min-height:44px}
 .bell svg{width:1.6rem;height:1.85rem}
-.welcome-controls .small-link{color:#283e2c;text-decoration-thickness:1px;padding-inline:.35rem}
 .blessings{background:#f5ecd9;border-top:1px solid #b5966370}
 .blessings::before,.schedule::before,.countdown::before,footer::before{display:none}
 .blessings .lotus{color:#906332;margin-bottom:.55rem}
@@ -58,8 +55,6 @@ footer .footer-note{font-size:.99rem;margin:.65rem 0}
  .welcome-copy .rule{margin:.55rem auto}
  .welcome-line{margin-top:.55rem}
  .welcome-copy .lotus{margin-bottom:.3rem}
- .welcome-controls{min-height:4.8rem;gap:.65rem}
- .welcome-controls .small-link,.bell span{font-size:.82rem}
  .family p+p{border-top:1px solid #ad905b70;padding-top:.7rem}
  .schedule{padding-inline:1.18rem}
 }

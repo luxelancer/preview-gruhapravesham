@@ -59,9 +59,6 @@ h2{font-size:clamp(1.85rem,6vw,3.12rem);letter-spacing:-.018em}
  .welcome .garden{grid-row:1;grid-column:2;width:100%;aspect-ratio:1.37;margin:0;object-fit:cover;mask-image:radial-gradient(ellipse 63% 59% at 51% 58%,black 62%,transparent 100%)}
  .welcome h1{font-size:clamp(2.7rem,5vw,4.28rem)}
  .welcome .names{font-size:clamp(2.35rem,4.2vw,3.65rem)}
- .welcome-controls{display:flex;align-items:center;justify-content:center;gap:1.15rem;grid-column:1/-1;margin-top:1.2rem}
- .welcome-controls .bell{margin:0}
- .welcome-controls .small-link{margin:0}
  .events{grid-template-columns:repeat(3,minmax(0,1fr));max-width:58rem;gap:1rem}
  .events li{display:flex;flex-direction:column;justify-content:flex-start;gap:.55rem;text-align:center;padding:1.2rem .8rem}
  .events li svg{width:4.4rem;flex:none}

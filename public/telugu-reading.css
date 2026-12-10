@@ -16,6 +16,10 @@
  white-space:normal;
  line-height:1.35;
 }
+@media (max-width:360px) and (orientation:portrait) {
+ :root[lang=te] .welcome .welcome-copy .date{font-size:1.08rem}
+ :root[lang=te] .welcome .welcome-copy .date time{padding-inline:.58em}
+}
 :root[lang=te] .invocation.invocation--hero {
  font-size:clamp(1.13rem,2vw,1.38rem);
  line-height:1.4;

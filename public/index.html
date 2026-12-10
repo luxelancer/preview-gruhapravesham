@@ -7,12 +7,28 @@
 <meta name="theme-color" content="#263527">
 <meta name="description" content="A housewarming invitation. Thursday, 24 December 2026.">
 <title>Yagna &amp; Manasa · Gruhapravesham</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+ html:not(.at-entrance) #entrance{display:none}
+ html.at-entrance body{overflow:hidden}
+ html.at-entrance #invitation:not(.synced-arrival){visibility:hidden}
+ :root[lang=en] .entrance-language[lang=te],:root[lang=te] .entrance-language[lang=en]{display:none}
+</style>
+<script>
+ const invitationRoot = document.documentElement;
+ if (!location.hash) invitationRoot.classList.add('at-entrance');
+ try {
+   if (localStorage.getItem('temple-garden-language') === 'te') invitationRoot.lang = 'te';
+ } catch {}
+ document.addEventListener('DOMContentLoaded', () => {
+   if (document.querySelector('#open:disabled')) invitationRoot.classList.remove('at-entrance');
+ }, {once:true});
+</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="editorial.css">
 <link rel="stylesheet" href="cinema.css">
 <link rel="stylesheet" href="motion.css">
-<link rel="stylesheet" href="ornaments.css">
 <link rel="stylesheet" href="supplied-hero.css">
 <link rel="stylesheet" href="entrance-cue.css">
 <link rel="stylesheet" href="threshold.css">
@@ -34,8 +50,8 @@
 <link rel="stylesheet" href="invitation-flow.css">
 <link rel="stylesheet" href="entrance-music.css">
 <script src="location.js" type="module"></script>
-<script src="language.js" defer></script>
 <script src="rsvp.js" type="module"></script>
+<script src="language.js" defer></script>
 <script src="invite.js" defer></script>
 <script src="depth.js" defer></script>
 <script src="hero-sway.js" defer></script>
@@ -56,27 +72,30 @@
  <symbol id="timeline-meal" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 49h54l-3 5H8Zm5-5a22 22 0 0 1 44 0Zm7-6c3-6 7-8 11-9M29 22a3 3 0 1 1 6 0m-10-4c-5-4 4-7 0-12m10 10c-4-5 4-7 1-12m9 15c-4-4 4-6 1-10"/></g></symbol>
 </svg>
 <audio id="entrance-music" src="art/entrance-music.mp3" preload="none" aria-hidden="true"></audio>
-<div class="invitation-controls">
+<header class="invitation-controls" aria-label="Invitation controls" data-te-label="ఆహ్వాన నియంత్రణలు">
 <button class="invitation-music" id="music-control" type="button" aria-label="Play background music" hidden>
  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.4V6.5l9-2v10.9M10 17.4c0 1.1-1.3 2.2-2.9 2.5-1.6.3-2.9-.4-2.9-1.5s1.3-2.2 2.9-2.5c1.6-.3 2.9.4 2.9 1.5Zm9-2c0 1.1-1.3 2.2-2.9 2.5-1.6.3-2.9-.4-2.9-1.5s1.3-2.2 2.9-2.5c1.6-.3 2.9.4 2.9 1.5Z"/></svg>
  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></svg>
 </button>
 <div class="language-switch" role="group" aria-label="Invitation language" data-te-label="ఆహ్వాన భాష" hidden>
- <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+ <button type="button" data-language="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
  <button type="button" data-language="te" lang="te" aria-label="తెలుగు" aria-pressed="false">తెలుగు</button>
 </div>
-</div>
-<section class="gate" id="entrance" aria-label="Invitation entrance" data-te-label="ఆహ్వాన ప్రవేశం" hidden>
+</header>
+<section class="gate" id="entrance" aria-labelledby="entrance-title">
  <div class="gate-ambient" aria-hidden="true"></div>
  <div class="gate-frame">
   <div class="gate-art" aria-hidden="true"></div>
   <div class="portal" aria-hidden="true"><div></div></div><i class="leaf left" aria-hidden="true"></i><i class="leaf right" aria-hidden="true"></i>
-  <button id="open" class="door-open" type="button" aria-label="Open the invitation" data-te-label="ఆహ్వానాన్ని తెరవండి" aria-controls="invitation"></button>
+  <button id="open" class="door-open" type="button" aria-controls="invitation" disabled>
+   <span class="sr entrance-language" lang="en">Open the invitation</span>
+   <span class="sr entrance-language" lang="te">ఆహ్వానాన్ని తెరవండి</span>
+  </button>
  </div>
  <div class="door-lettering">
   <svg class="door-emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#timeline-kalash"/></svg>
-  <p data-te="మా నూతన గృహప్రవేశానికి ఇదే ఆహ్వానం">You are cordially invited to our</p>
-  <h2 data-te="గృహప్రవేశం">Gruhapravesham</h2>
+  <p><span class="entrance-language" lang="en">You are cordially invited to our</span><span class="entrance-language" lang="te">మా నూతన గృహప్రవేశానికి ఇదే ఆహ్వానం</span></p>
+  <h2 id="entrance-title"><span class="entrance-language" lang="en">Gruhapravesham</span><span class="entrance-language" lang="te">గృహప్రవేశం</span></h2>
   <div class="door-rule" aria-hidden="true">
    <svg viewBox="0 0 144 44">
     <use href="#lotus" x="36" width="72" height="44"/>
@@ -84,7 +103,7 @@
    </svg>
   </div>
  </div>
- <button class="entrance-action" type="button" aria-controls="invitation">
+ <button class="entrance-action" type="button" aria-controls="invitation" disabled>
   <svg class="door-plaque" viewBox="0 0 320 76" preserveAspectRatio="none" aria-hidden="true">
    <defs>
     <path id="door-plaque-frame" d="M25 3h270c10 0 12 10 15 20 2 7 5 12 8 15-3 3-6 8-8 15-3 10-5 20-15 20H25c-10 0-12-10-15-20-2-7-5-12-8-15 3-3 6-8 8-15C13 13 15 3 25 3Z"/>
@@ -99,7 +118,7 @@
    <use href="#door-plaque-frame" class="door-plaque-rim"/>
    <use href="#door-plaque-frame" class="door-plaque-inset" transform="translate(7 5) scale(.956 .868)"/>
   </svg>
-  <span data-te="తెరవండి">Open</span>
+  <span class="entrance-language" lang="en">Open</span><span class="entrance-language" lang="te">తెరవండి</span>
   <svg class="door-link-chevron" viewBox="0 0 12 16" aria-hidden="true"><path d="m3 2 6 6-6 6"/></svg>
  </button>
 </section>

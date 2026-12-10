@@ -10,7 +10,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
  .cinematic-reveal .welcome-copy > .rule{--show-at:3.36s}
  .cinematic-reveal .welcome-copy > .date{--show-at:3.43s}
  .cinematic-reveal .welcome-copy > .card-families{--show-at:3.55s}
- .cinematic-reveal .welcome-controls{animation:hero-arrive .68s 3.74s both}
  .cinematic-reveal .welcome::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,#fff3bd77,transparent 59%);animation:warm-light 1.1s 2.58s both}
  .motion-wait{opacity:.01;transform:translateY(1.12rem)}
  .motion-in{animation:section-arrive .73s cubic-bezier(.17,.65,.23,1) both}

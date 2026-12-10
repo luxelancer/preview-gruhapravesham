@@ -4,6 +4,7 @@ import { venue, googleMapsLink } from '../public/location-config.js';
 
 const localStart = time => event.date + 'T' + time + ':00+05:30';
 const start = new Date(localStart(event.ceremonies.housewarming));
+const calendarTimestamp = date => date.toISOString().replace(/[-:]/g, '').replace('.000', '');
 function format(locale, options, date = start) {
   return date.toLocaleString(locale, { timeZone: 'Asia/Kolkata', ...options });
 }
@@ -54,6 +55,8 @@ function renderCalendar() {
   const maps = googleMapsLink(venue.mapsUrl);
   const note = venue.sample ? 'Sample pin only. Check the invitation for confirmed directions.' : 'Directions';
   const { housewarming, pooja, lunch } = event.ceremonies;
+  const end = new Date(localStart(event.calendarEndsAt));
+  if (!(end > new Date(localStart(lunch)))) throw new Error('The calendar end must be after lunch.');
   const description = [
     'Schedule (India Standard Time)',
     times(housewarming).en + ' — Gruhapravesham',
@@ -63,10 +66,11 @@ function renderCalendar() {
   ].filter(Boolean).join('\n');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Luxelancer//Temple Garden Invitation//EN',
     'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + event.uid,
-    'DTSTAMP:20261210T080000Z', 'DTSTART:' + start.toISOString().replace(/[-:]/g, '').replace('.000', ''),
+    'DTSTAMP:20261210T080000Z', 'DTSTART:' + calendarTimestamp(start), 'DTEND:' + calendarTimestamp(end),
     "SUMMARY:Yagna & Manasa's Gruhapravesham", 'LOCATION:' + calendarText(location),
     'DESCRIPTION:' + calendarText(description),
-    'URL:https://temple-garden-gruhapravesham.afloatpesto4.chatgpt.site/', 'END:VEVENT', 'END:VCALENDAR', ''
+    ...(event.siteUrl ? ['URL:' + new URL(event.siteUrl).href] : []),
+    'END:VEVENT', 'END:VCALENDAR', ''
   ].map(foldLine).join('\r\n');
 }
 export async function renderEventFiles() {

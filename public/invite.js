@@ -41,12 +41,16 @@
     }
   });
   reflectMusic();
-  if (!location.hash) {
-    gate.hidden = false;
+  const root = document.documentElement;
+  if (root.classList.contains('at-entrance')) {
     main.inert = true;
-    document.body.classList.add('at-entrance');
+    opening.disabled = false;
+    openButton.disabled = false;
     if (!navigator.connection?.saveData) music.preload = 'auto';
-  } else musicControl.hidden = false;
+  } else {
+    gate.hidden = true;
+    musicControl.hidden = false;
+  }
   let openingTimer;
   let frameId;
   function enter() {
@@ -58,7 +62,7 @@
     main.classList.remove('synced-arrival');
     main.removeAttribute('style');
     main.inert = false;
-    document.body.classList.remove('at-entrance');
+    root.classList.remove('at-entrance');
     window.scrollTo({top:0,left:0,behavior:'instant'});
     musicControl.hidden = false;
     reflectMusic();
@@ -174,15 +178,6 @@
       enter();
     }
   });
-  const hangings = document.querySelectorAll('.timeline-hangings, .timeline-side-trim');
-  if (hangings.length && 'IntersectionObserver' in window) {
-    const breeze = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        target.classList.toggle('is-in-view', isIntersecting);
-      }
-    });
-    hangings.forEach(element => breeze.observe(element));
-  }
   if ('IntersectionObserver' in window && !reduce.matches) {
     const appear = new IntersectionObserver(entries => {
       entries.forEach(({isIntersecting, target}) => {
@@ -192,7 +187,7 @@
         appear.unobserve(target);
       });
     }, {threshold:.12});
-    for (const target of document.querySelectorAll('.schedule-intro, .timeline-still, .countdown > *, footer > :not(.footer-muggulu)')) {
+    for (const target of document.querySelectorAll('.schedule-intro, .countdown > *, footer > :not(.footer-muggulu)')) {
       target.classList.add('motion-wait');
       appear.observe(target);
     }

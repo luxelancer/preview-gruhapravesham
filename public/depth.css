@@ -26,7 +26,6 @@
   scale:calc(1 + var(--scene-depth,0) * .025);
   transform-origin:50% 96%;
  }
- .depth-enabled .timeline .timeline-still img{translate:0 calc(var(--scene-depth,0) * -13px)}
  .depth-enabled .timeline .schedule-intro::before,
  .depth-enabled .card > .countdown::before,
  .depth-enabled .card > footer::before{
