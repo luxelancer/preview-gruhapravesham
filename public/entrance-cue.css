@@ -1,4 +1,13 @@
 /* Keep the whole scene tappable; the outlined hand is only a visual cue. */
+.gate .quiet-entry{
+ position:absolute;z-index:20;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;
+ transform:translateX(-50%);display:grid;place-items:center;min-height:44px;
+ padding:0 1.2rem;border:1px solid #cfb888;border-radius:2rem;
+ background:#32241e;color:#fff1d1;text-decoration:underline;text-underline-offset:.2em;
+ white-space:nowrap;
+}
+.gate .quiet-entry:focus-visible{outline:3px solid #fff1d1;outline-offset:3px}
+.gate.is-opening .quiet-entry{visibility:hidden}
 .gate .door-hit{padding:0;outline:none;-webkit-tap-highlight-color:transparent}
 .gate .door-hit .tap-cue{
  position:absolute;inset:auto;left:50%;top:clamp(14.5rem,67%,calc(100% - 3rem));

@@ -64,6 +64,14 @@
     heading.focus({preventScroll:true});
   }
   const Audio = window.AudioContext || window.webkitAudioContext;
+  gate.querySelector('.quiet-entry').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    enter();
+    history.replaceState(null, '', '#schedule');
+    schedule.scrollIntoView({block:'start',behavior:'instant'});
+    schedule.querySelector('#schedule-title').focus({preventScroll:true});
+  });
   let audio;
   function playEntranceTap() {
     if (!Audio) return;
@@ -131,6 +139,7 @@
   opening.addEventListener('click', () => {
     if (opening.disabled) return;
     opening.disabled = true;
+    gate.querySelector('.quiet-entry').hidden = true;
     window.scrollTo({top:0,left:0,behavior:'instant'});
     const noMotion=reduce.matches;
     const attempt=++musicAttempt;
