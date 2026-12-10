@@ -1,3 +1,5 @@
+import { createOrnamentMotion } from './ornament-motion.js';
+
 (() => {
   const hero = document.querySelector('.welcome');
   const image = hero?.querySelector('.supplied-hero-art img');
@@ -6,15 +8,16 @@
   const gate = document.getElementById('entrance');
   if (!canvas || !stage || !image || !gate) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const ctx = canvas.getContext('2d', { alpha: false });
   const still = stage.getContext('2d', { alpha: false });
   if (!still) return;
-  // Authored normalized regions: left/right bell centers, bell width and y bounds, then toran bounds.
+  const motion = createOrnamentMotion(canvas);
+  // Garland edges, rope and leaf tips, followed by the bell pivots and travel bounds.
+  // Heights and widths are measured in source-image width units.
   const maps = {
-    phone: [.285, .716, .037, .101, .214, .128, .858, .102, .181, 4],
-    tablet: [.269, .735, .026, .104, .283, .132, .866, .106, .209, 4],
-    wide: [.260, .739, .025, .099, .284, .123, .876, .103, .204, 4],
-    desktop: [.259, .737, .027, .102, .313, .128, .876, .103, .229, 4],
+    phone: { foliage:[.137,.863,.177,.302], bell:[.285,.717,.171,.047,.222], tassels:[.445,.343] },
+    tablet: { foliage:[.128,.871,.082,.169], bell:[.268,.733,.078,.036,.144], tassels:[.253,.194] },
+    wide: { foliage:[.113,.886,.069,.139], bell:[.258,.740,.065,.034,.119], tassels:[.215,.166] },
+    desktop: { foliage:[.117,.882,.066,.134], bell:[.258,.737,.062,.034,.120], tassels:[.214,.158] },
   };
   // Reshape the spacing between motifs, not the whole photo. Keep the carved
   // header, central opening and rangoli in separate continuous vertical bands.
@@ -27,9 +30,7 @@
   const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
   // Everything above this point in the phone artwork includes the carved frame or rangoli.
   const phoneFloorTail = .875;
-  let raf = 0, last = 0, elapsed = 0, visible = false, dirty = true, layout;
-  const TAU = Math.PI * 2;
-  const smooth = x => { x = Math.max(0, Math.min(x, 1)); return x * x * (3 - 2 * x); };
+  let visible = false, layout;
   function size() {
     const src = image.currentSrc.split('/').pop();
     const key = src?.replace(/^hero-temple-/, '').replace(/\.webp$/, '');
@@ -40,8 +41,7 @@
     const fitted = width * native / image.naturalWidth;
     const dpr = Math.min(devicePixelRatio || 1, width < 640 ? 1.35 : 1.45, 2400 / width, 2450 / height);
     if (layout?.src === src && layout.width === width && layout.stageHeight === height && layout.stageDpr === dpr) {
-      dirty = false;
-      return true;
+      return;
     }
     stage.width=Math.round(width*dpr);
     stage.height=Math.round(height*dpr);
@@ -59,87 +59,35 @@
       const a=Math.round(to[i]*stage.height/height),b=Math.round(to[i+1]*stage.height/height);
       still.drawImage(image,0,y0,image.naturalWidth,y1-y0,0,a,stage.width,b-a);
     }
-    canvas.classList.remove('is-rendering');
-    last=0;
-    canvas.width = Math.min(stage.width, Math.round(width * 1.15), 1600);
-    const motionDpr = canvas.width / width;
-    canvas.height = Math.round(dstHead*motionDpr);
-    canvas.style.height = `${dstHead}px`;
-    ctx?.setTransform(motionDpr, 0, 0, motionDpr, 0, 0);
-    layout = { src, m, width, height:dstHead/head, stageHeight:height, stageDpr:dpr,
-      sx:image.naturalWidth/width, sy:native/(dstHead/head), dpr:motionDpr };
-    dirty = false;
-    return true;
-  }
-  function tile(x, y, w, h, a, b, dw, dh) {
-    if (w > 0 && h > 0 && dw > 0 && dh > 0) {
-      ctx.drawImage(image, x * layout.sx, y * layout.sy, w * layout.sx, h * layout.sy, a, b, dw, dh);
-    }
-  }
-  function toran(t, gain) {
-    const {m,width,height,dpr} = layout;
-    const x0 = m[5] * width, x1 = m[6] * width;
-    const top = m[7] * height, bottom = m[8] * height, h = bottom - top;
-    const a = top + h * .16, b = top + h * .82;
-    const n = Math.min(52, Math.max(26, Math.ceil((x1 - x0) / 15)));
-    const pixel = 1 / dpr;
-    for (let i = 0; i < n; i++) {
-      const u = (i + .5) / n, arch = u * m[9];
-      const anchors = Math.pow(Math.sin(Math.PI * (arch % 1)), .8);
-      const offset = (Math.sin(t * TAU / 8.9 + Math.floor(arch) * 1.43) * 3.3
-        + Math.sin(t * TAU / 6.7 + arch * 2.1) * 1.05) * anchors * gain;
-      const x = Math.round((x0 + (x1-x0) * i / n) * dpr) * pixel;
-      const next = Math.round((x0 + (x1-x0) * (i+1) / n) * dpr) * pixel;
-      const w = next - x;
-      tile(x,top,w,a-top,x,top,w,a-top+offset);
-      tile(x,a,w,b-a,x,a+offset,w,b-a);
-      tile(x,b,w,bottom-b,x,b+offset,w,bottom-b-offset);
-    }
-  }
-  function bell(center, t, gain, index) {
-    const {m,width,height,dpr} = layout;
-    const x0 = (center-m[2]) * width, x1 = (center+m[2]) * width, w=x1-x0;
-    const top = m[3]*height, bottom = m[4]*height, span=bottom-top;
-    const a=x0+w*.20, b=x1-w*.20, pixel=1/dpr;
-    const tip = Math.min(8.8, Math.max(3.15, height*.0075))
-      * Math.sin(t * TAU / (index ? 8.8 : 7.6) + (index ? 1.73 : 0)) * gain;
-    const rows=16;
-    for (let i=0; i<rows; i++) {
-      const u=(i+.5)/rows;
-      const y=Math.round((top+span*i/rows)*dpr)*pixel;
-      const end=Math.round((top+span*(i+1)/rows)*dpr)*pixel;
-      const dy=end-y;
-      // Chain mount stays fixed; soften only the blank wall beyond the clapper.
-      const offset=tip*Math.min(u/.76,1)*(1-smooth((u-.86)/.14));
-      tile(x0,y,a-x0,dy,x0,y,a-x0+offset,dy);
-      tile(a,y,b-a,dy,a+offset,y,b-a,dy);
-      tile(b,y,x1-b,dy,b+offset,y,x1-b-offset,dy);
-    }
-  }
-  const active = () => visible && gate.hidden && !reduce.matches && !document.hidden;
-  function tick(now) {
-    raf=0;
-    if (!active() || !ctx) return;
-    if (dirty && !size()) return;
-    if (last && now-last<33) { raf=requestAnimationFrame(tick); return; }
-    const firstFrame=!last;
-    if (!firstFrame) elapsed+=Math.min(now-last,70);
-    last=now;
-    const {width,dpr,m} = layout, h=canvas.height/dpr;
-    tile(0,0,width,h,0,0,width,h);
-    const gain=smooth(elapsed/1150), t=elapsed/1000;
-    toran(t,gain);bell(m[0],t,gain,0);bell(m[1],t,gain,1);
-    if (firstFrame) canvas.classList.add('is-rendering');
-    raf=requestAnimationFrame(tick);
+    // Map ornament anchors through the same vertical bands as the static artwork.
+    const [left,right,rope,tips] = m.foliage;
+    const [bellLeft,bellRight,pivot,bellMargin,bellLength] = m.bell;
+    const mapY = y => {
+      const nativeY = y * image.naturalWidth / native;
+      const band = from.findIndex((end,index) => index > 0 && nativeY <= end);
+      if (band < 1) return 1;
+      return (to[band - 1] + (to[band] - to[band - 1]) *
+        (nativeY - from[band - 1]) / (from[band] - from[band - 1])) / width;
+    };
+    const top = mapY(rope), bottom = mapY(tips);
+    const bellTop = mapY(pivot), bellEnd = mapY(pivot + bellLength);
+    const hanging = m.tassels.map(mapY);
+    const end = Math.max(top + (bottom - top) * 1.29, bellEnd, ...hanging);
+    const bandHeight = Math.min(height, Math.ceil(width * (end + .012)));
+    const rows = Math.min(stage.height, Math.round(stage.height * bandHeight / height));
+    motion.setScene({
+      source:stage, rows, width, height:rows * height / stage.height, drapes:0, hanging,
+      foliage:[left,right,top,bottom],
+      bells:[[bellLeft,bellTop,bellMargin,bellEnd-bellTop],[bellRight,bellTop,bellMargin,bellEnd-bellTop]],
+    });
+    layout = {src, width, stageHeight:height, stageDpr:dpr};
   }
   function update() {
-    const play=active();
-    if (play && ctx && !raf) { last=0;raf=requestAnimationFrame(tick); }
-    if (!play && raf) { cancelAnimationFrame(raf);raf=0; }
-    if (reduce.matches) canvas.classList.remove('is-rendering');
+    motion.setPlaying(visible && gate.hidden && !reduce.matches && !document.hidden);
   }
   function reframe() {
-    dirty=true;size();update();
+    size();
+    update();
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update();}).observe(canvas);
