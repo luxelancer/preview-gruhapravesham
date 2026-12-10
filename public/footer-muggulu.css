@@ -68,6 +68,13 @@
 .muggulu-footer .footer-note{
  color:#ffebd4;margin:clamp(.95rem,2.8vw,1.6rem) auto 0;text-wrap:balance;
 }
+@media (max-width:39rem), (max-width:60rem) and (max-height:30rem) {
+ .muggulu-footer .card-families,.muggulu-footer .footer-note{
+  font-size:clamp(1.2rem,4.85vw,1.38rem);
+  line-height:1.45;
+  overflow-wrap:anywhere;
+ }
+}
 .footer-signature{
  position:relative;display:flex;align-items:center;justify-content:center;
  gap:clamp(.62rem,1.8vw,1.55rem);margin:clamp(.95rem,2.4vw,1.4rem) 0 0;

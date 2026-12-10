@@ -89,6 +89,16 @@
 @media(max-height:34rem) and (min-aspect-ratio:901/1000){
  :root[lang=te] .welcome #heading ~ .welcome-line{font-size:1.1rem;line-height:1.28}
 }
+@media (max-width:39rem), (max-width:60rem) and (max-height:30rem) {
+ :root[lang=te] .welcome #heading ~ .welcome-line{
+  font-size:clamp(1.36rem,5.55vw,1.5rem);
+  line-height:1.3;
+ }
+ :root[lang=te] .muggulu-footer .card-families,
+ :root[lang=te] .muggulu-footer .footer-note{
+  font-size:clamp(1.45rem,5.9vw,1.65rem);
+ }
+}
 @media(min-width:43rem) and (min-aspect-ratio:901/1000){
  :root[lang=te] .welcome h1#heading{
   --te-title-span:min(76vw,max(100%,36rem));
