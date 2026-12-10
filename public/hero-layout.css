@@ -12,9 +12,6 @@
 .welcome h1,.welcome h1#heading{
  font-size:clamp(1.75rem,4.3vw,4.5rem);line-height:1.02;
 }
-:root[lang=te] .welcome h1#heading{
- font-size:clamp(1.55rem,3.9vw,3.6rem);line-height:1.26;
-}
 .welcome .host-names,:root[lang=te] .welcome .host-names{
  margin:.33rem auto 0;font-size:clamp(1.35rem,3.1vw,3.05rem);line-height:1.25;
 }
@@ -35,7 +32,6 @@
   width:min(74%,38rem);padding-top:calc(var(--stage-height)*.202);
  }
  .welcome h1#heading{font-size:clamp(1.55rem,7.15vw,3.5rem)}
- :root[lang=te] .welcome h1#heading{font-size:clamp(1.36rem,6vw,2.9rem)}
  .welcome .host-names,:root[lang=te] .welcome .host-names{font-size:clamp(1.35rem,5.35vw,2.5rem)}
  .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.87rem,3.42vw,1.1rem)}
 
@@ -57,7 +53,6 @@
   width:77%;padding-top:calc(var(--stage-height)*.264);
  }
  .welcome h1#heading{font-size:clamp(1.48rem,6.75svh,2.25rem)}
- :root[lang=te] .welcome h1#heading{font-size:clamp(1.4rem,6.5svh,2.2rem)}
  .welcome .host-names,:root[lang=te] .welcome .host-names{font-size:clamp(1.2rem,4.4svh,1.6rem);margin-top:.18rem}
  .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.82rem,2.9svh,1rem);margin-top:.24rem;line-height:1.28}
  .welcome .welcome-copy .date,:root[lang=te] .welcome .welcome-copy .date{margin-top:.32rem;font-size:.86rem}
@@ -104,7 +99,7 @@
  inline-size:max-content;max-inline-size:calc(100vw - 1.5rem);
  position:relative;left:50%;transform:translateX(-50%);
  margin:.32rem 0 .42rem;
- font-size:min(9.1vw,5.2rem,calc(var(--stage-height)*.113));
+ font-size:min(calc(.6rem + 6.5vw),5.2rem,calc(.25rem + var(--stage-height)*.113));
 }
 .hero-title-main{
  color:#681823;font:600 1em/1.02 Cormorant,Georgia,serif;
@@ -117,7 +112,7 @@
 :root[lang=te] .hero-title-en,.hero-title-te{display:none}
 :root[lang=te] .hero-title-te{display:inline}
 @media(max-height:30rem) and (orientation:landscape){
- .hero-title-en{margin-block:.12rem .2rem;font-size:min(8vw,calc(var(--stage-height)*.103))}
+ .hero-title-en{margin-block:.12rem .2rem;font-size:min(calc(.65rem + 6vw),calc(.45rem + 8.5svh))}
 }
 
 

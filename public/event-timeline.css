@@ -16,7 +16,8 @@
 .timeline .schedule-intro{position:relative;padding:0;margin:0 auto clamp(1.55rem,3.4vw,2.2rem)}
 .timeline-crest{display:block;width:clamp(8.25rem,23vw,16rem);height:auto;margin:0 auto -.32rem;color:#ae621d;opacity:.75}
 .timeline h2{
- margin:0;color:var(--wine);font:400 italic clamp(3rem,7.65vw,5.5rem)/.98 var(--italic);letter-spacing:-.056em;
+ margin:0;color:var(--wine);font:400 italic min(clamp(3rem,7.65vw,5.5rem),21vw)/.98 var(--italic);letter-spacing:-.056em;
+ text-wrap:balance;overflow-wrap:anywhere;
 }
 .timeline .label{
  margin:.9rem 0 .38rem;color:var(--timeline-ink);text-transform:uppercase;letter-spacing:.27em;
@@ -82,18 +83,18 @@
  box-shadow:inset 0 1px #ffe8b8;border-radius:999px;padding:.23rem .78rem;
  font:500 clamp(.96rem,1.85vw,1.13rem)/1.15 var(--font-utility);letter-spacing:.055em;
 }
-.timeline .timeline-event h3,.timeline .timeline-event:nth-child(2) h3{
- color:var(--wine);margin:.55rem 0 .5rem;font:500 clamp(1.31rem,2.65vw,2.05rem)/1.06 var(--font-copy);
+.timeline .timeline-event h3{
+ color:var(--wine);margin:.55rem 0 .5rem;font:500 min(clamp(1.42rem,calc(.95rem + 1.55vw),2.05rem),9vw)/1.16 var(--font-copy);
  letter-spacing:-.028em;min-height:0;text-wrap:balance;
 }
-.timeline-copy p{margin:0 0 .46rem;color:var(--timeline-ink);text-transform:uppercase;font:500 clamp(.73rem,1.05vw,.84rem)/1.4 var(--font-utility);letter-spacing:.135em}
+.timeline-copy p{margin:0 0 .46rem;color:var(--timeline-ink);text-transform:none;font:400 clamp(.93rem,1.15vw,1.04rem)/1.4 var(--font-utility);letter-spacing:0}
 .timeline .timeline-event .timeline-lotus{margin-top:auto;width:2.32rem;height:1.55rem;display:block;color:#a76523;opacity:1}
 @media (max-width:42rem){
  .timeline.schedule{--seal:4.38rem;padding-inline:1.28rem;padding-top:clamp(6.5rem,19vw,8.1rem)}
  .timeline .label{letter-spacing:.17em}
  .timeline-sequence{width:min(100%,18rem)}
  .timeline .timeline-event .timeline-copy{min-height:7.3rem;padding:.63rem 1.08rem 1.16rem}
- .timeline .timeline-event h3{font-size:clamp(1.42rem,6.4vw,1.8rem);margin:.52rem 0 .35rem}
+ .timeline .timeline-event h3{margin:.52rem 0 .35rem}
 }
 @media (prefers-reduced-motion:no-preference){
  .timeline .timeline-event.motion-wait:not(:focus-within){opacity:0;transform:none}
@@ -189,7 +190,8 @@
  padding-block:clamp(1.7rem,3vw,2.05rem) 1.55rem;
  row-gap:clamp(.25rem,.55vw,.45rem);
 }
-.timeline .timeline-events .timeline-event time {
+.timeline .timeline-copy :is(h3,p,time) {
  max-inline-size:100%;
  white-space:normal;
+ overflow-wrap:anywhere;
 }

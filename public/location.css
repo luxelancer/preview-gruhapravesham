@@ -6,7 +6,7 @@
 }
 .venue-location[hidden],.venue-location [hidden]{display:none!important}
 .venue-paper{
- position:relative;isolation:isolate;overflow:hidden;max-width:44.375rem;margin:auto;
+ position:relative;isolation:isolate;overflow:hidden;max-width:44.375rem;margin:auto;container-type:inline-size;
  padding:clamp(1.2rem,3.8vw,2.1rem) clamp(.9rem,4vw,2.2rem) clamp(1.55rem,4vw,2.7rem);
  background:radial-gradient(ellipse at 8% 3%,#efc98c63,transparent 37%),radial-gradient(ellipse at 96% 94%,#d193413b,transparent 42%),radial-gradient(ellipse at 50% 40%,#fff6e4 25%,#f8ebd2 79%,#f3e1bd 100%);
  border-radius:.28rem;box-shadow:0 .7rem 2.5rem #6b481a1c;
@@ -15,9 +15,13 @@
  position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;opacity:.18;
  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.5' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.venue-location h2{display:flex;align-items:baseline;justify-content:center;gap:.17em;color:#74271b;font:italic 600 clamp(3.35rem,9vw,5.2rem)/.97 VenueScript,Georgia,serif;margin:0}
+.venue-location h2{display:flex;align-items:baseline;justify-content:center;gap:.17em;color:#74271b;font:italic 600 min(clamp(3.35rem,9vw,5.2rem),22vw)/.97 VenueScript,Georgia,serif;margin:0}
+.venue-location h2 span{min-inline-size:0;overflow-wrap:anywhere}
 .venue-location h2 svg{flex:none;width:clamp(1.35rem,5.5vw,3.35rem);height:auto;transform:translateY(.05em)}
 .venue-location h2 svg:last-child{transform:translateY(.05em) scaleX(-1)}
+@container (max-width:10rem){
+ .venue-location h2 svg{display:none}
+}
 .venue-map-art{display:block;width:100%;height:auto;margin:.36rem auto 0;max-width:40.625rem}
 .venue-details{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:clamp(.6rem,3vw,1.2rem);margin:0 auto;max-width:33rem;padding-inline:clamp(.32rem,3vw,1rem)}
 .venue-details>svg{width:100%;height:auto;color:var(--venue-red);margin-block-start:.18rem}

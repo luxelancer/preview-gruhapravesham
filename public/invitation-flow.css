@@ -55,7 +55,7 @@
  font-family:VenueScript,Georgia,serif;font-style:italic;font-weight:600;
 }
 :root[lang=en] .card #count-title{
- font-size:clamp(2.05rem,6.5vw,4rem);line-height:1.02;letter-spacing:-.026em;
+ font-size:min(clamp(2.05rem,6.5vw,4rem),14vw);line-height:1.02;letter-spacing:-.026em;
  /* Static italic face: reinforce the letterforms without changing their shape or spacing. */
  -webkit-text-stroke:.022em currentColor;paint-order:stroke fill;
 }
@@ -86,15 +86,10 @@
 }
 #schedule #pooja-event .timeline-copy h3{
  margin:.5rem auto 0;
- line-height:1.16;letter-spacing:-.015em;font-weight:400;
- font-size:clamp(1.36rem,2.7vw,2.05rem);
- text-wrap:balance;
 }
 #schedule #pooja-event .timeline-copy p:not(.invocation){
- margin:.5rem 0 0;font-size:.93rem;line-height:1.4;letter-spacing:0;text-transform:none;
- color:#f3d1a1;font-weight:400;
+ margin:.5rem 0 0;color:#f3d1a1;
 }
 #schedule #pooja-event .pooja-portrait{width:min(100%,18.5rem);margin:.82rem auto .7rem}
 #schedule #pooja-event .invocation--pooja{margin:0;color:#ffe5bc;text-wrap:balance}
-:root[lang=te] #schedule #pooja-event .timeline-copy h3{font-size:clamp(1.62rem,3.12vw,2.24rem);line-height:1.29}
-:root[lang=te] #schedule #pooja-event .timeline-copy :is(time,p:not(.invocation)){font-size:1.16rem;line-height:1.38}
+:root[lang=te] #schedule #pooja-event .timeline-copy time{font-size:min(1.16rem,10vw);line-height:1.38}

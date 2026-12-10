@@ -27,16 +27,16 @@
  text-shadow:0 2px 4px #321004,0 0 16px #4e1709;
 }
 .door-lettering p{
- margin:.15em 0 .18em;font:500 clamp(.94rem,1.36vw,2.9svh)/1.2 var(--font-copy);
+ margin:.15em 0 .18em;font:500 min(clamp(.94rem,1.36vw,2.9svh),4.9svh)/1.2 var(--font-copy);
 }
 .door-lettering h2{
  margin:0;color:var(--invitation-gold);
- font:400 clamp(1.62rem,3.2vw,7svh)/1.02 var(--font-title);
+ font:400 min(clamp(1.62rem,3.2vw,7svh),9svh)/1.02 var(--font-title);
  letter-spacing:-.045em;
 }
 :root[lang=en] .door-lettering h2::first-letter{font-size:1.17em}
 .door-emblem{
- width:clamp(1.8rem,4vw,8.2svh);height:auto;
+ width:min(clamp(1.8rem,4vw,8.2svh),8.5svh);height:auto;
  color:var(--invitation-gold);filter:drop-shadow(0 1px 2px #471b05);
 }
 .door-rule{
@@ -60,7 +60,7 @@
  min-height:max(44px,6.7svh);padding:.5rem .85rem;
  grid-auto-flow:column;align-items:center;gap:.6em;
  color:#fff0c7;text-align:center;text-decoration:none;
- font:500 clamp(1.05rem,1.38vw,3svh)/1.15 var(--font-copy);
+ font:500 clamp(1.05rem,1.38vw,min(3svh,1.55rem))/1.15 var(--font-copy);
  filter:drop-shadow(0 5px 10px #300400ab);
 }
 .door-link-chevron{
@@ -92,14 +92,14 @@
  }
  #entrance .gate-art::after{background:radial-gradient(ellipse at 50% 42%,#2e0d0070,transparent 43%)}
  .door-lettering{top:26%;width:min(87vw,31rem)}
- .door-lettering p{font-size:clamp(.9rem,3.9vw,1.2rem)}
- .door-lettering h2{font-size:clamp(1.64rem,7.35vw,3rem)}
- .door-emblem{width:clamp(2.05rem,10vw,3.35rem)}
+ .door-lettering p{font-size:min(clamp(.9rem,3.9vw,1.2rem),6.2vw)}
+ .door-lettering h2{font-size:min(clamp(1.64rem,7.35vw,3rem),10.5vw)}
+ .door-emblem{width:min(clamp(2.05rem,10vw,3.35rem),8svh)}
  .door-rule{width:66%}
 }
 @media(orientation:landscape) and (max-height:500px){
  .door-lettering{top:21%}
- .entrance-action{top:62%}
+ .entrance-action{top:65%}
 }
 @media(prefers-reduced-motion:no-preference){
  .door-lettering{transition:opacity .27s ease-out}

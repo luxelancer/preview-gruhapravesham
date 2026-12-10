@@ -38,7 +38,7 @@
  .timeline-thoranam-bell {height:clamp(5rem,18vw,8.5rem)}
 }
 @media (max-width:540px) and (orientation:portrait) {
- .timeline.schedule {padding-inline:clamp(1.75rem,8.5vw,3rem)}
+ .timeline.schedule {padding-inline:clamp(1.1rem,8.5vw,3rem)}
  .timeline-thoranam-bell {left:10%}
  .timeline-thoranam-bell--right {left:auto;right:10%}
 }

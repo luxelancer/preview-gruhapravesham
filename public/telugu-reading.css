@@ -38,7 +38,7 @@
  line-height:1.4;
 }
 :root[lang=te] #schedule .timeline-event h3 {
- font-size:clamp(1.57rem,2.9vw,2.16rem);
+ font-size:min(clamp(1.57rem,2.9vw,2.16rem),10vw);
  line-height:1.32;
 }
 :root[lang=te] #schedule .timeline-event :is(time,p) {
@@ -47,7 +47,7 @@
  text-wrap:balance;
 }
 :root[lang=te] #schedule .timeline-event:not(#pooja-event) p {color:#542e20}
-:root[lang=te] #schedule .timeline-event time {padding:.18em .55em .22em}
+:root[lang=te] #schedule .timeline-event time {font-size:min(var(--te-secondary),10vw);padding:.18em .55em .22em}
 :root[lang=te] #schedule #pooja-event .invocation.invocation--pooja {
  font-size:var(--te-secondary);
  line-height:1.45;
@@ -78,19 +78,15 @@
 /* Give the Telugu hero title clear priority without moving the date or artwork. */
 :root[lang=te] .welcome h1#heading{
  color:#741c2c;
- font-size:clamp(1.85rem,4.8vw,4.3rem);
+ font-size:min(clamp(1.38rem,calc(.4rem + 5.2vw),4.3rem),calc(.55rem + 6.1svh));
  line-height:1.19;
- text-wrap:balance;
+ text-wrap:balance;overflow-wrap:anywhere;
 }
 :root[lang=te] .welcome .welcome-line{
  font-size:clamp(1.16rem,2.06vw,1.45rem);
  line-height:1.38;
 }
-@media(max-aspect-ratio:9/10){
- :root[lang=te] .welcome h1#heading{font-size:clamp(1.42rem,7.2vw,3.42rem)}
-}
 @media(max-height:34rem) and (min-aspect-ratio:901/1000){
- :root[lang=te] .welcome h1#heading{font-size:clamp(1.65rem,7.55svh,2.65rem)}
  :root[lang=te] .welcome #heading ~ .welcome-line{font-size:1.1rem;line-height:1.28}
 }
 @media(min-width:43rem) and (min-aspect-ratio:901/1000){
