@@ -44,6 +44,10 @@
 }
 @media (max-width:540px) and (orientation:portrait) {
  .timeline.schedule {padding-inline:clamp(1.1rem,8.5vw,3rem)}
+ .timeline .timeline-events > .timeline-event:not(#pooja-event) {
+  inline-size:min(25rem,calc(100vw - 2 * max(1rem,5vw)));
+  justify-self:center;
+ }
  .timeline-thoranam-bell {left:10%}
  .timeline-thoranam-bell--right {left:auto;right:10%}
 }
