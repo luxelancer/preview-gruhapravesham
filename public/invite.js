@@ -43,9 +43,34 @@
   reflectMusic();
   if (atEntrance) {
     main.inert = true;
+    const art = gate.querySelector('.gate-art img');
+    const portrait = gate.querySelector('.gate-art source');
+    const portraitView = matchMedia(portrait.media);
+    function selectedDoor() {
+      return new URL(portraitView.matches ? portrait.srcset : art.getAttribute('src'), document.baseURI).href;
+    }
+    async function showDoorArt() {
+      const source = selectedDoor();
+      if (opening.disabled || !art.complete || !art.naturalWidth || art.currentSrc !== source) return;
+      try { await art.decode(); } catch { return; }
+      if (!opening.disabled && art.currentSrc === source && selectedDoor() === source) {
+        gate.classList.add('has-door-art');
+      }
+    }
+    art.addEventListener('load', showDoorArt);
+    portraitView.addEventListener('change', () => {
+      if (gate.classList.contains('is-opening')) {
+        enter();
+        return;
+      }
+      if (opening.disabled) return;
+      gate.classList.remove('has-door-art');
+      showDoorArt();
+    });
     music.preload = 'auto';
     music.src = music.dataset.doorMix;
     opening.disabled = false;
+    showDoorArt();
   } else {
     gate.hidden = true;
     musicControl.hidden = false;
@@ -83,7 +108,7 @@
       seekMusic(musicCue);
     }, 850);
     music.play().catch(reflectMusic).finally(() => clearTimeout(musicDeadline));
-    if (reduce.matches) enter();
+    if (reduce.matches || !gate.classList.contains('has-door-art')) enter();
     else startVisual();
   }
   opening.addEventListener('click', openInvitation);

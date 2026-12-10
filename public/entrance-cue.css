@@ -1,7 +1,7 @@
 /* Artwork coordinates keep the hinges registered to the closed scene. */
 #entrance{
  position:fixed;inset:0;z-index:10;overflow:hidden;isolation:isolate;
- background:#243725;
+ background:#2c1018;
  --ratio:2;
  --walk-scale:2.65;
  --cover-art:url(art/golden-pavilion.webp);
@@ -21,7 +21,38 @@
  background:linear-gradient(180deg,#21140424,transparent 26%,transparent 78%,#24120535);
 }
 #entrance .gate-art{
- position:absolute;inset:0;background:var(--cover-art) center / 100% 100% no-repeat;
+ position:absolute;inset:0;opacity:0;pointer-events:none;
+}
+.gate-art img{display:block;width:100%;height:100%}
+#entrance.has-door-art .gate-art{opacity:1}
+#entrance.has-door-art .gate-fallback{visibility:hidden}
+#entrance:not(.has-door-art) .gate-frame{
+ inset:0;width:100%;height:100%;transform:none;
+}
+#entrance:not(.has-door-art) .gate-frame::after{content:none}
+.gate-fallback{
+ position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 42%,#783041,#451928 59%,#281018);
+}
+.gate-fallback-frame{
+ position:relative;display:grid;justify-items:center;align-items:start;
+ width:min(80vw,25rem);height:min(78%,34rem);padding-top:clamp(.55rem,4vh,2rem);
+ border:clamp(4px,1.15vw,8px) double #d7a85e;border-radius:48% 48% .45rem .45rem / 23% 23% .45rem .45rem;
+ color:#f5d993;
+ background:
+  linear-gradient(90deg,transparent 49.65%,#3c0c13 49.65% 50%,#d8a65666 50% 50.35%,transparent 50.35%),
+  linear-gradient(100deg,#5a1926,#842d38 23%,#671e2a 49%,#501520 51%,#782535 76%,#571722);
+ box-shadow:0 1rem 3rem #12030a73,inset 0 0 2.3rem #2b080d99;
+}
+.gate-fallback-frame::before,.gate-fallback-frame::after{
+ content:"";position:absolute;inset:15% 53% 5% 5%;border:2px solid #d7a85e85;
+ border-radius:50% .5rem .25rem .25rem / 13% .5rem .25rem .25rem;
+ box-shadow:inset 0 0 0 3px #410f19,inset 0 0 0 4px #d7a85e55;
+}
+.gate-fallback-frame::after{inset-inline:53% 5%;transform:scaleX(-1)}
+.gate-fallback-frame svg{
+ position:relative;z-index:1;width:clamp(2.15rem,11vw,3.75rem);height:auto;
+ background:#68202d;border-radius:50%;padding:.3rem;
 }
 .portal,.leaf{position:absolute;visibility:hidden;pointer-events:none}
 .portal{z-index:1;inset:var(--door-top) var(--door-edge) var(--door-bottom)}
@@ -38,6 +69,20 @@
 }
 .door-open:focus-visible{outline:2px solid #fff0c7;outline-offset:-4px}
 .door-open:disabled{pointer-events:none}
+.door-open-label{display:none}
+#entrance:not(.has-door-art) .door-open{
+ inset:60% auto auto 50%;translate:-50% -50%;
+ min-block-size:2.75rem;max-inline-size:90%;
+ padding:.42rem clamp(1.05rem,6vw,2.1rem);border:1px solid #ffebba;border-radius:999px;
+ color:#4b1321;background:linear-gradient(145deg,#fff0c4,#eec67d);
+ font:500 1.05rem/1.2 var(--font-utility);
+ box-shadow:0 .32rem 1rem #26071085;
+}
+#entrance:not(.has-door-art) .door-open:focus-visible{outline-offset:4px}
+#entrance:not(.has-door-art) .door-open-label{display:flex;align-items:center;gap:.55rem}
+.door-open-label [lang=te]{font:400 1.35rem/1 var(--invitation-telugu)}
+.door-open-label svg{width:.9rem;height:.9rem;flex:none}
+#entrance:not(.has-door-art) .door-tap-cue{display:none}
 .door-tap-cue{
  position:absolute;inset:66% auto auto 50%;translate:-50% -50%;
  width:clamp(2.75rem,4vw,3.75rem);height:auto;overflow:visible;
@@ -80,7 +125,7 @@
   40%{opacity:.65}
   65%,100%{opacity:0;transform:scale(1.95)}
  }
- #entrance:not(.is-opening) .gate-frame::before{
+ #entrance.has-door-art:not(.is-opening) .gate-frame::before{
   content:"";position:absolute;z-index:3;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% var(--lamp-y,84%),#ffc45664,transparent 2.65%),
              radial-gradient(ellipse at 22% 33%,#ffba4d42,transparent 3%),
