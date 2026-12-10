@@ -1,14 +1,14 @@
 # Temple Garden · Gruhapravesham
 
-Full source snapshot of the live invitation, version 69. The application files are unchanged from the published source.
+Housewarming invitation based on the published version 69 snapshot.
 
 ## Run locally
 
-The preview was verified with Node.js 24 on Linux. On Windows, run these commands in WSL (the preview script uses POSIX paths). This project has no npm dependencies to install.
+Use Node.js 24 on Windows, macOS, or Linux. There are no npm dependencies to install. The direct commands below use the Node executable on your PATH.
 
 ```sh
-npm test
-npm run dev
+node --test scripts/rsvp.test.mjs
+node scripts/dev.mjs
 ```
 
 Open `http://127.0.0.1:4173/`. This preview runs the RSVP backend with a temporary in-memory SQLite database. It never writes to the live database. Stop it with Ctrl+C.
