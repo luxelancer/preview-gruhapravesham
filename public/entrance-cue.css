@@ -1,49 +1,146 @@
-/* Keep the whole scene tappable; the outlined hand is only a visual cue. */
+/* Artwork coordinates keep the hinges registered to the closed scene. */
+#entrance{
+ --ratio:2;
+ --cover-art:url(art/golden-veranda.webp);
+ --invitation-gold:#ffe3a0;
+}
+#entrance .gate-frame{
+ --door-edge:34.2%;--door-top:19.7%;--door-bottom:20.5%;
+ --leaf-x:632.91%;--leaf-y:167.22%;--leaf-top:49%;
+ --leaf-left:40.62%;--leaf-right:59.38%;
+}
+#entrance .gate-frame::after{
+ background:linear-gradient(180deg,#21140424,transparent 26%,transparent 78%,#24120535);
+}
+#entrance .gate-art{
+ background-image:var(--cover-art);
+}
+#entrance .gate-art::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 42%,#2e0d0063,transparent 28%);
+}
+.door-lettering,.door-date{
+ position:absolute;z-index:4;left:50%;transform:translateX(-50%);
+ text-align:center;pointer-events:none;
+}
+.door-lettering{
+ top:23%;width:min(92vw,46rem);color:#fff3da;
+ text-shadow:0 2px 4px #321004,0 0 16px #4e1709;
+}
+.door-lettering p{
+ margin:.08em 0 .14em;font:500 clamp(.94rem,1.4vw,3.1svh)/1.2 var(--font-copy);
+}
+.door-lettering h2{
+ margin:0;color:var(--invitation-gold);
+ font:500 clamp(1.62rem,3.25vw,7svh)/1.06 var(--font-copy);
+ letter-spacing:-.055em;
+}
+.door-emblem{
+ width:clamp(2rem,4.5vw,8.5svh);height:auto;
+ color:var(--invitation-gold);filter:drop-shadow(0 1px 2px #471b05);
+}
+.door-rule{
+ display:flex;align-items:center;gap:.3rem;justify-content:center;
+ width:min(77%,21rem);margin:.38rem auto 0;color:var(--invitation-gold);
+}
+.door-rule::before,.door-rule::after{
+ content:"";height:2px;flex:1;
+ background:linear-gradient(90deg,transparent,#e3a634 65%,#ffdf80);
+}
+.door-rule::after{scale:-1 1}
+.door-rule svg{width:clamp(1.65rem,3.5vw,6svh);height:auto}
+.door-date,.gate .quiet-entry{
+ --plaque-edge:#efc76a;--plaque-border:#81450f;
+ --plaque-fill:linear-gradient(110deg,#efc06a,#fff0be 47%,#edba63);
+ display:grid;place-content:center;isolation:isolate;
+ inline-size:min(86vw,clamp(12rem,17.4vw,21rem));
+ color:#771808;
+}
+.door-date::before,.door-date::after,.gate .quiet-entry::before,.gate .quiet-entry::after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ clip-path:polygon(8% 0,92% 0,94% 5%,95% 16%,98% 22%,99% 38%,100% 50%,99% 62%,98% 78%,95% 84%,94% 95%,92% 100%,8% 100%,6% 95%,5% 84%,2% 78%,1% 62%,0 50%,1% 38%,2% 22%,5% 16%,6% 5%);
+ background:var(--plaque-edge);
+}
+.door-date::after,.gate .quiet-entry::after{
+ inset:3px;background:var(--plaque-fill);
+ box-shadow:inset 0 0 0 2px var(--plaque-border),inset 0 0 18px #8a3f1650;
+}
+.door-date{
+ top:56.2%;padding:clamp(.35rem,1.2svh,.75rem) .6rem;
+ grid-template-columns:auto auto;column-gap:.36em;align-items:center;
+ font:500 clamp(1.08rem,1.42vw,3svh)/1.1 var(--font-copy);
+ filter:drop-shadow(0 4px 7px #3a160ab0);
+}
+.door-date small{grid-column:2;font-size:.66em;letter-spacing:.31em;margin-top:.12rem}
+.door-date svg{
+ grid-row:span 2;width:1.12em;height:auto;fill:none;
+ stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
 .gate .quiet-entry{
- position:absolute;z-index:20;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;
- transform:translateX(-50%);display:grid;place-items:center;min-height:44px;
- padding:0 1.2rem;border:1px solid #cfb888;border-radius:2rem;
- background:#32241e;color:#fff1d1;text-decoration:underline;text-underline-offset:.2em;
- white-space:nowrap;
+ position:absolute;z-index:7;top:68.7%;left:50%;transform:translateX(-50%);
+ --plaque-fill:linear-gradient(#a41b13,#740803 55%,#590300);
+ --plaque-border:#542207;
+ min-height:max(44px,6.7svh);padding:.5rem .85rem;
+ grid-auto-flow:column;align-items:center;gap:.6em;
+ color:#fff0c7;text-align:center;text-decoration:none;
+ font:500 clamp(1.05rem,1.38vw,3svh)/1.15 var(--font-copy);
+ filter:drop-shadow(0 5px 10px #300400ab);
 }
-.gate .quiet-entry:focus-visible{outline:3px solid #fff1d1;outline-offset:3px}
-:root[lang=te] .quiet-entry{font-family:var(--invitation-telugu)}
-.gate.is-opening .quiet-entry{visibility:hidden}
-.gate .door-hit{padding:0;outline:none;-webkit-tap-highlight-color:transparent}
-.gate .door-hit .tap-cue{
- position:absolute;inset:auto;left:50%;top:clamp(14.5rem,67%,calc(100% - 3rem));
- width:3.25rem;height:3.25rem;transform:translate(-50%,-50%);
- display:grid;place-items:center;padding:0;
- border:0;outline:0;border-radius:.7rem;background:none;box-shadow:none;
- color:#fff1d1;opacity:.78;pointer-events:none;
- transition:opacity .26s ease;
+.gate .quiet-entry b{font:400 1.42em/.8 Georgia,serif}
+.gate .quiet-entry:hover{--plaque-fill:linear-gradient(#b72a1c,#83110a 66%,#610803)}
+.door-open{
+ position:absolute;inset:0;z-index:5;
+ border:0;background:transparent;color:#ffe9b8;
+ cursor:pointer;
 }
-.gate .door-hit:focus-visible .tap-cue{
- opacity:1;outline:2px solid #fff1d1;outline-offset:2px;
+.door-open span{
+ position:absolute;left:50%;bottom:max(4%,env(safe-area-inset-bottom));
+ translate:-50% 0;display:grid;place-items:center;
+ width:clamp(2.8rem,4vw,4.45rem);aspect-ratio:1;
+ border:2px solid #f9d575;border-radius:50%;
+ background:radial-gradient(circle at 50% 90%,#925122,#462009 73%);
+ box-shadow:0 0 1rem #ffc84a77,inset 0 0 0 3px #9b5c2f63;
 }
-.tap-hand{
- width:clamp(1.85rem,4.4vw,2.125rem);height:auto;
- overflow:visible;filter:drop-shadow(0 1px 1.5px #281306b3);
- transform-origin:48% 67%;
+.door-open svg{width:57%;height:auto;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.door-open:focus-visible,.gate .quiet-entry:focus-visible{outline:0}
+.door-open:focus-visible span,.gate .quiet-entry:focus-visible::before{outline:2px solid #fff0c7;outline-offset:4px}
+.gate .quiet-entry:focus-visible{filter:drop-shadow(0 0 5px #ffebaa)}
+.door-open:disabled{pointer-events:none}
+.gate.is-opening :is(.door-lettering,.door-date,.door-open span,.quiet-entry){opacity:0}
+:root[lang=te] .gate :is(.door-lettering p,.door-lettering h2,.door-date,.quiet-entry){
+ font-family:var(--invitation-telugu);letter-spacing:0;
 }
-.gate.is-opening .door-hit .tap-cue{opacity:0}
-@media(max-height:32rem) and (orientation:landscape){
- .gate .door-hit .tap-cue{top:66%}
+:root[lang=te] .door-date small{letter-spacing:0}
+.at-entrance .invitation-controls{inset-block-start:max(.65rem,env(safe-area-inset-top));inset-inline-end:max(1rem,env(safe-area-inset-right))}
+.at-entrance .language-switch::before{background:#591b0c;border-color:#efc778}
+.at-entrance .language-switch::after{background:#ffe6af}
+.at-entrance .language-switch button{min-width:clamp(3.25rem,3.9vw,4.25rem)}
+@media(max-aspect-ratio:1/1){
+ #entrance{--cover-art:url(art/golden-doorway.webp);--ratio:calc(900 / 1599)}
+ #entrance .gate-frame{
+  --door-edge:22.25%;--door-top:24%;--door-bottom:22.5%;
+  --leaf-x:360.36%;--leaf-y:186.92%;--leaf-top:51.61%;
+  --leaf-left:30.8%;--leaf-right:69.2%;
+ }
+ #entrance .gate-art::after{background:radial-gradient(ellipse at 50% 42%,#2e0d0070,transparent 43%)}
+ .door-lettering{top:26%;width:min(87vw,31rem)}
+ .door-lettering p{font-size:clamp(.9rem,3.9vw,1.2rem)}
+ .door-lettering h2{font-size:clamp(1.64rem,7.35vw,3rem)}
+ .door-emblem{width:clamp(2.05rem,10vw,3.35rem)}
+ .door-rule{width:66%}
+ .door-date{top:56%}
+ .gate .quiet-entry{top:67%}
 }
 @media(prefers-reduced-motion:no-preference){
- .gate:not(.is-opening) .tap-hand{animation:tap-gesture 2.65s .65s ease-in-out 3}
- @keyframes tap-gesture{
-  0%,63%,100%{transform:translateY(0) scale(1)}
-  19%{transform:translateY(-2px) scale(.94)}
-  39%{transform:translateY(.5px) scale(1)}
+ .door-lettering,.door-date,.door-open span{transition:opacity .27s ease-out}
+ .door-open:not(:disabled):hover span{box-shadow:0 0 1.35rem #ffc84ab0,inset 0 0 0 3px #9b5c2f63}
+ #entrance .gate-frame::before{
+  content:"";position:absolute;z-index:3;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% var(--lamp-y,84%),#ffc45664,transparent 2.65%),
+             radial-gradient(ellipse at 22% 33%,#ffba4d42,transparent 3%),
+             radial-gradient(ellipse at 79% 33%,#ffba4d42,transparent 3%);
+  animation:lamp-glow 2.7s ease-in-out infinite alternate;
  }
-}
-@media(prefers-reduced-motion:reduce){
- .gate .door-hit .tap-cue{transition:none}
-}
-
-/* Keep the floor design unobstructed, without a floating label strip. */
-.welcome{grid-template-rows:auto 1fr}
-@media(min-aspect-ratio:6/5){
- .welcome{grid-template-rows:1fr}
+ @keyframes lamp-glow{0%,55%{opacity:.35}35%,100%{opacity:.82}71%{opacity:.48}}
+ @media(max-aspect-ratio:1/1){#entrance .gate-frame{--lamp-y:86%}}
 }

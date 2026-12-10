@@ -1,4 +1,7 @@
 /* Only the copy and the independent cow/calf layer are positioned; never stretch the art. */
+.welcome{grid-template-rows:auto 1fr}
+@media(min-aspect-ratio:6/5){.welcome{grid-template-rows:1fr}}
+
 .welcome .welcome-copy,
 :root[lang=te] .welcome .welcome-copy{
  width:min(72%,47rem);max-width:none;

@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="threshold.css">
 <link rel="preload" href="art/fonts/marcellus-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/fonts/eczar-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="art/golden-doorway.webp" as="image" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" href="art/golden-veranda.webp" as="image" media="(aspect-ratio > 1/1)">
 <link rel="stylesheet" href="typography.css">
 <link rel="stylesheet" href="event-timeline.css">
 <link rel="stylesheet" href="timeline-temple.css">
@@ -61,7 +63,7 @@
 </button>
 <div class="language-switch" role="group" aria-label="Invitation language" data-te-label="ఆహ్వాన భాష" hidden>
  <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
- <button type="button" data-language="te" lang="te" aria-label="తెలుగు" aria-pressed="false">తె</button>
+ <button type="button" data-language="te" lang="te" aria-label="తెలుగు" aria-pressed="false">తెలుగు</button>
 </div>
 </div>
 <section class="gate" id="entrance" aria-label="Invitation entrance" data-te-label="ఆహ్వాన ప్రవేశం" hidden>
@@ -70,16 +72,21 @@
   <div class="gate-art" aria-hidden="true"></div>
   <div class="portal" aria-hidden="true"><div></div></div><i class="leaf left" aria-hidden="true"></i><i class="leaf right" aria-hidden="true"></i>
  </div>
- <button class="door-hit" id="open" type="button" aria-controls="invitation" aria-label="Open the invitation" data-te-label="ఆహ్వానాన్ని తెరవండి">
-  <span class="tap-cue" aria-hidden="true">
-   <svg class="tap-hand" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-    <path d="M14.5 23.2V10.4a2.8 2.8 0 0 1 5.6 0v8.2a2.8 2.8 0 0 1 4.7 1.2 2.7 2.7 0 0 1 4.2 1.8 2.7 2.7 0 0 1 4 2.5v3.1a9.3 9.3 0 0 1-9.3 9.3h-2.9c-3.3 0-5.6-1.5-7.5-4L8 25.7a2.6 2.6 0 0 1 3.9-3.4l2.6 2.5"/>
-    <path d="M20.1 18.6v4.5m4.7-3.3v4.4m4.2-2.6v3.7"/>
-    <path d="M12.5 6a6 6 0 0 1 9.6 0" opacity=".53"/>
-   </svg>
-  </span>
+ <div class="door-lettering">
+  <svg class="door-emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#timeline-kalash"/></svg>
+  <p data-te="మా నూతన గృహప్రవేశానికి ఇదే ఆహ్వానం">You are cordially invited to our</p>
+  <h2 data-te="గృహప్రవేశం">Gruhapravesham</h2>
+  <div class="door-rule" aria-hidden="true"><svg viewBox="0 0 72 44"><use href="#lotus"/></svg></div>
+ </div>
+ <div class="door-date">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 9h14M8 3v4m8-4v4m-8 5h2m4 0h2m-8 3h2m4 0h2"/></svg>
+  <time data-door-date datetime="2026-12-24" data-te="24 డిసెంబర్, 2026">24 December 2026</time>
+  <small data-door-day data-te="గురువారం">Thursday</small>
+ </div>
+ <a class="quiet-entry" href="#schedule"><span data-te="కార్యక్రమ వివరాలు">View Event Details</span> <b aria-hidden="true">›</b></a>
+ <button id="open" class="door-open" type="button" aria-label="Open the invitation" data-te-label="ఆహ్వానాన్ని తెరవండి" aria-controls="invitation">
+  <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span>
  </button>
- <a class="quiet-entry" href="#schedule" data-te="కార్యక్రమ వివరాలు చూడండి">View event details</a>
 </section>
 <main class="card" id="invitation">
  <section class="welcome" aria-labelledby="heading">

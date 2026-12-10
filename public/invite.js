@@ -2,6 +2,7 @@
   const gate = document.querySelector('#entrance');
   const main = document.querySelector('#invitation');
   const opening = document.querySelector('#open');
+  const quietEntry = gate.querySelector('.quiet-entry');
   const heading = document.querySelector('#heading');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const scrollCue = main.querySelector('.hero-scroll-cue');
@@ -64,7 +65,7 @@
     heading.focus({preventScroll:true});
   }
   const Audio = window.AudioContext || window.webkitAudioContext;
-  gate.querySelector('.quiet-entry').addEventListener('click', event => {
+  quietEntry.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     enter();
@@ -79,17 +80,22 @@
       audio ||= new Audio();
       const play = () => {
         const t = audio.currentTime;
-        for (const [pitch, end, volume, duration] of [[230,128,.067,.108],[563,470,.024,.151],[937,825,.011,.077]]) {
+        const layers = [
+          [0,230,128,.067,.108], [0,563,470,.024,.151], [0,937,825,.011,.077],
+          [.37,710,710,.016,.8], [.37,1418,1418,.009,.55], [.37,2080,2080,.004,.36],
+        ];
+        for (const [delay, pitch, end, volume, duration] of layers) {
+          const start = t + delay;
           const tone=audio.createOscillator(), env=audio.createGain();
           tone.type='sine';
-          tone.frequency.setValueAtTime(pitch,t);
-          tone.frequency.exponentialRampToValueAtTime(end,t+duration);
-          env.gain.setValueAtTime(.0001,t);
-          env.gain.exponentialRampToValueAtTime(volume,t+.006);
-          env.gain.exponentialRampToValueAtTime(.0001,t+duration);
+          tone.frequency.setValueAtTime(pitch,start);
+          tone.frequency.exponentialRampToValueAtTime(end,start+duration);
+          env.gain.setValueAtTime(.0001,start);
+          env.gain.exponentialRampToValueAtTime(volume,start+.006);
+          env.gain.exponentialRampToValueAtTime(.0001,start+duration);
           tone.connect(env).connect(audio.destination);
-          tone.start(t);
-          tone.stop(t+duration+.012);
+          tone.start(start);
+          tone.stop(start+duration+.012);
         }
       };
       if (audio.state === 'running') play();
@@ -102,23 +108,22 @@
   };
   function paintThreshold(ms) {
     // One elapsed time drives both hinges, the foreground clearance, and the text.
-    const opening = smooth(125,2200,ms);
-    const approach = smooth(1050,3215,ms);
-    const clearing = smooth(1830,3400,ms);
+    const opening = smooth(450,2350,ms);
+    const approach = smooth(1450,3150,ms);
+    const clearing = smooth(2320,3450,ms);
     gate.style.setProperty('--hinge-angle', (opening*88.25).toFixed(2)+'deg');
-    gate.style.setProperty('--threshold-camera', (1+approach*.40).toFixed(4));
+    gate.style.setProperty('--door-light', (1-opening*.15).toFixed(3));
+    gate.style.setProperty('--threshold-camera', (1+approach*.36).toFixed(4));
     gate.style.setProperty('--threshold-opacity', (1-smooth(2680,3560,ms)).toFixed(4));
-    gate.style.setProperty('--aperture-shadow', ((1-smooth(180,2240,ms))*.78).toFixed(4));
-    if (ms>=1830 && !gate.classList.contains('threshold-clearance')) gate.classList.add('threshold-clearance');
-    if (ms>=1830){
+    gate.style.setProperty('--aperture-shadow', (1-smooth(1200,2650,ms)).toFixed(4));
+    if (ms>=2320){
+      gate.classList.add('threshold-clearance');
       gate.style.setProperty('--clear-width', (1+clearing*134).toFixed(2)+'%');
       gate.style.setProperty('--clear-height', (1+clearing*140).toFixed(2)+'%');
     }
     main.style.setProperty('--intro-progress',smooth(2330,2960,ms).toFixed(4));
     main.style.setProperty('--name-progress',smooth(2460,3150,ms).toFixed(4));
-    main.style.setProperty('--host-progress',smooth(2620,3260,ms).toFixed(4));
     main.style.setProperty('--details-progress',smooth(2700,3350,ms).toFixed(4));
-    main.style.setProperty('--blessings-progress',smooth(2850,3550,ms).toFixed(4));
   }
   function startVisual(offset = 0) {
     if (visualEpoch !== null || gate.hidden) return;
@@ -139,7 +144,7 @@
   opening.addEventListener('click', () => {
     if (opening.disabled) return;
     opening.disabled = true;
-    gate.querySelector('.quiet-entry').hidden = true;
+    quietEntry.hidden = true;
     window.scrollTo({top:0,left:0,behavior:'instant'});
     const noMotion=reduce.matches;
     const attempt=++musicAttempt;
