@@ -24,10 +24,6 @@ function renderPage(html) {
   const teDate = format('te-IN', longDate);
   const ceremony = times(event.ceremonies.housewarming);
   return html
-    .replace(/<time data-door-date[^>]*>[^<]*<\/time>/,
-      `<time data-door-date datetime="${event.date}" data-te="${format('te-IN', { ...shortDate, year:'numeric' })}">${format('en-GB', { ...shortDate, year:'numeric' })}</time>`)
-    .replace(/<small data-door-day[^>]*>[^<]*<\/small>/,
-      `<small data-door-day data-te="${format('te-IN', { weekday:'long' })}">${format('en-GB', { weekday:'long' })}</small>`)
     .replace(/(<meta name="description" content=")[^"]+"/, '$1A housewarming invitation. ' + enDate + '."')
     .replace(/<time data-event="(\w+)"[^>]*>[^<]*<\/time>/g, (_, key) => {
       const time = event.ceremonies[key];

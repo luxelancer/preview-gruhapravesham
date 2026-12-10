@@ -1,17 +1,16 @@
-/* A single-clock move. The destination never scales, scrolls or moves behind the door. */
+/* The live hero stays in place behind the opening. Only the foreground moves. */
 @media(prefers-reduced-motion:no-preference){
  .gate.is-opening{background:transparent;animation:none;opacity:var(--threshold-opacity,1)}
  .gate.is-opening .gate-frame{
   animation:none;
-  transform:translate(-50%,-50%) scale(var(--threshold-camera,1));
-  transform-origin:50% 53%;
+  transform:translate(-50%,-50%) scale(calc(1 + var(--walk-progress,0) * var(--walk-scale)));
  }
  .gate.is-opening .gate-frame::after{
   background:linear-gradient(180deg,#0e180d53,transparent 23%,transparent 77%,#1c140f60);
  }
  .gate.is-opening .portal{
-  background:radial-gradient(ellipse at 50% 62%,#ffd69137,transparent 72%),url(art/courtyard-wide.webp) center/cover;
-  box-shadow:inset 0 0 27px 10px #311d1399;
+  background:linear-gradient(90deg,#26140c32,transparent 45%,transparent 55%,#26140c32);
+  box-shadow:inset 0 0 65px 22px #311d13df;
   animation:none;
   opacity:var(--aperture-shadow,.78);
  }
@@ -27,18 +26,12 @@
  .gate.is-opening .leaf.left,.gate.is-opening .leaf.right{animation:none;filter:brightness(var(--door-light,1))}
  .gate.is-opening .leaf.left{transform:rotateY(var(--hinge-angle,0deg))}
  .gate.is-opening .leaf.right{transform:rotateY(calc(-1 * var(--hinge-angle,0deg)))}
- /* A soft centre-out clearance keeps the join near the aperture, not across the whole view at once. */
- @supports(mask-image:radial-gradient(ellipse 2% 2% at 50% 50%,transparent 68%,#000 100%)){
-  .gate.threshold-clearance{
-   mask-image:radial-gradient(ellipse var(--clear-width,1%) var(--clear-height,1%) at 50% 51%,transparent 68%,#000 100%);
-  }
- }
  .synced-arrival .welcome-copy > .lotus,.synced-arrival .welcome-copy > .label,.synced-arrival .invocation--hero{opacity:var(--intro-progress,0)}
  .synced-arrival .welcome-copy > h1{opacity:var(--name-progress,0);transform:translateY(calc((1 - var(--name-progress,0))*8px))}
  .synced-arrival .welcome-copy > .welcome-line,.synced-arrival .welcome-copy > .rule,.synced-arrival .welcome-copy > .date{opacity:var(--details-progress,0)}
 }
 @supports not (clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%)){
  @media(prefers-reduced-motion:no-preference){
-  .gate.is-opening .portal{background:var(--reveal-art) center/contain no-repeat;opacity:1}
+  .gate.is-opening .leaf,.gate.is-opening .portal{display:none}
  }
 }

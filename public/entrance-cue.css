@@ -1,6 +1,7 @@
 /* Artwork coordinates keep the hinges registered to the closed scene. */
 #entrance{
  --ratio:2;
+ --walk-scale:2.65;
  --cover-art:url(art/golden-pavilion.webp);
  --invitation-gold:#ffe6a1;
 }
@@ -19,11 +20,9 @@
  content:"";position:absolute;inset:0;pointer-events:none;
  background:radial-gradient(ellipse at 50% 41%,#3a1208c2,transparent 30%);
 }
-.door-lettering,.door-date{
+.door-lettering{
  position:absolute;z-index:4;left:50%;transform:translateX(-50%);
  text-align:center;pointer-events:none;
-}
-.door-lettering{
  top:23.4%;width:min(92vw,46rem);color:#fff3da;
  text-shadow:0 2px 4px #321004,0 0 16px #4e1709;
 }
@@ -50,29 +49,14 @@
 }
 .door-rule::after{scale:-1 1}
 .door-rule svg{width:clamp(3.3rem,7.5vw,13svh);height:auto;flex:none}
-.door-date,.gate .quiet-entry{
- --plaque-inset:#986019;
- display:grid;place-content:center;isolation:isolate;
- inline-size:min(86vw,clamp(12rem,17.35vw,21rem));
- color:#771808;
-}
 .door-plaque{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 .door-plaque-rim{fill:none;stroke:url(#door-plaque-gold);stroke-width:4}
-.door-plaque-inset{fill:none;stroke:var(--plaque-inset);stroke-width:1.5}
-.door-date{
- top:56.2%;min-height:clamp(2.5rem,8svh,4.8rem);padding:.35rem .85rem;
- grid-template-columns:auto auto;column-gap:.36em;align-items:center;
- font:500 clamp(1.08rem,1.42vw,3svh)/1.1 var(--font-copy);
- filter:drop-shadow(0 4px 7px #3a160ab0);
-}
-.door-date small{grid-column:2;font-size:.66em;letter-spacing:.31em;margin-top:.12rem}
-.door-calendar{
- grid-row:span 2;width:1.12em;height:auto;fill:none;
- stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
-}
-.gate .quiet-entry{
- position:absolute;z-index:7;top:68.7%;left:50%;transform:translateX(-50%);
- --plaque-inset:#efb44c;
+.door-plaque-inset{fill:none;stroke:#efb44c;stroke-width:1.5}
+.entrance-action{
+ position:absolute;z-index:7;top:60%;left:50%;transform:translateX(-50%);
+ display:grid;place-content:center;isolation:isolate;
+ inline-size:min(76vw,clamp(8rem,13vw,13rem));
+ border:0;background:none;
  min-height:max(44px,6.7svh);padding:.5rem .85rem;
  grid-auto-flow:column;align-items:center;gap:.6em;
  color:#fff0c7;text-align:center;text-decoration:none;
@@ -83,25 +67,24 @@
  width:.54em;height:.7em;fill:none;stroke:currentColor;
  stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;
 }
-.gate .quiet-entry:hover .door-plaque{filter:brightness(1.13)}
+.entrance-action:hover .door-plaque{filter:brightness(1.13)}
 .door-open{
  position:absolute;inset:var(--door-top) var(--door-edge) var(--door-bottom);z-index:5;
  border:0;background:transparent;cursor:pointer;
 }
-.door-open:focus-visible,.gate .quiet-entry:focus-visible{outline:2px solid #fff0c7}
+.door-open:focus-visible,.entrance-action:focus-visible{outline:2px solid #fff0c7}
 .door-open:focus-visible{outline-offset:-4px}
-.door-open:disabled{pointer-events:none}
-.gate.is-opening :is(.door-lettering,.door-date,.quiet-entry){opacity:0}
-:root[lang=te] .gate :is(.door-lettering p,.door-lettering h2,.door-date,.quiet-entry){
+.gate button:disabled{pointer-events:none}
+.gate.is-opening :is(.door-lettering,.entrance-action){opacity:0}
+:root[lang=te] .gate :is(.door-lettering p,.door-lettering h2,.entrance-action){
  font-family:var(--invitation-telugu);letter-spacing:0;
 }
-:root[lang=te] .door-date small{letter-spacing:0}
 .at-entrance .invitation-controls{inset-block-start:max(.65rem,env(safe-area-inset-top));inset-inline-end:max(1rem,env(safe-area-inset-right))}
 .at-entrance .language-switch::before{background:#591b0c;border-color:#efc778}
 .at-entrance .language-switch::after{background:#ffe6af}
 .at-entrance .language-switch button{min-width:clamp(3.25rem,3.9vw,4.25rem)}
 @media(max-aspect-ratio:1/1){
- #entrance{--cover-art:url(art/golden-doorway.webp);--ratio:calc(900 / 1599)}
+ #entrance{--cover-art:url(art/golden-doorway.webp);--ratio:calc(900 / 1599);--walk-scale:1.05}
  #entrance .gate-frame{
   --door-edge:22.25%;--door-top:24%;--door-bottom:22.5%;
   --leaf-x:360.36%;--leaf-y:186.92%;--leaf-top:51.61%;
@@ -113,18 +96,14 @@
  .door-lettering h2{font-size:clamp(1.64rem,7.35vw,3rem)}
  .door-emblem{width:clamp(2.05rem,10vw,3.35rem)}
  .door-rule{width:66%}
- .door-date,.gate .quiet-entry{inline-size:min(82vw,14rem)}
- .door-date{top:56%}
- .gate .quiet-entry{top:69%}
 }
 @media(orientation:landscape) and (max-height:500px){
  .door-lettering{top:21%}
- .door-date,.gate .quiet-entry{inline-size:min(36vw,14rem)}
- .door-date{top:55%}
- .gate .quiet-entry{top:70%}
+ .entrance-action{top:62%}
 }
 @media(prefers-reduced-motion:no-preference){
- .door-lettering,.door-date{transition:opacity .27s ease-out}
+ .door-lettering{transition:opacity .27s ease-out}
+ .gate.is-opening .entrance-action{transition:opacity .27s ease-out}
  #entrance .gate-frame::before{
   content:"";position:absolute;z-index:3;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% var(--lamp-y,84%),#ffc45664,transparent 2.65%),

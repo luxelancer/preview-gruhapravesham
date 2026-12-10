@@ -2,7 +2,7 @@
   const gate = document.querySelector('#entrance');
   const main = document.querySelector('#invitation');
   const opening = document.querySelector('#open');
-  const quietEntry = gate.querySelector('.quiet-entry');
+  const openButton = gate.querySelector('.entrance-action');
   const heading = document.querySelector('#heading');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const scrollCue = main.querySelector('.hero-scroll-cue');
@@ -18,7 +18,7 @@
   const musicCue = 1.91; // The audio asset has this much silence before the recording.
   let musicAttempt = 0;
   let visualEpoch = null;
-  let startFallback, musicDeadline;
+  let musicDeadline;
   function reflectMusic(){
     const on = !music.paused && !music.ended && music.readyState >= 2;
     const te = document.documentElement.lang === 'te';
@@ -51,28 +51,20 @@
   let frameId;
   function enter() {
     clearTimeout(openingTimer);
-    clearTimeout(startFallback);
     if (frameId != null) cancelAnimationFrame(frameId);
     gate.hidden = true;
-    gate.classList.remove('is-opening', 'threshold-clearance');
+    gate.classList.remove('is-opening');
     gate.removeAttribute('style');
     main.classList.remove('synced-arrival');
     main.removeAttribute('style');
     main.inert = false;
     document.body.classList.remove('at-entrance');
+    window.scrollTo({top:0,left:0,behavior:'instant'});
     musicControl.hidden = false;
     reflectMusic();
     heading.focus({preventScroll:true});
   }
   const Audio = window.AudioContext || window.webkitAudioContext;
-  quietEntry.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    enter();
-    history.replaceState(null, '', '#schedule');
-    schedule.scrollIntoView({block:'start',behavior:'instant'});
-    schedule.querySelector('#schedule-title').focus({preventScroll:true});
-  });
   let audio;
   function playEntranceTap() {
     if (!Audio) return;
@@ -106,86 +98,76 @@
     const x=Math.min(1, Math.max(0,(t-start)/(end-start)));
     return x*x*(3-2*x);
   };
+  const entranceDuration = 4200;
   function paintThreshold(ms) {
-    // One elapsed time drives both hinges, the foreground clearance, and the text.
-    const opening = smooth(450,2350,ms);
-    const approach = smooth(1450,3150,ms);
-    const clearing = smooth(2320,3450,ms);
-    gate.style.setProperty('--hinge-angle', (opening*88.25).toFixed(2)+'deg');
-    gate.style.setProperty('--door-light', (1-opening*.15).toFixed(3));
-    gate.style.setProperty('--threshold-camera', (1+approach*.36).toFixed(4));
-    gate.style.setProperty('--threshold-opacity', (1-smooth(2680,3560,ms)).toFixed(4));
-    gate.style.setProperty('--aperture-shadow', (1-smooth(1200,2650,ms)).toFixed(4));
-    if (ms>=2320){
-      gate.classList.add('threshold-clearance');
-      gate.style.setProperty('--clear-width', (1+clearing*134).toFixed(2)+'%');
-      gate.style.setProperty('--clear-height', (1+clearing*140).toFixed(2)+'%');
-    }
-    main.style.setProperty('--intro-progress',smooth(2330,2960,ms).toFixed(4));
-    main.style.setProperty('--name-progress',smooth(2460,3150,ms).toFixed(4));
-    main.style.setProperty('--details-progress',smooth(2700,3350,ms).toFixed(4));
+    const swing = smooth(300,2650,ms);
+    gate.style.setProperty('--hinge-angle', (swing*88).toFixed(2)+'deg');
+    gate.style.setProperty('--door-light', (1-swing*.22).toFixed(3));
+    gate.style.setProperty('--walk-progress',smooth(980,entranceDuration,ms).toFixed(4));
+    gate.style.setProperty('--threshold-opacity',(1-smooth(2400,entranceDuration,ms)).toFixed(4));
+    gate.style.setProperty('--aperture-shadow',(1-smooth(780,3020,ms)).toFixed(4));
+    main.style.setProperty('--intro-progress',smooth(1970,2870,ms).toFixed(4));
+    main.style.setProperty('--name-progress',smooth(2150,3270,ms).toFixed(4));
+    main.style.setProperty('--details-progress',smooth(2570,3670,ms).toFixed(4));
   }
-  function startVisual(offset = 0) {
-    if (visualEpoch !== null || gate.hidden) return;
-    clearTimeout(startFallback);
-    visualEpoch = performance.now() - Math.min(130,offset);
+  function startVisual() {
+    visualEpoch = performance.now();
     paintThreshold(0);
     main.classList.add('synced-arrival');
     gate.classList.add('is-opening');
     function tick(now) {
       const elapsed=now-visualEpoch;
-      if (elapsed>=3560) { enter(); return; }
+      if (elapsed>=entranceDuration) { enter(); return; }
       paintThreshold(elapsed);
       frameId=requestAnimationFrame(tick);
     }
     frameId=requestAnimationFrame(tick);
-    openingTimer=setTimeout(enter,3950);
+    openingTimer=setTimeout(enter,entranceDuration + 400);
   }
-  opening.addEventListener('click', () => {
+  function openInvitation() {
     if (opening.disabled) return;
     opening.disabled = true;
-    quietEntry.hidden = true;
+    openButton.disabled = true;
     window.scrollTo({top:0,left:0,behavior:'instant'});
     const noMotion=reduce.matches;
     const attempt=++musicAttempt;
     if(noMotion) seekMusic(musicCue);
-    let initial=true;
     const onPlaying=()=>{
-      if (attempt!==musicAttempt) { music.removeEventListener('playing',onPlaying); return; }
+      if (attempt!==musicAttempt) return;
       clearTimeout(musicDeadline);
-      if (!gate.hidden && visualEpoch===null) startVisual(music.currentTime*1000);
-      else if (!gate.hidden && visualEpoch!==null) {
+      if (!gate.hidden && visualEpoch!==null) {
         // If startup buffered, catch the track up to the already-running camera.
         const at=(performance.now()-visualEpoch)/1000;
-        if (at < 3.56 && Math.abs(at-music.currentTime)>.17) seekMusic(at);
+        if (at < entranceDuration/1000 && Math.abs(at-music.currentTime)>.17) seekMusic(at);
       }
-      if (initial) initial=false;
-      if (noMotion || gate.hidden) music.removeEventListener('playing',onPlaying);
     };
-    music.addEventListener('playing',onPlaying);
+    music.addEventListener('playing',onPlaying,{once:true});
+    if (!noMotion) {
+      startVisual();
+      playEntranceTap();
+      // A stalled download may finish after the entrance. Keep that playback opt-in.
+      musicDeadline=setTimeout(()=>{
+        if (attempt!==musicAttempt) return;
+        music.removeEventListener('playing',onPlaying);
+        music.pause();
+        seekMusic(musicCue);
+      },3300);
+    }
     // Call play synchronously in the tap handler for phone browsers.
     try {
       music.play().catch(()=>{
         clearTimeout(musicDeadline);
         music.removeEventListener('playing',onPlaying);
-        if (!noMotion) startVisual();
         reflectMusic();
       });
-    } catch { if (!noMotion) startVisual(); }
-    if (noMotion) enter();
-    else {
-      playEntranceTap();
-      startFallback=setTimeout(startVisual,310);
-      // Loading audio must never trap the guest at the entrance or start much later.
-      musicDeadline=setTimeout(()=>{
-        if (attempt===musicAttempt && initial) {
-          music.removeEventListener('playing',onPlaying);
-          music.pause();
-          seekMusic(musicCue);
-        }
-      },3300);
+    } catch {
+      clearTimeout(musicDeadline);
+      music.removeEventListener('playing',onPlaying);
     }
-  });
+    if (noMotion) enter();
+  }
+  opening.addEventListener('click', openInvitation);
+  openButton.addEventListener('click', openInvitation);
   reduce.addEventListener?.('change', event => {
     if (event.matches && !gate.hidden && opening.disabled) {
       if (music.currentTime<musicCue) seekMusic(musicCue);

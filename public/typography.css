@@ -107,11 +107,6 @@ button,.rsvp-form input,.rsvp-form select,.rsvp-form textarea{font-family:var(--
  .card-families{margin-top:.57rem}
 }
 @media(prefers-reduced-motion:no-preference){
- .synced-arrival .welcome-copy > h1{
-  clip-path:inset(calc((1 - var(--name-progress,0))*100%) -.08em -.15em);
-  transform:translateY(calc((1 - var(--name-progress,0))*9px));
- }
- .synced-arrival .host-names{opacity:var(--host-progress,0);transform:translateY(calc((1 - var(--host-progress,0))*10px))}
  .schedule-intro.motion-in h2,.countdown h2.motion-in{animation:type-mask .78s cubic-bezier(.17,.67,.29,1) both}
  .events li.motion-in h3{animation:type-entry .62s cubic-bezier(.19,.68,.24,1) both}
  .events li.motion-in time{animation:type-entry .63s .12s cubic-bezier(.19,.68,.24,1) both}
