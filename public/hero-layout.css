@@ -1,0 +1,180 @@
+/* Only the copy and the independent cow/calf layer are positioned; never stretch the art. */
+.welcome .welcome-copy,
+:root[lang=te] .welcome .welcome-copy{
+ width:min(72%,47rem);max-width:none;
+ padding:calc(var(--stage-height)*.275) 0 .5rem;margin:0 auto;
+}
+.welcome .welcome-copy > .lotus{display:none}
+.welcome .invocation--hero{margin:0 auto .18rem}
+.welcome h1,.welcome h1#heading{
+ font-size:clamp(1.75rem,4.3vw,4.5rem);line-height:1.02;
+}
+:root[lang=te] .welcome h1#heading{
+ font-size:clamp(1.55rem,3.9vw,3.6rem);line-height:1.26;
+}
+.welcome .host-names,:root[lang=te] .welcome .host-names{
+ margin:.33rem auto 0;font-size:clamp(1.35rem,3.1vw,3.05rem);line-height:1.25;
+}
+.welcome .welcome-line,:root[lang=te] .welcome .welcome-line{
+ max-width:min(31rem,98%);margin:.4rem auto 0;
+ font-size:clamp(.91rem,1.58vw,1.24rem);line-height:1.42;
+}
+.welcome .welcome-copy .date,:root[lang=te] .welcome .welcome-copy .date{
+ margin:.48rem auto 0;font-size:clamp(.89rem,1.34vw,1.07rem);line-height:1.38;
+}
+.welcome .card-families,:root[lang=te] .welcome .card-families{
+ margin-top:.62rem;font-size:clamp(.83rem,1.25vw,1.02rem);line-height:1.36;
+}
+.welcome .card-families h2{font-size:clamp(.91rem,1.5vw,1.2rem);margin-bottom:.18rem}
+.welcome .card-families p{margin:.12rem auto}
+@media(max-aspect-ratio:9/10){
+ .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{
+  width:min(74%,38rem);padding-top:calc(var(--stage-height)*.202);
+ }
+ .welcome h1#heading{font-size:clamp(1.55rem,7.15vw,3.5rem)}
+ :root[lang=te] .welcome h1#heading{font-size:clamp(1.36rem,6vw,2.9rem)}
+ .welcome .host-names,:root[lang=te] .welcome .host-names{font-size:clamp(1.35rem,5.35vw,2.5rem)}
+ .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.87rem,3.42vw,1.1rem)}
+
+}
+@media(max-width:22rem) and (max-aspect-ratio:9/10){
+ .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{width:77%;padding-top:calc(var(--stage-height)*.19)}
+ .welcome .card-families,:root[lang=te] .welcome .card-families{margin-top:.35rem;line-height:1.27}
+ .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{line-height:1.33}
+}
+@media(max-width:50rem) and (min-aspect-ratio:901/1000){
+ .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{padding-top:calc(var(--stage-height)*.271)}
+ .welcome .card-families{display:grid;grid-template-columns:1fr 1fr;gap:0 .5rem;max-width:34rem}
+ .welcome .card-families h2{grid-column:1/-1}
+}
+
+
+@media(max-height:34rem) and (min-aspect-ratio:901/1000){
+ .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{
+  width:77%;padding-top:calc(var(--stage-height)*.264);
+ }
+ .welcome h1#heading{font-size:clamp(1.48rem,6.75svh,2.25rem)}
+ :root[lang=te] .welcome h1#heading{font-size:clamp(1.4rem,6.5svh,2.2rem)}
+ .welcome .host-names,:root[lang=te] .welcome .host-names{font-size:clamp(1.2rem,4.4svh,1.6rem);margin-top:.18rem}
+ .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.82rem,2.9svh,1rem);margin-top:.24rem;line-height:1.28}
+ .welcome .welcome-copy .date,:root[lang=te] .welcome .welcome-copy .date{margin-top:.32rem;font-size:.86rem}
+ .welcome .card-families,:root[lang=te] .welcome .card-families{
+  margin-top:.36rem;display:grid;grid-template-columns:1fr 1fr;gap:0 .5rem;
+  font-size:.83rem;line-height:1.28;max-width:30rem;
+ }
+ .welcome .card-families h2{grid-column:1/-1}
+}
+@media(max-height:34rem) and (min-aspect-ratio:901/1000){
+ .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{padding-top:calc(var(--stage-height)*.251)}
+ .welcome .welcome-line,:root[lang=te] #heading ~ .welcome-line{
+  width:100%;max-width:none;text-wrap:wrap;line-height:1.24;
+ }
+ :root[lang=te] #heading ~ .date{line-height:1.22}
+ .welcome .invocation--hero{font-size:.82rem;line-height:1.2;margin-bottom:.13rem}
+}
+
+/* Keep longer family names centred in the clear wall, away from the altar props. */
+@media(max-aspect-ratio:9/10){
+ .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{
+  width:min(65%,32rem);padding-top:calc(var(--stage-height)*.20);
+ }
+ .welcome .card-families,:root[lang=te] .welcome .card-families{
+  max-width:100%;overflow-wrap:normal;font-size:clamp(.82rem,2.26vw,1.04rem);
+ }
+ .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{max-width:100%}
+}
+@media(max-height:30rem) and (min-aspect-ratio:901/1000){
+ .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{padding-top:calc(var(--stage-height)*.265)}
+ .welcome .card-families p{margin-block:0}
+}
+@media (min-aspect-ratio:3/5) and (max-aspect-ratio:9/10){
+ .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{padding-top:calc(var(--stage-height)*.24)}
+}
+
+/* The English heading uses traced outlines of the supplied lettering, not a font guess. */
+.welcome #heading .hero-title-lettering {
+ display:none;
+ width:min(69vw,37rem,max(16.9rem,calc(var(--stage-height)*.74)));
+ position:relative;left:50%;transform:translateX(-50%);
+ height:auto;
+ max-height:none;
+ margin:.32rem 0 .52rem;
+}
+:root[lang=en] .welcome #heading .hero-title-lettering {display:block}
+:root[lang=en] .welcome #heading .hero-title-text {
+ position:absolute;
+ width:1px;height:1px;
+ overflow:hidden;
+ clip-path:inset(50%);
+ white-space:nowrap;
+}
+@media(max-height:30rem) and (min-aspect-ratio:901/1000){
+ .welcome #heading .hero-title-lettering {width:min(68vw,calc(var(--stage-height)*.76));margin-block:.12rem .22rem}
+}
+
+
+/* A small date seal ties the hero back to the title's burgundy and gold. */
+.welcome .welcome-copy .welcome-line {
+ max-width:min(29rem,100%);
+ text-wrap:balance;
+}
+.welcome .welcome-copy .date,
+:root[lang=te] .welcome .welcome-copy .date {
+ margin-top:clamp(.68rem,1.6vw,1.15rem);
+}
+.welcome .welcome-copy .date time {
+ display:inline-block;
+ padding:.4em 1.1em .42em;
+ border:1px solid #cc9651;
+ border-radius:999px;
+ color:#fff0cf;
+ background:#681823;
+ box-shadow:inset 0 0 0 1px #fff1b22f,0 3px 9px #692c2526;
+ line-height:1.25;
+ white-space:nowrap;
+}
+:root[lang=en] .welcome .welcome-copy .date time {letter-spacing:.055em}
+@media(max-height:30rem) and (min-aspect-ratio:901/1000) {
+ .welcome .welcome-copy .date,:root[lang=te] .welcome .welcome-copy .date {margin-top:.55rem}
+ .welcome .welcome-copy .date time {padding-block:.29em}
+}
+
+/* Nudge the copy off the hanging flowers without moving the scene itself. */
+.welcome .welcome-copy {
+ inset-block-start:clamp(14px,4svh,34px);
+}
+@media (orientation:portrait) {
+ .welcome .welcome-copy {inset-block-start:clamp(12px,2.8svh,27px)}
+}
+@media (max-height:30rem) and (orientation:landscape) {
+ .welcome .welcome-copy {inset-block-start:clamp(5px,2svh,10px)}
+}
+
+/* A quiet, tactile scroll cue sits on the floor below the hero's muggu. */
+.welcome .hero-scroll-cue{
+ position:absolute;z-index:3;inset-inline-start:50%;
+ inset-block-end:calc(clamp(.65rem,2.5svh,1.65rem) + env(safe-area-inset-bottom,0px));
+ translate:-50% 0;display:grid;place-items:center;
+ inline-size:2.875rem;block-size:2.875rem;border-radius:50%;
+ color:#ffedc9;text-decoration:none;touch-action:manipulation;
+ background:#4d2218df;border:1px solid #f5d69a;
+ box-shadow:inset 0 0 0 2px #f5d69a29,0 .16rem .55rem #41200e58;
+ opacity:1;transition:opacity .5s ease,background .2s ease;
+}
+.at-entrance .welcome .hero-scroll-cue{visibility:hidden;opacity:0;pointer-events:none}
+.welcome .hero-scroll-cue svg{
+ inline-size:1.48rem;block-size:1.48rem;fill:none;stroke:currentColor;
+ stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55;pointer-events:none;
+}
+.welcome .hero-scroll-cue svg path:first-child{opacity:.64}
+.welcome .hero-scroll-cue:focus-visible{outline:2px solid #fff1ca;outline-offset:2px}
+.welcome .hero-scroll-cue:active{background:#623022}
+@media(hover:hover){.welcome .hero-scroll-cue:hover{background:#623022}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.at-entrance) .hero-scroll-cue svg{animation:hero-cue-drift 2.65s cubic-bezier(.4,0,.35,1) .4s 4}
+ .welcome .hero-scroll-cue:is(:hover,:focus-visible) svg{animation-play-state:paused}
+ @keyframes hero-cue-drift{
+  0%,100%{transform:translateY(0)}
+  46%{transform:translateY(.19rem)}
+ }
+}

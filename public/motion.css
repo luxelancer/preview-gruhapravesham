@@ -1,0 +1,26 @@
+/* Hide the browser chrome scrollbar without disabling native touch, wheel or key scrolling. */
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+@media(prefers-reduced-motion:no-preference){
+ .cinematic-reveal .welcome::before{animation:art-resolve 1.65s 2.33s cubic-bezier(.21,.72,.2,1) both}
+ .cinematic-reveal .welcome-copy{animation:none}
+ .cinematic-reveal .welcome-copy > *{animation:hero-arrive .82s var(--show-at,3.02s) cubic-bezier(.19,.72,.25,1) both}
+ .cinematic-reveal .welcome-copy > h1{--show-at:3.10s;animation-name:hero-title;animation-duration:.97s}
+ .cinematic-reveal .welcome-copy > .welcome-line{--show-at:3.27s}
+ .cinematic-reveal .welcome-copy > .rule{--show-at:3.36s}
+ .cinematic-reveal .welcome-copy > .date{--show-at:3.43s}
+ .cinematic-reveal .welcome-copy > .card-families{--show-at:3.55s}
+ .cinematic-reveal .welcome-controls{animation:hero-arrive .68s 3.74s both}
+ .cinematic-reveal .welcome::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,#fff3bd77,transparent 59%);animation:warm-light 1.1s 2.58s both}
+ .motion-wait{opacity:.01;transform:translateY(1.12rem)}
+ .motion-in{animation:section-arrive .73s cubic-bezier(.17,.65,.23,1) both}
+ .events li.motion-in:nth-child(2){animation-delay:.10s}
+ .events li.motion-in:nth-child(3){animation-delay:.18s}
+ .countdown .clock.motion-in,footer .sign.motion-in{animation-delay:.10s}
+ .motion-wait:focus-within{opacity:1;transform:none}
+ @keyframes art-resolve{from{opacity:.45;transform:scale(1.075);filter:brightness(1.12)}to{opacity:1;transform:scale(1);filter:none}}
+ @keyframes warm-light{0%,100%{opacity:0}28%{opacity:1}}
+ @keyframes hero-arrive{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:none}}
+ @keyframes hero-title{from{opacity:0;transform:translateY(22px);clip-path:inset(100% 0 0 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+ @keyframes section-arrive{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+}

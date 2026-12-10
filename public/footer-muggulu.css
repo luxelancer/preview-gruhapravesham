@@ -1,0 +1,97 @@
+.card > #invitation-footer{
+ position:relative;isolation:isolate;overflow:clip;
+ padding:clamp(.6rem,2vw,1.35rem) 0 0;
+}
+.card > .muggulu-footer::before,.card > .muggulu-footer::after{content:none}
+
+/* Keep the cow and hand-drawn muggu together just above the zari edge. */
+.footer-vignette{
+ display:grid;place-items:center;isolation:isolate;
+ padding:clamp(.5rem,1.5vw,1.2rem) .65rem clamp(.55rem,1.8vw,1.4rem);
+}
+.footer-muggulu{
+ grid-area:1/1;display:block;pointer-events:none;
+ width:min(100%,clamp(14rem,73vw,23rem));height:auto;
+ color:#a66924;opacity:.32;
+}
+.footer-muggulu :is(.mug-centre,.mug-weave){opacity:.69}
+.muggulu-footer .footer-cattle{
+ grid-area:1/1;z-index:1;
+ width:min(100%,clamp(10.75rem,50vw,16rem));margin:0;
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .muggulu-armed .mug-line{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
+ .muggulu-armed .mug-dots{opacity:0}
+ .muggulu-armed.muggulu-drawn .mug-dots{animation:mug-dots .7s ease both}
+ .muggulu-armed.muggulu-drawn .mug-line{
+  animation:mug-draw var(--duration,1.55s) cubic-bezier(.37,.04,.28,1) calc(var(--delay,.24s) + var(--phase,0ms)) forwards;
+ }
+ .mug-centre{--delay:.16s;--duration:1.25s}
+ .mug-weave{--delay:.38s;--duration:2s}
+ .mug-leaves{--delay:1.24s;--duration:1.5s}
+ .mug-rings{--delay:1.55s;--duration:1.85s}
+ @keyframes mug-draw{to{stroke-dashoffset:0;fill-opacity:1}}
+ @keyframes mug-dots{to{opacity:1}}
+}
+
+/* One continuous red panel for the blessing, family names, and signature. */
+.footer-signoff{
+ position:relative;isolation:isolate;
+ margin:0;inline-size:100%;
+ overflow:hidden;
+}
+.footer-zari,.footer-zari img{display:block;width:100%}
+.footer-zari img{height:clamp(2.15rem,4.44vw,4.6rem)}
+.footer-silk{
+ position:relative;margin-block-start:-1px;
+ padding:clamp(.7rem,2.1vw,1.85rem) clamp(1rem,6vw,3rem) clamp(1.65rem,4vw,3.2rem);
+ background:linear-gradient(to bottom,#75131c00,#4a091274),
+            url("art/footer-brocade.svg") center top / 64px auto repeat,
+            linear-gradient(90deg,#650d17,#791521 50%,#650d17);
+ box-shadow:inset 0 -.5rem 1rem -.85rem #240307;
+}
+.footer-copy{max-width:45rem;margin-inline:auto}
+.muggulu-footer .card-families{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.62rem 1.15rem;
+ margin:0 auto;padding:0;width:100%;max-width:100%;
+ text-align:center;color:#ffe9cc;font-size:clamp(1.02rem,2.03vw,1.24rem);line-height:1.52;
+}
+.muggulu-footer .card-families h2{
+ grid-column:1/-1;margin:0 auto .36rem;color:#f5d293;
+ font-size:clamp(1.61rem,4.4vw,2.38rem);line-height:1.24;text-wrap:balance;
+}
+.muggulu-footer .card-families p{margin:0;text-wrap:pretty}
+.muggulu-footer .card-families p+p{border-inline-start:1px solid #dca15f5c}
+:root[lang=te] .muggulu-footer .card-families,
+:root[lang=te] .muggulu-footer .card-families h2{font-family:var(--invitation-telugu);font-weight:400}
+.muggulu-footer .footer-note{
+ color:#ffebd4;margin:clamp(.95rem,2.8vw,1.6rem) auto 0;text-wrap:balance;
+}
+.footer-signature{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ gap:clamp(.62rem,1.8vw,1.55rem);margin:clamp(.95rem,2.4vw,1.4rem) 0 0;
+ padding-block-start:clamp(.85rem,2.4vw,1.35rem);
+}
+.footer-signature::before{
+ content:"";position:absolute;inset:0 auto auto 50%;translate:-50% 0;width:min(100%,12rem);
+ height:1px;background:linear-gradient(90deg,transparent,#dfae678f,transparent);
+}
+#invitation-footer .footer-silk .sign{
+ color:#fff4de;margin:0;min-width:0;text-wrap:balance;
+ font:italic 600 clamp(1.65rem,2.8vw,2.48rem)/1.14 VenueScript,Georgia,serif;
+}
+:root[lang=te] #invitation-footer .footer-silk .sign{
+ font:400 clamp(1.6rem,2.4vw,2.25rem)/1.22 var(--invitation-telugu),sans-serif;
+}
+@media(max-width:35rem){
+ .muggulu-footer .card-families{grid-template-columns:1fr;gap:.65rem}
+ .muggulu-footer .card-families h2{margin-bottom:.13rem}
+ .muggulu-footer .card-families p+p{border:0}
+}
+.footer-flourish{
+ flex:0 1 clamp(1.9rem,4.4vw,3.85rem);width:clamp(1.9rem,4.4vw,3.85rem);
+ max-width:17%;height:auto;color:#f3c872;
+ filter:drop-shadow(0 1px 1px #3f0a10);
+}
+.footer-flourish--mirror{transform:scaleX(-1)}

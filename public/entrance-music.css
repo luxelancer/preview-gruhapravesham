@@ -1,0 +1,23 @@
+.invitation-controls{
+ position:fixed;z-index:100;display:flex;align-items:center;gap:.18rem;
+ inset-block-start:max(.24rem,env(safe-area-inset-top));
+ inset-inline-end:max(.54rem,env(safe-area-inset-right));
+}
+.invitation-controls .language-switch{position:relative;inset:auto;z-index:auto}
+.invitation-music{
+ position:relative;isolation:isolate;display:grid;place-items:center;appearance:none;
+ width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;
+ color:#f8ebcc;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.invitation-music::before{
+ content:"";position:absolute;z-index:-1;inset:7px;border:1px solid #d9ba7d;
+ border-radius:999px;background:#2b281eee;box-shadow:0 2px 9px #351a1629;
+ pointer-events:none;
+}
+.invitation-music[hidden]{display:none}
+.invitation-music svg{width:1rem;height:1rem}
+.invitation-music svg:last-child,.invitation-music[data-playing=true] svg:first-child{display:none}
+.invitation-music[data-playing=true] svg:last-child{display:block}
+.invitation-music:focus-visible{outline:none}
+.invitation-music:focus-visible::before{outline:2px solid #fff2cd;outline-offset:2px}
+@media(hover:hover){.invitation-music:hover::before{background:#4d3826}}

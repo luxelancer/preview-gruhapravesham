@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="122" viewBox="0 0 30 122">
+ <defs>
+  <radialGradient id="amber" cx=".37" cy=".37"><stop stop-color="#ffdd50"/><stop offset=".6" stop-color="#f0a622"/><stop offset="1" stop-color="#bc5e10"/></radialGradient>
+  <radialGradient id="orange" cx=".37" cy=".37"><stop stop-color="#ffbe3a"/><stop offset=".6" stop-color="#ed7b13"/><stop offset="1" stop-color="#a94712"/></radialGradient>
+  <g id="blossom"><path d="M0-11q2 5 5 1 0 5 5 4-2 4 2 6-4 2-2 5-5 0-5 5-3-2-5 2-2-4-6-2 0-4-5-4 2-4-2-6 4-2 2-6 4 1 5-4 3 3 6-1Z"/><path d="M0-8q4-1 5 4 4 2 2 5 0 4-5 4-2 4-6 1-5 0-4-4-3-3 1-6 0-4 3-3m3 4q6-5 8 0t-5 4q-4 4-5-2m3-2q3-2 4 1" fill="none" stroke="#ffd56a" stroke-width=".92"/></g>
+ </defs>
+ <path d="M10 0v122" stroke="#a4531c" stroke-width="3"/>
+ <use href="#blossom" transform="translate(10 7) rotate(12) scale(1.15)" fill="url(#amber)"/>
+ <use href="#blossom" transform="translate(18 20) rotate(54) scale(.99)" fill="url(#orange)"/>
+ <use href="#blossom" transform="translate(8 30) rotate(26) scale(1.2)" fill="url(#amber)"/>
+ <use href="#blossom" transform="translate(14 44) rotate(59) scale(.97)" fill="url(#amber)"/>
+ <use href="#blossom" transform="translate(7 56) rotate(115) scale(1.1)" fill="url(#orange)"/>
+ <use href="#blossom" transform="translate(16 68) rotate(18) scale(1.05)" fill="url(#amber)"/>
+ <use href="#blossom" transform="translate(8 81) rotate(61) scale(1.16)" fill="url(#amber)"/>
+ <use href="#blossom" transform="translate(14 95) rotate(37) scale(1.06)" fill="url(#orange)"/>
+ <use href="#blossom" transform="translate(7 108) rotate(68) scale(1.13)" fill="url(#amber)"/>
+ <use href="#blossom" transform="translate(13 121) rotate(19)" fill="url(#orange)"/>
+</svg>

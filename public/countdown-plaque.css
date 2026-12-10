@@ -1,0 +1,50 @@
+#count{
+ --count-ink:#742f16;--count-gold:#ad6b1f;
+ color:var(--count-ink);padding:clamp(3.1rem,7vw,6rem) clamp(.65rem,4vw,2.5rem);
+ background:radial-gradient(ellipse at 50% 45%,#fceac7,transparent 68%),radial-gradient(ellipse at 11% 0,#c88f44aa,transparent 52%),linear-gradient(120deg,#ecd1a7,#f9e6c3 38%,#e5c294);
+ isolation:isolate;
+}
+#count::before{display:block;inset:0;height:auto;z-index:-1;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.6' filter='url(%23g)'/%3E%3C/svg%3E")}
+#count h2{color:#6b301b;margin:0 auto clamp(2rem,5vw,3.2rem);max-width:100%;font-size:clamp(1.62rem,5vw,2.9rem);text-wrap:balance}
+.muhurtham-plaque{
+ position:relative;isolation:isolate;width:min(100%,52rem);margin-inline:auto;
+ padding:clamp(1.6rem,4vw,2.5rem) clamp(1.45rem,5vw,3.35rem) clamp(.9rem,2.8vw,1.5rem);
+}
+.muhurtham-frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 .45rem .45rem #884e213a)}
+.muhurtham-sprites{position:absolute;width:0;height:0;overflow:hidden}
+#count .clock{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ width:100%;gap:clamp(.15rem,1.15vw,.72rem);margin:0;
+}
+#count .clock-unit{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ aspect-ratio:1;border:0;min-width:0;
+}
+.muhurtham-dial{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 .2rem .35rem #98601c30)}
+.dial-bead{transform-origin:54px 54px;transform:rotate(var(--phase,0deg));filter:drop-shadow(0 0 4px #ffb128)}
+#count .clock-value{display:inline-flex;width:auto;min-width:0;height:1.08em;margin:0;color:#743014;font:500 clamp(1.27rem,6.9vw,3.7rem)/1.04 var(--font-title),serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+#count .clock-slot{width:.69em;height:1.1em;line-height:1.02}
+#count .clock-label{margin:0;color:#6f321b;font:500 clamp(.67rem,2.62vw,1.16rem)/1.1 var(--font-copy),serif;letter-spacing:0;white-space:nowrap}
+:root[lang=te] #count .clock-label{font:400 clamp(.81rem,3.45vw,1.32rem)/1.15 var(--invitation-telugu),sans-serif}
+.muhurtham-divider{display:flex;align-items:center;justify-content:center;gap:.45rem;color:#b27325;margin:.12rem auto 0;max-width:84%}
+.muhurtham-divider svg{width:clamp(1.55rem,7vw,3.8rem);height:auto}
+.muhurtham-divider i{height:1px;width:29%;position:relative;background:linear-gradient(90deg,transparent,#b87825)}
+.muhurtham-divider i::after{position:absolute;right:0;top:0;transform:translateY(-50%);width:.21rem;height:.21rem;background:#b87825;border-radius:50%;content:""}
+.muhurtham-divider i:last-child{transform:scaleX(-1)}
+#count #count-text{color:#743b23;font-size:clamp(.86rem,2.85vw,1.13rem);margin:clamp(1rem,4vw,1.4rem) auto .9rem}
+.muhurtham-calendar{
+ display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3rem;
+ color:#fff4d5;background:linear-gradient(#925124,#72331b);border:1px solid #a86d29;border-radius:999px;
+ padding:.65rem 1.4rem;box-shadow:inset 0 0 0 1px #f7d9908f,0 .32rem .9rem #92532932;
+ text-decoration:none;font:500 1rem/1.15 var(--font-utility),sans-serif;
+}
+.muhurtham-calendar svg{width:1.05rem;height:1.05rem;flex:none;color:#ffdd91}
+.muhurtham-calendar:focus-visible{outline:2px solid #6e3017;outline-offset:4px}
+:root[lang=te] .muhurtham-calendar{font:400 1.12rem/1.18 var(--invitation-telugu),sans-serif}
+@media(hover:hover){.muhurtham-calendar:hover{background:linear-gradient(#a1632a,#78371d)}}
+@media(max-width:540px){.muhurtham-plaque{padding-inline:5.8%}}
+@media(max-width:350px){#count .clock-label{font-size:.63rem}:root[lang=te] #count .clock-label{font-size:.77rem}#count .clock-value{font-size:1.28rem}}
+@media(prefers-reduced-motion:no-preference){
+ .dial-bead.roll{transition:transform 720ms linear}
+ .muhurtham-calendar{transition:background .25s,box-shadow .25s}
+}

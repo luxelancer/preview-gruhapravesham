@@ -1,0 +1,35 @@
+/* Match the exact source ratios so the entire supplied frame stays intact. */
+:root{--reveal-art:url(art/hero-temple-desktop.webp);--hero-ratio:calc(1672 / 941)}
+@media(max-aspect-ratio:17/10){
+ :root{--reveal-art:url(art/hero-temple-wide.webp);--hero-ratio:calc(1586 / 992)}
+}
+@media(max-aspect-ratio:3/2){
+ :root{--reveal-art:url(art/hero-temple-tablet.webp);--hero-ratio:calc(1448 / 1086)}
+}
+@media(max-aspect-ratio:9/10){
+ :root{--reveal-art:url(art/hero-temple-phone.webp);--hero-ratio:calc(941 / 1672)}
+}
+.welcome{
+ --stage-height:calc(100vw / var(--hero-ratio));
+ --viewport-hero:100vh;
+ min-height:var(--stage-height);background:#e9cb9d;
+}
+@supports(height:100svh){.welcome{--viewport-hero:100svh}}
+.welcome.is-framed{--stage-height:max(var(--viewport-hero),21rem)}
+.welcome::before{display:none}
+/* The rendered scene is one continuous frame. The native image is the no-script fallback. */
+.supplied-hero-art,.hero-stage-art,.hero-ornament-motion{
+ position:absolute;inset:0 0 auto;z-index:-2;pointer-events:none;display:block;width:100%;
+}
+.supplied-hero-art img{display:block;width:100%;height:auto}
+.hero-stage-art,.hero-ornament-motion{opacity:0}
+.hero-stage-art{height:var(--stage-height)}
+.is-framed .hero-stage-art,.hero-ornament-motion.is-rendering{opacity:1}
+.is-framed .supplied-hero-art{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.hero-ornament-motion{visibility:hidden}}
+.invitation-paper{grid-area:1/1;align-self:start;position:relative;z-index:1;width:100%;justify-self:center}
+.footer-cattle{
+ position:relative;width:clamp(6.5rem,24vw,10rem);margin:1rem auto 0;
+ filter:drop-shadow(0 5px 4px #6a45242c);
+}
+.footer-cattle img{display:block;width:100%;height:auto;aspect-ratio:640 / 550;object-fit:contain}

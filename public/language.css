@@ -1,0 +1,71 @@
+@font-face{
+ font-family:NTR;src:url(art/fonts/ntr-telugu.woff) format("woff");
+ font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D;
+}
+:root{--invitation-telugu:NTR,"Noto Sans Telugu",var(--font-copy)}
+.language-switch{
+ position:fixed;z-index:100;isolation:isolate;inset-block-start:max(.24rem,env(safe-area-inset-top));
+ inset-inline-end:max(.54rem,env(safe-area-inset-right));display:inline-flex;align-items:center;color:#fff0d3;
+}
+.language-switch[hidden]{display:none}
+.language-switch::before{
+ content:"";position:absolute;z-index:-2;inset:7px 0;
+ background:#2b281eee;border:1px solid #d9ba7d;border-radius:999px;
+ box-shadow:0 2px 9px #351a1629;pointer-events:none;
+}
+.language-switch button{
+ position:relative;appearance:none;cursor:pointer;background:transparent;border:0;
+ color:inherit;min-width:44px;min-height:44px;padding:0 .4rem;white-space:nowrap;
+ font:500 .77rem/1 var(--font-utility);
+ -webkit-tap-highlight-color:transparent;transition:color .18s ease;
+}
+.language-switch button[lang=te]{font:400 1.01rem/1 var(--invitation-telugu);padding-top:.14rem}
+.language-switch button[aria-pressed=true]{color:#30271b}
+.language-switch button::before{
+ content:"";position:absolute;z-index:-1;inset:9px 2px;border-radius:999px;
+ background:transparent;transition:background-color .18s ease;pointer-events:none;
+}
+.language-switch button[aria-pressed=true]::before{background:#f2dfb7}
+.language-switch button:focus-visible{outline:none}
+.language-switch button:focus-visible::before{outline:2px solid #fff2cd;outline-offset:2px}
+:root[lang=te] .card,
+:root[lang=te] :is(.welcome h1,.welcome .host-names,.welcome-line,.welcome-copy .date,.card-families h2,
+.schedule .label,.schedule h2,.section-date,.timeline .timeline-event time,.timeline .timeline-event h3,
+.timeline .timeline-event p,.countdown h2,.clock .clock-label,.countdown #count-text,footer .footer-note,footer .sign){
+ font-family:var(--invitation-telugu);font-weight:400;letter-spacing:0;line-height:1.55;text-transform:none;
+}
+:root[lang=te] .welcome h1{font-size:clamp(1.42rem,6.15vw,3.75rem);white-space:normal}
+:root[lang=te] .welcome .host-names{font-size:clamp(1.55rem,5.6vw,3rem)}
+:root[lang=te] .welcome-line{font-size:clamp(.9rem,3.4vw,1.17rem)}
+:root[lang=te] .welcome .card-families{font-family:var(--invitation-telugu);font-size:clamp(.86rem,2.6vw,1.04rem);line-height:1.54}
+:root[lang=te] .timeline .timeline-event h3{font-size:clamp(1.18rem,3.6vw,1.86rem)}
+:root[lang=te] .timeline .timeline-event p{font-size:clamp(.84rem,2vw,1rem)}
+:root[lang=te] .clock .clock-label{font-size:clamp(.7rem,2.6vw,.96rem)}
+.invocation.invocation{
+ font:400 clamp(.77rem,2.6vw,.95rem)/1.5 var(--invitation-telugu);
+ letter-spacing:0;text-transform:none;color:#713e25;
+}
+.invocation--hero{margin:0 0 .27rem}
+.timeline .timeline-copy .invocation--pooja{margin:.5rem 0 .35rem;color:#743b25}
+@media(prefers-reduced-motion:no-preference){
+ .synced-arrival .invocation--hero{opacity:var(--intro-progress,0)}
+}
+@media(prefers-reduced-motion:reduce){.language-switch button,.language-switch button::before{transition:none}}
+
+/* Aim the longer Telugu wording at the clear wall above the floor artwork. */
+@media (min-aspect-ratio:1001/1000){
+ :root[lang=te] .welcome-copy{
+  padding-top:calc(var(--stage-top) + clamp(3.3rem,calc(var(--stage-height) * .168),10rem));
+ }
+ :root[lang=te] .welcome h1{font-size:clamp(1.9rem,4.7vw,3.6rem);line-height:1.35}
+ :root[lang=te] .welcome .host-names{line-height:1.35;margin-top:.36rem}
+ :root[lang=te] .welcome-line{max-width:32rem;margin-top:.43rem}
+ :root[lang=te] .welcome-copy .date{margin-top:.55rem}
+ :root[lang=te] .welcome .card-families{margin-top:.65rem}
+}
+@media (min-aspect-ratio:1001/1000) and (max-height:34rem){
+ :root[lang=te] .welcome-copy{padding-top:calc(var(--stage-top) + var(--stage-height) * .158)}
+ :root[lang=te] .welcome h1{font-size:clamp(1.5rem,4.25vw,2.6rem)}
+ :root[lang=te] .welcome .host-names{font-size:clamp(1.27rem,3.7vw,2rem)}
+ :root[lang=te] .welcome .card-families{margin-top:.4rem}
+}

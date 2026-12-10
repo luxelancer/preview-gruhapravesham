@@ -1,0 +1,42 @@
+/* Motion lives on decoration; the reading plane never moves or intercepts touch. */
+.card > .countdown,.card > footer{isolation:isolate;overflow:clip}
+.card > .countdown::before,.card > .countdown::after,
+.card > footer::before,.card > footer::after,
+.timeline .schedule-intro::before,.timeline .schedule-intro::after{
+ content:"";display:block;position:absolute;pointer-events:none;z-index:-1;
+ width:clamp(10rem,29vw,29rem);aspect-ratio:1;height:auto;
+ background:url(art/depth-lotus.svg) center/contain no-repeat;
+}
+.card > .countdown::before{top:8%;left:-5%;opacity:.23}
+.card > .countdown::after{top:16%;right:-5%;opacity:.19}
+.card > footer::before{width:clamp(9rem,25vw,24rem);top:-16%;left:-4%;opacity:.41}
+.card > footer::after{width:clamp(9rem,25vw,24rem);top:-2%;right:-4%;opacity:.35}
+.timeline .schedule-intro{position:relative;isolation:isolate}
+.timeline .schedule-intro::before{top:6.5rem;left:-4vw;opacity:.4}
+.timeline .schedule-intro::after{top:4rem;right:-4vw;opacity:.37}
+@media (max-width:48rem){
+ .card > .countdown::before,.card > footer::before{left:-23%;width:clamp(8.5rem,46vw,15rem)}
+ .card > .countdown::after,.card > footer::after{right:-23%;width:clamp(8.5rem,46vw,15rem)}
+ .timeline .schedule-intro::before,.timeline .schedule-intro::after{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ /* Smooth input and bounded travel preserve the uncropped frame and grounded props. */
+ .depth-enabled footer .footer-cattle img{
+  translate:0 calc(var(--scene-depth,0) * 13px);
+  scale:calc(1 + var(--scene-depth,0) * .025);
+  transform-origin:50% 96%;
+ }
+ .depth-enabled .timeline .timeline-still img{translate:0 calc(var(--scene-depth,0) * -13px)}
+ .depth-enabled .timeline .schedule-intro::before,
+ .depth-enabled .card > .countdown::before,
+ .depth-enabled .card > footer::before{
+  translate:0 calc(var(--scene-depth,0) * -55px);
+  rotate:calc(var(--scene-depth,0) * 7deg);
+ }
+ .depth-enabled .timeline .schedule-intro::after,
+ .depth-enabled .card > .countdown::after,
+ .depth-enabled .card > footer::after{
+  translate:0 calc(var(--scene-depth,0) * 41px);
+  rotate:calc(var(--scene-depth,0) * -5deg);
+ }
+}

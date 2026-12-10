@@ -1,0 +1,39 @@
+/* Keep the whole scene tappable; the outlined hand is only a visual cue. */
+.gate .door-hit{padding:0;outline:none;-webkit-tap-highlight-color:transparent}
+.gate .door-hit .tap-cue{
+ position:absolute;inset:auto;left:50%;top:clamp(14.5rem,67%,calc(100% - 3rem));
+ width:3.25rem;height:3.25rem;transform:translate(-50%,-50%);
+ display:grid;place-items:center;padding:0;
+ border:0;outline:0;border-radius:.7rem;background:none;box-shadow:none;
+ color:#fff1d1;opacity:.78;pointer-events:none;
+ transition:opacity .26s ease;
+}
+.gate .door-hit:focus-visible .tap-cue{
+ opacity:1;outline:2px solid #fff1d1;outline-offset:2px;
+}
+.tap-hand{
+ width:clamp(1.85rem,4.4vw,2.125rem);height:auto;
+ overflow:visible;filter:drop-shadow(0 1px 1.5px #281306b3);
+ transform-origin:48% 67%;
+}
+.gate.is-opening .door-hit .tap-cue{opacity:0}
+@media(max-height:32rem) and (orientation:landscape){
+ .gate .door-hit .tap-cue{top:66%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .gate:not(.is-opening) .tap-hand{animation:tap-gesture 2.65s .65s ease-in-out 3}
+ @keyframes tap-gesture{
+  0%,63%,100%{transform:translateY(0) scale(1)}
+  19%{transform:translateY(-2px) scale(.94)}
+  39%{transform:translateY(.5px) scale(1)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .gate .door-hit .tap-cue{transition:none}
+}
+
+/* Keep the floor design unobstructed, without a floating label strip. */
+.welcome{grid-template-rows:auto 1fr}
+@media(min-aspect-ratio:6/5){
+ .welcome{grid-template-rows:1fr}
+}

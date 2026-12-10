@@ -1,0 +1,110 @@
+/* Full-bleed art at the entrance and reveal; each hinge uses the scene's coordinates. */
+:root{--cover-art:url(art/door.webp);--reveal-art:url(art/illuminated.webp);--ratio:.6666667;--ease-door:cubic-bezier(.31,.03,.22,.98)}
+.gate{--h:100vh;--h:100svh;display:block;position:fixed;overflow:hidden;isolation:isolate;padding:0;background:#243725;opacity:1;transition:none}
+.gate-ambient{display:none}
+.gate-frame{--frame-w:max(100vw,calc(var(--h)*var(--ratio)));position:absolute;left:50%;top:50%;width:var(--frame-w);height:calc(var(--frame-w)/var(--ratio));max-width:none;aspect-ratio:unset;border:0;border-radius:0;box-shadow:none;transform:translate(-50%,-50%);overflow:visible;perspective:clamp(560px,110vw,1550px);transition:none}
+.gate-frame::after{inset:0;background:linear-gradient(180deg,#0d1d1375 0%,transparent 23%,transparent 72%,#151a1088 100%);z-index:3}
+.gate-art{background:var(--cover-art) center / 100% 100% no-repeat}
+.leaf{background-image:var(--cover-art);transition:none}
+.portal{background:#e9d9ad;box-shadow:inset 0 0 32px #342b13ab}
+.portal div{inset:0;border:0;border-radius:0;background:var(--reveal-art) center/cover no-repeat;opacity:.8;box-shadow:none}
+.gate-caption{display:grid;position:absolute;z-index:4;left:50%;top:max(1.25rem,calc(env(safe-area-inset-top) + .85rem));transform:translateX(-50%);width:min(92%,29rem);text-shadow:0 2px 12px #151910,0 1px 5px #151910;text-align:center;pointer-events:none}
+.gate-caption .lotus{display:none}
+.gate-caption .label{color:#fff0c5;margin:0 auto .15rem;font-size:clamp(.67rem,2.7vw,.86rem)}
+.gate-caption .gate-name{font-size:clamp(1.95rem,8.1vw,4rem);margin:0}
+.gate-caption .gate-date{font-size:clamp(.83rem,3.6vw,1.03rem);margin:.27rem auto 0;color:#fff0cb}
+.door-hit{z-index:5;position:absolute;inset:0;padding:0 1rem max(4.15rem,calc(env(safe-area-inset-bottom) + 3.8rem));outline-offset:-6px}
+.door-hit span{position:relative;font-weight:600;padding:.51rem 1.55rem;background:#fff2d4;box-shadow:0 0 0 3px #e9d5a7,0 5px 21px #101e14a8;border-color:#8e703f}
+.skip{min-height:44px;position:absolute;z-index:7;inset:auto auto max(.45rem,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);margin:0;background:#14291fe8;color:#fff4d9}
+@media(max-height:33rem) and (orientation:landscape){
+ .gate-caption{top:max(.55rem,env(safe-area-inset-top));width:min(62%,26rem)}
+ .gate-caption .gate-name{font-size:clamp(1.35rem,5vw,2rem)}
+ .gate-caption .gate-date{display:none}
+ .door-hit{padding-bottom:max(3.5rem,calc(env(safe-area-inset-bottom) + 3.35rem))}
+ .door-hit span{padding:.33rem .87rem}
+}
+.is-opening{opacity:1;animation:door-dissolve 3.2s linear both}
+.is-opening .gate-frame{transform:translate(-50%,-50%);animation:walk-in 3.2s ease-in-out both}
+.is-opening .gate-caption{opacity:0;transition:opacity .53s ease}
+.is-opening .skip{opacity:1;transition:none}
+.is-opening .leaf{filter:none;transform:none;animation:weighted-hinge 2.69s .09s both}
+.is-opening .leaf.left{--swing-direction:1;transform:none}
+.is-opening .leaf.right{--swing-direction:-1;transform:none;animation-delay:.25s}
+.is-opening .portal{animation:threshold-light 2.9s both}
+@keyframes weighted-hinge{
+ 0%{transform:rotateY(0deg);filter:brightness(1);animation-timing-function:ease-in}
+ 18%{transform:rotateY(calc(var(--swing-direction)*5deg));filter:brightness(.99);animation-timing-function:cubic-bezier(.43,.12,.3,1)}
+ 67%{transform:rotateY(calc(var(--swing-direction)*76deg));filter:brightness(.75);animation-timing-function:ease-out}
+ 91%{transform:rotateY(calc(var(--swing-direction)*91deg));filter:brightness(.72);animation-timing-function:ease-in-out}
+ 100%{transform:rotateY(calc(var(--swing-direction)*88.7deg));filter:brightness(.75)}
+}
+@keyframes threshold-light{0%{filter:brightness(.67)}34%{filter:brightness(.82)}100%{filter:brightness(1)}}
+@keyframes door-dissolve{0%,72%{opacity:1}100%{opacity:0}}
+@keyframes walk-in{0%,44%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(1.14)}}
+.card{width:100%;box-shadow:none}
+.welcome{position:relative;display:grid;grid-template-rows:1fr auto;min-height:100vh;min-height:100svh;padding:0;isolation:isolate;background:#f8eed5;overflow:clip}
+.welcome::before{opacity:1;inset:0;background:var(--reveal-art) center center/cover no-repeat;z-index:-1}
+.invitation-paper{min-height:0;display:grid;place-items:center;width:100%;height:auto;aspect-ratio:auto;margin:0;border:0;box-shadow:none;background:none;position:static;container-type:normal}
+.welcome-copy{padding:clamp(3.3rem,10svh,6.1rem) clamp(.9rem,6vw,4rem) clamp(5rem,16svh,11rem);width:min(100%,50rem)}
+.welcome-copy .lotus{width:clamp(2rem,7vw,3.1rem);height:2rem;margin:.15rem auto .6rem}
+.welcome-copy .label{font-size:clamp(.76rem,2.15vw,.99rem)}
+.welcome h1{font-size:clamp(2.6rem,8.6vw,5rem)}
+.welcome-line{font-size:clamp(.99rem,2.9vw,1.22rem);max-width:23rem}
+.welcome-copy .date{font-size:clamp(.94rem,2.9vw,1.15rem)}
+.card-families{font-size:clamp(.9rem,2.32vw,1.05rem);line-height:1.39;margin:clamp(.8rem,2.6svh,1.55rem) auto 0}
+.card-families h2{font-size:clamp(1.16rem,3.6vw,1.57rem)}
+.welcome-controls{position:relative;justify-self:center;width:max-content;max-width:calc(100% - 1.5rem);min-height:0;gap:.8rem;margin:0 auto max(.78rem,calc(env(safe-area-inset-bottom) + .4rem));background:#fcf3e1f5;border:1px solid #a0804cb8;padding:.15rem .7rem;border-radius:3rem;box-shadow:0 5px 23px #3028193d}
+.welcome-controls .small-link{min-height:44px;white-space:normal}
+.cinematic-reveal .welcome::before{animation:courtyard-in .98s 2.16s both}
+.cinematic-reveal .welcome-copy{animation:invite-ink .81s 2.46s both}
+.cinematic-reveal .welcome-controls{animation:invite-ink .55s 2.73s both}
+@keyframes courtyard-in{from{transform:scale(1.045);filter:brightness(.91)}to{transform:scale(1);filter:none}}
+@keyframes invite-ink{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.blessings{width:min(100%,72rem);margin-inline:auto}
+/* Scene backgrounds share the hero's edge-to-edge canvas. Interior content still has its own measure. */
+.card > .schedule,.card > .countdown,.card > footer{width:100%;margin-inline:0}
+.card-families p{margin:.37rem auto}
+@media(max-width:27rem){
+ .welcome-copy{padding-top:clamp(2.45rem,8svh,4.7rem);padding-bottom:clamp(5.2rem,18svh,9rem)}
+ .welcome h1{font-size:clamp(2.15rem,9.1vw,3.05rem)}
+ .welcome-line{margin-top:.48rem}
+}
+@media(max-height:35rem) and (orientation:landscape){
+ .welcome-copy{padding-block:.65rem 1rem}
+ .welcome h1{font-size:clamp(1.95rem,5.4vw,3.1rem)}
+ .welcome-copy .lotus{height:1.13rem;margin:.12rem auto}
+ .welcome-copy .label{font-size:.72rem}
+ .welcome-line{margin-top:.3rem}
+ .welcome-copy .rule{margin:.38rem auto}
+ .card-families{display:grid;grid-template-columns:1fr 1fr;gap:.05rem .8rem;margin-top:.48rem}
+ .card-families h2{grid-column:1/-1;margin:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .is-opening,.is-opening .gate-frame,.is-opening .leaf,.is-opening .portal,.cinematic-reveal .welcome::before,.cinematic-reveal .welcome-copy,.cinematic-reveal .welcome-controls{animation:none!important;transition:none!important}
+}
+@media(min-aspect-ratio:6/5){
+ :root{--cover-art:url(art/veranda-wide.webp);--reveal-art:url(art/courtyard-wide.webp);--ratio:1.776833156}
+ .gate-frame{--door-edge:36.842%;--door-top:25.61%;--door-bottom:15.41%;--leaf-x:760%;--leaf-y:169.55%;--leaf-top:62.43%;--leaf-left:42.424%;--leaf-right:57.576%}
+ .gate-frame::after{background:linear-gradient(180deg,#122216a8 0%,#1423153d 13%,transparent 24%,transparent 71%,#1e291998 100%)}
+ .welcome-copy{padding:clamp(1.1rem,6svh,4.7rem) 2.3rem clamp(2rem,10svh,7rem)}
+ .welcome h1{font-size:clamp(2.35rem,7vw,5.65rem)}
+ .card-families{display:grid;grid-template-columns:1fr 1fr;gap:.08rem .85rem;width:min(100%,33rem)}
+ .card-families h2{grid-column:1/-1}
+ .card-families p+p{border-left:1px solid #a8885575}
+}
+@media(min-aspect-ratio:6/5) and (max-height:31rem){
+ .welcome h1{font-size:clamp(2rem,5.5vw,3rem)}
+ .welcome-copy{padding:1.05rem .85rem 1.1rem;max-width:39rem}
+ .welcome-line{font-size:.92rem}
+ .card-families{font-size:.82rem;margin-top:.44rem}
+ .card-families p{margin:.12rem auto}
+}
+@media(max-aspect-ratio:6/5){
+ .welcome::before{background-position:50% 65%}
+}
+.welcome{grid-template-columns:minmax(0,1fr)}
+.welcome-controls{grid-column:1}
+@media(max-width:23rem){
+ .welcome-controls{gap:.25rem;padding-inline:.54rem}
+ .welcome-controls span,.welcome-controls .small-link{white-space:nowrap}
+}

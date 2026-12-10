@@ -1,0 +1,28 @@
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+import {Readable} from 'node:stream';
+import worker from '../worker/index.js';
+import {fixture} from './preview-db.mjs';
+const root=resolve('public');
+const {binding}=fixture();
+const types={'.ics':'text/calendar; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.mp3':'audio/mpeg'};
+const ASSETS={async fetch(request){
+  const path=resolve(root,'.'+(new URL(request.url).pathname==='/'?'/index.html':new URL(request.url).pathname));
+  if(!path.startsWith(root+'/')) return new Response(null,{status:404});
+  try{return new Response(await readFile(path),{headers:{'Content-Type':types[extname(path)]||'application/octet-stream'}})}catch{return new Response(null,{status:404})}
+}};
+const port=Number(process.argv[process.argv.indexOf("--port")+1])||Number(process.env.PORT)||4173;
+createServer(async (req,res)=>{
+  try{
+    const method=req.method;
+    const protocol=String(req.headers['x-forwarded-proto']||'http').split(',')[0];
+    const origin=req.headers.origin;
+    const host=req.headers.host||'localhost';
+    const base=origin && new URL(origin).host===host ? origin : protocol+'://'+host;
+    const request=new Request(new URL(req.url,base),{method,headers:req.headers,...(['GET','HEAD'].includes(method)?{}:{body:Readable.toWeb(req),duplex:'half'})});
+    const reply=await worker.fetch(request,{ASSETS,RSVP_DB:binding});
+    res.writeHead(reply.status,Object.fromEntries(reply.headers));
+    res.end(Buffer.from(await reply.arrayBuffer()));
+  }catch{res.writeHead(500).end();}
+}).listen(port,'127.0.0.1',()=>console.log('RSVP preview on port '+port+' (local test data only)'));

@@ -1,0 +1,256 @@
+/* The gilded event card: original ornamental layers around live schedule text. */
+.timeline.schedule{
+ --wine:#801d12;--rim:#ac631a;--timeline-ink:#662815;--seal:clamp(4.7rem,8.5vw,6.45rem);
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid #a96520;padding:clamp(6.9rem,15vw,11.15rem) clamp(1.1rem,6vw,4.45rem) 0;
+ color:var(--timeline-ink);background-color:#f9d5a2;
+ background-image:url("art/timeline-paper.svg"),radial-gradient(ellipse at 50% 36%,#fff2d8 4%,#ffe3b8 49%,#e9aa62);
+}
+.timeline.schedule::before,.timeline.schedule::after{
+ display:block;content:"";position:absolute;inset:8px;height:auto;z-index:-1;pointer-events:none;
+ border:1px solid #fff0be;outline:1px solid #b3712a;box-shadow:inset 0 0 38px #a9591b32;
+ background:none;
+}
+.timeline.schedule::after{inset:13px;outline:0;box-shadow:none;border-color:#c78a41}
+.timeline-scenery{position:absolute;z-index:-1;inset:0;pointer-events:none}
+.timeline-hangings{
+ position:absolute;inset:0 0 auto;display:block;height:clamp(8.5rem,15.5vw,13rem);
+}
+.timeline-hangings::before{
+ content:"";position:absolute;inset:.5rem .48rem auto;height:4px;
+ background:linear-gradient(#ffefb2,#ba8243 44%,#925321 67%,#f0c87a);
+ border-radius:2px;box-shadow:0 2px 4px #8a461c30;
+}
+.timeline-garlands{position:absolute;inset:.48rem .5rem auto;display:flex;justify-content:center}
+.timeline-garlands img{
+ width:25.25%;max-width:17.6rem;height:auto;flex:0 0 25.25%;
+ align-self:start;object-fit:contain;transform-origin:50% 1%;
+ filter:drop-shadow(2px 5px 6px #5f371745);
+}
+.timeline-garlands img + img{margin-left:-.35%}
+.timeline-bell{
+ position:absolute;top:.52rem;width:auto;height:clamp(6.1rem,13.3vw,11.4rem);
+ transform-origin:50% 0;filter:drop-shadow(4px 5px 4px #6f411e4a);
+}
+.bell-left{left:12.3%}.bell-right{right:12.3%}
+.timeline .schedule-intro{position:relative;padding:0;margin:0 auto clamp(1.55rem,3.4vw,2.2rem)}
+.timeline-crest{display:block;width:clamp(8.25rem,23vw,16rem);height:auto;margin:0 auto -.32rem;color:#ae621d;opacity:.75}
+.timeline h2{
+ margin:0;color:var(--wine);font:400 italic clamp(3rem,7.65vw,5.5rem)/.98 var(--italic);letter-spacing:-.056em;
+}
+.timeline .label{
+ margin:.9rem 0 .38rem;color:var(--timeline-ink);text-transform:uppercase;letter-spacing:.27em;
+ font:500 clamp(.75rem,1.45vw,1rem)/1.4 var(--font-utility);letter-spacing:.27em;
+}
+.timeline-divider{display:flex;align-items:center;justify-content:center;gap:.42rem;color:#a65b17;width:min(100%,18rem);margin:.28rem auto .2rem}
+.timeline-divider::before,.timeline-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b36a23 36%,#b36a23)}
+.timeline-divider::after{transform:scaleX(-1)}
+.timeline-divider svg{width:2.9rem;height:1.75rem}
+.timeline .section-date{font:500 1rem/1.3 var(--font-utility);color:var(--timeline-ink);margin:0}
+.timeline-sequence{position:relative;width:min(100%,clamp(19rem,34vw,26rem));margin:auto}
+.timeline .timeline-events{
+ --event-gap:clamp(2.55rem,4.55vw,4.25rem);
+ position:relative;width:100%;max-width:none;margin:0;padding:0;list-style:none;border:0;
+ display:grid;grid-template-columns:minmax(0,1fr);gap:var(--event-gap);align-items:start;
+}
+.timeline-event + .timeline-event::before,.timeline-event + .timeline-event::after{
+ content:"";position:absolute;left:50%;pointer-events:none;
+}
+.timeline-event + .timeline-event::before{
+ top:calc(-1 * var(--event-gap) - 2px);height:calc(var(--event-gap) + 4px);width:4px;
+ translate:-50%;transform-origin:50% 0;
+ background:linear-gradient(90deg,#a65b1e 0 20%,#ffedac 38% 62%,#a65b1e 80%);
+}
+.timeline-event + .timeline-event::after{
+ top:calc(-.5 * var(--event-gap));width:.57rem;height:.57rem;translate:-50% -50%;rotate:45deg;
+ background:#fff0bd;border:1px solid #b27026;box-shadow:0 0 0 1px #ffdc8a;
+}
+.timeline .timeline-events .timeline-event{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(var(--seal)*.52) calc(var(--seal)*.48) 1fr;
+ position:relative;align-items:stretch;text-align:center;justify-content:stretch;gap:0;
+ background:none;border:0;border-radius:0;box-shadow:none;padding:0;color:var(--timeline-ink);
+}
+.timeline .timeline-event .timeline-plate{
+ grid-column:1;grid-row:2/4;width:100%;height:100%;min-height:0;opacity:1;overflow:visible;
+ color:#b66a1c;filter:drop-shadow(0 5px 5px #8f45073c)
+}
+.timeline-plate use{fill:#ffe7b9;stroke:#fff3cc;stroke-width:6}
+.timeline-plate use+use{fill:none;stroke:#b56c22;stroke-width:1.35;transform-box:fill-box;transform-origin:center;transform:scale(.955,.959)}
+.timeline-medallion{
+ grid-area:1/1/3/2;z-index:1;justify-self:center;display:grid;place-items:center;align-self:start;
+ width:var(--seal);aspect-ratio:1;border-radius:50%;border:4px solid transparent;
+ background:radial-gradient(circle at 38% 28%,#a33c21 0%,#8a2115 40%,#610e09 100%) padding-box,
+ linear-gradient(148deg,#fff7dc 2%,#f0c062 30%,#a9631b 71%,#efc165 83%,#fff1ba) border-box;
+ box-shadow:0 1px 4px #6f2a1882,0 0 0 1px #9e5e20,inset 0 0 0 1px #ffe59a;
+ color:#ffdf95;
+}
+.timeline .timeline-event .timeline-medallion svg{width:61%;height:auto;opacity:1}
+.timeline .timeline-event .timeline-copy{
+ grid-column:1;grid-row:3;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:start;gap:0;
+ padding:.8rem clamp(.62rem,2.3vw,1.5rem) 1.38rem;border:0;min-height:clamp(9.55rem,16vw,11.8rem);
+}
+.timeline .timeline-event time{
+ display:inline-block;color:#62270f;background:linear-gradient(100deg,#f3ca8a,#ffda9e 60%,#f4c887);
+ box-shadow:inset 0 1px #ffe8b8;border-radius:999px;padding:.23rem .78rem;
+ font:500 clamp(.96rem,1.85vw,1.13rem)/1.15 var(--font-utility);letter-spacing:.055em;
+}
+.timeline .timeline-event h3,.timeline .timeline-event:nth-child(2) h3{
+ color:var(--wine);margin:.55rem 0 .5rem;font:500 clamp(1.31rem,2.65vw,2.05rem)/1.06 var(--font-copy);
+ letter-spacing:-.028em;min-height:0;text-wrap:balance;
+}
+.timeline-copy p{margin:0 0 .46rem;color:var(--timeline-ink);text-transform:uppercase;font:500 clamp(.73rem,1.05vw,.84rem)/1.4 var(--font-utility);letter-spacing:.135em}
+.timeline .timeline-event .timeline-lotus{margin-top:auto;width:2.32rem;height:1.55rem;display:block;color:#a76523;opacity:1}
+.timeline-still{position:relative;margin:clamp(1.4rem,2.75vw,2.8rem) auto clamp(.5rem,1.1vw,1.2rem);width:min(100%,64rem);pointer-events:none}
+.timeline-still img{width:100%;height:auto;display:block}
+@media (max-width:42rem){
+ .timeline.schedule{--seal:4.38rem;padding-inline:1.28rem;padding-top:clamp(6.5rem,19vw,8.1rem)}
+ .timeline-garlands img{width:50.25%;flex-basis:50.25%;max-width:15rem}
+ .timeline-garlands img:nth-child(n+3){display:none}
+ .bell-left{left:11%}.bell-right{right:11%}
+ .timeline-bell{height:clamp(6.5rem,25vw,9.75rem)}
+ .timeline .label{letter-spacing:.17em}
+ .timeline-sequence{width:min(100%,18rem)}
+ .timeline .timeline-event .timeline-copy{min-height:7.3rem;padding:.63rem 1.08rem 1.16rem}
+ .timeline .timeline-event h3{font-size:clamp(1.42rem,6.4vw,1.8rem);margin:.52rem 0 .35rem}
+ .timeline-still{width:calc(100% + 1.25rem);margin-inline:-.625rem;min-height:5.2rem;margin-top:1.15rem;display:grid;align-items:end}
+}
+@media (prefers-reduced-motion:no-preference){
+ .timeline-garlands img{animation:swag-breeze 9.4s ease-in-out infinite;animation-play-state:paused}
+ .timeline-garlands img:nth-child(2){animation-delay:-2.7s;animation-duration:10.6s}
+ .timeline-garlands img:nth-child(3){animation-delay:-6.2s;animation-duration:11.9s}
+ .timeline-garlands img:nth-child(4){animation-delay:-1.8s;animation-duration:9.9s}
+ .timeline-bell{animation:brass-pendulum 7.5s ease-in-out infinite;animation-play-state:paused}
+ .bell-right{animation-delay:-2.2s;animation-duration:8.7s}
+ .timeline-hangings.is-in-view :is(.timeline-garlands img,.timeline-bell){animation-play-state:running}
+ @keyframes swag-breeze{
+  0%,100%{transform:perspective(560px) rotateX(-5deg) skewX(-1.1deg)}
+  48%{transform:perspective(560px) rotateX(8deg) skewX(1.25deg)}
+ }
+ @keyframes brass-pendulum{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4.7deg)}}
+ .timeline .timeline-event.motion-wait:not(:focus-within){opacity:0;transform:none}
+ .timeline .timeline-event.motion-in{animation:timeline-rise .88s cubic-bezier(.18,.67,.28,1) both}
+ .timeline .timeline-event.motion-in .timeline-medallion{animation:timeline-seal .76s .08s cubic-bezier(.18,.67,.28,1) both}
+ .timeline .timeline-event + .timeline-event.motion-in::before{animation:timeline-stitch .64s cubic-bezier(.18,.67,.28,1) both}
+ .timeline .timeline-event + .timeline-event.motion-in::after{animation:timeline-spark .5s .18s ease-out both}
+ @keyframes timeline-stitch{from{scale:1 0}to{scale:1 1}}
+ @keyframes timeline-spark{from{opacity:0}to{opacity:1}}
+ @keyframes timeline-rise{from{opacity:0}to{opacity:1}}
+ .timeline .timeline-event.motion-in .timeline-copy{animation:timeline-content .88s cubic-bezier(.18,.67,.28,1) both}
+ @keyframes timeline-content{from{translate:0 12px}to{translate:0 0}}
+ @keyframes timeline-seal{from{opacity:0;transform:translateY(-4px) scale(.96)}to{opacity:1;transform:none}}
+}
+.timeline-side-trim{
+ position:absolute;z-index:1;inset:.45rem 0 auto;pointer-events:none;
+ height:clamp(15.75rem,43vw,35rem);
+}
+.timeline-side-strand{
+ position:absolute;top:0;left:clamp(.25rem,.54vw,.6rem);
+ display:block;height:100%;width:auto;transform-origin:50% 0;
+ filter:drop-shadow(2px 3px 3px #733c214a);
+}
+.timeline-side-strand--right{
+ left:auto;right:clamp(.25rem,.54vw,.6rem);height:98.5%;
+ transform:scaleX(-1);filter:drop-shadow(-2px 3px 3px #733c214a);
+}
+@media(prefers-reduced-motion:no-preference){
+ .timeline-side-strand{
+  animation:timeline-edge-sway 8.9s ease-in-out infinite paused;
+  --edge-sway-a:.61deg;--edge-sway-b:-1.55deg;
+ }
+ .timeline-side-strand--right{
+  animation-duration:10.1s;animation-delay:-2.7s;
+  --edge-sway-a:-.54deg;--edge-sway-b:1.38deg;
+ }
+ .timeline-side-trim.is-in-view .timeline-side-strand{animation-play-state:running}
+ @keyframes timeline-edge-sway{
+  0%,100%{rotate:var(--edge-sway-a)}
+  50%{rotate:var(--edge-sway-b)}
+ }
+}
+@media(min-width:42.001rem){
+ .timeline.schedule{padding-top:clamp(6.2rem,11.1vw,8.65rem)}
+ .timeline .timeline-event .timeline-copy{min-height:clamp(9.35rem,14vw,10.35rem)}
+ .timeline-still{width:min(100%,53.5rem)}
+}
+/* A decorative SVG must not set the height of its responsive card. */
+.timeline .timeline-event .timeline-plate{
+ position:absolute;inset:calc(var(--seal)*.52) 0 0;height:calc(100% - var(--seal)*.52);
+ grid-area:auto;pointer-events:none;
+}
+@media(max-width:42rem){
+ .timeline .timeline-event .timeline-copy{min-height:8.15rem}
+}
+/* Let the central Pooja card extend for its portrait without stretching its neighbors. */
+.timeline .timeline-event--pooja .timeline-copy{padding-bottom:1.38rem}
+.timeline .pooja-portrait{
+  position:relative;display:block;width:min(100%,16.875rem);
+  flex:none;margin:.26rem auto .52rem;
+}
+.timeline .pooja-portrait img{
+  display:block;width:100%;height:auto;
+  /* Feather only the bare red margin, never the figure or pedestal. */
+  --pooja-feather-x:linear-gradient(90deg,transparent 1%,rgba(0,0,0,.28) 5%,#000 13%,#000 87%,rgba(0,0,0,.28) 95%,transparent 99%);
+  --pooja-feather-y:linear-gradient(180deg,transparent,#000 1.4%,#000 89.5%,rgba(0,0,0,.2) 96%,transparent 99%);
+  -webkit-mask-image:var(--pooja-feather-x),var(--pooja-feather-y);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--pooja-feather-x),var(--pooja-feather-y);
+  mask-composite:intersect;
+}
+@media (prefers-reduced-motion:no-preference){
+ .timeline-event--pooja.motion-in .pooja-portrait{animation:pooja-portrait-arrival .72s .25s cubic-bezier(.17,.67,.24,1) both}
+ @keyframes pooja-portrait-arrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+
+/* Allow the lower scenes to breathe on wide screens without stretching the illustrations or text. */
+@media(min-width:74rem){
+ .timeline-still{width:min(100%,clamp(53.5rem,56vw,65rem))}
+ .countdown{padding-block:clamp(3.55rem,4.4vw,5.2rem)}
+ .countdown .clock{width:min(100%,clamp(43rem,48vw,57rem))}
+ .card > footer{padding-block:clamp(2.6rem,3.6vw,4.2rem)}
+}
+
+@media(min-width:30rem) and (max-width:42rem){.timeline.schedule{padding-top:clamp(8.1rem,24vw,10rem)}}
+
+/* This single card picks up the vermilion from the portrait backdrop. */
+#pooja-event{--pooja-cream:#ffe7b9;--pooja-red:#590202}
+#pooja-event .timeline-plate use:first-of-type{fill:var(--pooja-red);stroke:#dc9f4c}
+#pooja-event .timeline-plate use+use{stroke:#e6af58}
+.timeline #pooja-event .timeline-copy :is(h3,p,time,.timeline-lotus){color:var(--pooja-cream)}
+.timeline #pooja-event .timeline-copy time{
+ background:#8b2117;
+ box-shadow:inset 0 0 0 1px #f1ba647d;
+}
+
+/* Cream vignettes sit inside the live event cards, with no photograph border. */
+.timeline .timeline-event-art {
+ display:block;
+ flex:none;
+ width:min(100%,17rem);
+ margin:.18rem auto .65rem;
+}
+.timeline .timeline-event-art img {
+ display:block;
+ width:100%;
+ height:auto;
+ --event-edge-x:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);
+ --event-edge-y:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
+ -webkit-mask-image:var(--event-edge-x),var(--event-edge-y);
+ -webkit-mask-composite:source-in;
+ mask-image:var(--event-edge-x),var(--event-edge-y);
+ mask-composite:intersect;
+}
+@media (prefers-reduced-motion:no-preference){
+ .timeline-event.motion-in .timeline-event-art{
+  animation:pooja-portrait-arrival .72s .18s cubic-bezier(.17,.67,.24,1) both;
+ }
+}
+
+/* Keep content below the curved shoulders and separated inside every plate. */
+.timeline .timeline-events .timeline-event .timeline-copy {
+ padding-block:clamp(1.7rem,3vw,2.05rem) 1.55rem;
+ row-gap:clamp(.25rem,.55vw,.45rem);
+}
+.timeline .timeline-events .timeline-event time {
+ max-inline-size:100%;
+ white-space:normal;
+}

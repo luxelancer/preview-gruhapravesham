@@ -1,0 +1,91 @@
+/* Use the same paper at every seam. The map and clock sit directly on it. */
+.card {
+ --invitation-paper:linear-gradient(90deg,#f4e0ba 0%,#faecd2 28%,#fbeed7 50%,#faecd2 72%,#f4e0ba 100%);
+}
+.card > #count,.card > .venue-location,.card > .guest-rsvp,.card > .muggulu-footer{
+ background:var(--invitation-paper);
+ border-block-start:0;
+}
+
+#count{padding-block:clamp(2.9rem,6vw,4.95rem) clamp(2.5rem,5vw,4.35rem)}
+#count h2{margin-block-end:clamp(1.05rem,2.5vw,1.9rem)}
+.card > #count::before,.card > #count::after{content:none}
+#count .muhurtham-frame{filter:none}
+#count .muhurtham-frame use:first-of-type{
+ fill:#fffaeb;fill-opacity:.15;stroke:#a96f32;stroke-width:2.25;
+}
+#count .muhurtham-frame use:nth-of-type(2){stroke-width:1.3}
+#count .muhurtham-frame use:last-of-type{stroke:#be8e53;stroke-width:.85;opacity:.57}
+#count .muhurtham-dial{filter:drop-shadow(0 .12rem .16rem #88561b20)}
+
+/* No inset poster: soften the ornaments into the full-width page paper. */
+.card > .venue-location{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(1.3rem,4.5vw,3.2rem) clamp(2.5rem,5vw,4rem)}
+.venue-paper{
+ background:none;border-radius:0;box-shadow:none;overflow:visible;
+ padding-block:clamp(1rem,3vw,1.8rem) 0;
+}
+.venue-paper::before{content:none}
+.venue-map-art{max-width:38rem}
+/* The last stone and floor details fade into the exact same paper under the timer. */
+#schedule::after {
+ content:""; position:absolute; inset:auto 0 0; z-index:-1;
+ height:clamp(2.7rem,7vw,6.2rem); pointer-events:none;
+ border:0; outline:0; box-shadow:none; background:var(--invitation-paper);
+ mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.21) 30%,#000 96%);
+}
+
+/* Harmonize the two actions without changing their palettes or destinations. */
+.muhurtham-calendar,.venue-maps-button{
+ gap:.6rem;min-block-size:3rem;min-inline-size:min(10.65rem,100%);max-inline-size:100%;
+ padding:.65rem 1.4rem;font-size:1rem;line-height:1.15;
+}
+.muhurtham-calendar svg,.venue-maps-button svg{inline-size:1.1rem;block-size:1.1rem}
+:root[lang=te] .venue-location .venue-maps-button{font:400 1.12rem/1.18 var(--invitation-telugu),sans-serif}
+/* One italic family for the three companion English headings. */
+:root[lang=en] .card :is(#schedule-title,#count-title,#venue-heading){
+ font-family:VenueScript,Georgia,serif;font-style:italic;font-weight:600;
+}
+:root[lang=en] .card #count-title{
+ font-size:clamp(2.05rem,6.5vw,4rem);line-height:1.02;letter-spacing:-.026em;
+ /* Static italic face: reinforce the letterforms without changing their shape or spacing. */
+ -webkit-text-stroke:.022em currentColor;paint-order:stroke fill;
+}
+
+/* Keep the Pooja portrait and mantra as the focal points, not the frame. */
+#schedule .timeline-events #pooja-event{
+ --seal:clamp(2.9rem,6vw,3.5rem);
+ inline-size:min(calc(100% + clamp(1.1rem,4.8vw,2.9rem)),calc(100vw - 1.8rem));
+ justify-self:center;
+}
+#schedule #pooja-event .timeline-plate{
+ border:1px solid #c99659;
+ border-radius:clamp(1.55rem,4vw,2.5rem) clamp(1.55rem,4vw,2.5rem) 1.4rem 1.4rem;
+ background:var(--pooja-red);filter:none;
+ box-shadow:0 .27rem .65rem #672d1c23;
+}
+#schedule #pooja-event .timeline-medallion{
+ background:#69130f;border:1px solid #cf9d5e;box-shadow:none;color:#f8d69e;
+}
+#schedule #pooja-event .timeline-medallion svg{width:55%}
+#schedule .timeline-events #pooja-event .timeline-copy{
+ padding:clamp(1.48rem,3.2vw,2rem) clamp(.92rem,4vw,2.12rem) clamp(1.62rem,3.8vw,2.05rem);
+ row-gap:0;
+}
+#schedule #pooja-event .timeline-copy time{
+ padding:0 .2rem;background:none;box-shadow:none;color:#f6cf95;
+ line-height:1.36;font-size:1rem;font-weight:500;letter-spacing:.03em;
+}
+#schedule #pooja-event .timeline-copy h3{
+ margin:.5rem auto 0;
+ line-height:1.16;letter-spacing:-.015em;font-weight:400;
+ font-size:clamp(1.36rem,2.7vw,2.05rem);
+ text-wrap:balance;
+}
+#schedule #pooja-event .timeline-copy p:not(.invocation){
+ margin:.5rem 0 0;font-size:.93rem;line-height:1.4;letter-spacing:0;text-transform:none;
+ color:#f3d1a1;font-weight:400;
+}
+#schedule #pooja-event .pooja-portrait{width:min(100%,18.5rem);margin:.82rem auto .7rem}
+#schedule #pooja-event .invocation--pooja{margin:0;color:#ffe5bc;text-wrap:balance}
+:root[lang=te] #schedule #pooja-event .timeline-copy h3{font-size:clamp(1.62rem,3.12vw,2.24rem);line-height:1.29}
+:root[lang=te] #schedule #pooja-event .timeline-copy :is(time,p:not(.invocation)){font-size:1.16rem;line-height:1.38}

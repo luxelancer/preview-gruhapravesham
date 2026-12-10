@@ -1,0 +1,45 @@
+@font-face{font-family:VenueScript;src:url(art/cormorant-italic.woff2) format("woff2");font-weight:400 700;font-display:swap}
+.venue-location{
+ --venue-red:#832a1e;--venue-text:#58261e;
+ padding:clamp(2rem,6vw,5rem) clamp(.65rem,4vw,3.2rem);
+ background:linear-gradient(#f7ead1,#eddbb8);color:var(--venue-text);
+}
+.venue-location[hidden],.venue-location [hidden]{display:none!important}
+.venue-paper{
+ position:relative;isolation:isolate;overflow:hidden;max-width:44.375rem;margin:auto;
+ padding:clamp(1.2rem,3.8vw,2.1rem) clamp(.9rem,4vw,2.2rem) clamp(1.55rem,4vw,2.7rem);
+ background:radial-gradient(ellipse at 8% 3%,#efc98c63,transparent 37%),radial-gradient(ellipse at 96% 94%,#d193413b,transparent 42%),radial-gradient(ellipse at 50% 40%,#fff6e4 25%,#f8ebd2 79%,#f3e1bd 100%);
+ border-radius:.28rem;box-shadow:0 .7rem 2.5rem #6b481a1c;
+}
+.venue-paper::before{
+ position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;opacity:.18;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.5' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.venue-location h2{display:flex;align-items:baseline;justify-content:center;gap:.17em;color:#74271b;font:italic 600 clamp(3.35rem,9vw,5.2rem)/.97 VenueScript,Georgia,serif;margin:0}
+.venue-location h2 svg{flex:none;width:clamp(1.35rem,5.5vw,3.35rem);height:auto;transform:translateY(.05em)}
+.venue-location h2 svg:last-child{transform:translateY(.05em) scaleX(-1)}
+.venue-map-art{display:block;width:100%;height:auto;margin:.36rem auto 0;max-width:40.625rem}
+.venue-details{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:clamp(.6rem,3vw,1.2rem);margin:0 auto;max-width:33rem;padding-inline:clamp(.32rem,3vw,1rem)}
+.venue-details>svg{width:100%;height:auto;color:var(--venue-red);margin-block-start:.18rem}
+.venue-details h3{color:#6d2419;font:500 clamp(1.33rem,5vw,2rem)/1.18 var(--font-utility),sans-serif;margin:0 0 .33rem}
+.venue-details address{font:400 clamp(1rem,3.9vw,1.34rem)/1.42 var(--font-utility),sans-serif;white-space:pre-line;overflow-wrap:anywhere}
+.venue-action{text-align:center;margin-top:clamp(1.15rem,5vw,2.05rem)}
+.venue-maps-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:.54em;min-height:3.1rem;
+ min-width:min(16rem,94%);max-width:94%;padding:.6rem 1.36rem;
+ color:#fff8ec;background:linear-gradient(150deg,#a84932,#7c2519 72%);
+ border:1px solid #fdf0d7;border-radius:999px;box-shadow:0 0 0 1px #a35941,0 .3rem .85rem #6c28172b;
+ font:500 clamp(1.09rem,4vw,1.43rem)/1.2 var(--font-utility),sans-serif;text-decoration:none;
+ transition:background .2s,box-shadow .2s;
+}
+.venue-maps-button svg{width:1.02em;height:1.02em;flex:none}
+.venue-maps-button:focus-visible{outline:2px solid #512e18;outline-offset:4px}
+@media(hover:hover){a.venue-maps-button:hover{background:#722719;box-shadow:0 0 0 1px #a35941,0 .45rem 1rem #6c281747}}
+.venue-maps-button:disabled{cursor:not-allowed}
+.venue-pending,.venue-demo-note{font:400 .9rem/1.4 var(--font-utility),sans-serif;max-width:80%;margin:.65rem auto 0}
+:root[lang=te] .venue-location :is(h2,h3,address,.venue-maps-button,.venue-pending,.venue-demo-note){font-family:var(--invitation-telugu),sans-serif}
+:root[lang=te] .venue-location h2{font-size:clamp(2.5rem,8vw,4.3rem);font-style:normal;line-height:1.4}
+@media(prefers-reduced-motion:no-preference){
+ .venue-revealed{animation:venue-rise .85s cubic-bezier(.2,.65,.3,1) both}
+ @keyframes venue-rise{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
+}

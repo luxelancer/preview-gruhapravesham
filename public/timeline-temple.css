@@ -1,0 +1,44 @@
+/* The original thoranam artwork stays at its native proportions above and below
+   the expandable parchment. The swaying bells sit on their own layer. */
+.timeline.schedule {
+ padding-block:0;
+ background:#fae9c8;
+ border:0;
+ border-radius:0;
+}
+.timeline.schedule::before,.timeline.schedule::after,
+#schedule .schedule-intro::before,#schedule .schedule-intro::after {content:none}
+.timeline .schedule-intro {padding-top:clamp(7.4rem,16vw,15rem)}
+.timeline-sequence {padding-bottom:clamp(3.3rem,8vw,7.5rem)}
+.timeline-scenery {overflow:hidden}
+.timeline-reference,.timeline-frame,.timeline-breeze {position:absolute;display:block;inset:0;width:100%}
+.timeline-reference img {display:block;width:100%;height:auto}
+.timeline-frame,.timeline-breeze {opacity:0}
+.timeline-scenery.is-fitted :is(.timeline-frame,.timeline-breeze) {opacity:1}
+.timeline-scenery.is-fitted .timeline-reference {opacity:0}
+.timeline-thoranam-bell {
+ position:absolute;top:clamp(.55rem,2.1vw,2rem);left:16%;
+ width:auto;height:clamp(4.75rem,13vw,10rem);
+ transform-origin:50% 1%;
+ filter:drop-shadow(2px 4px 3px #54341342);
+}
+.timeline-thoranam-bell--right {left:auto;right:16%}
+@media (prefers-reduced-motion:no-preference) {
+ .timeline-thoranam-bell {animation:thoranam-bell 7.6s ease-in-out infinite paused}
+ .timeline-thoranam-bell--right {animation-duration:9.2s;animation-delay:-3s}
+ .timeline-scenery.is-breezy .timeline-thoranam-bell {animation-play-state:running}
+ @keyframes thoranam-bell {
+  0%,100% {rotate:-3.1deg}
+  50% {rotate:3.3deg}
+ }
+}
+:root[lang=en] .timeline #schedule-title {font-family:var(--italic);font-style:italic;font-weight:400}
+@media (orientation:portrait) {
+ .timeline .schedule-intro {padding-top:clamp(8rem,28vw,14rem)}
+ .timeline-thoranam-bell {height:clamp(5rem,18vw,8.5rem)}
+}
+@media (max-width:540px) and (orientation:portrait) {
+ .timeline.schedule {padding-inline:clamp(1.75rem,8.5vw,3rem)}
+ .timeline-thoranam-bell {left:10%}
+ .timeline-thoranam-bell--right {left:auto;right:10%}
+}

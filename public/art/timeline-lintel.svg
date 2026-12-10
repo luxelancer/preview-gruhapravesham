@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144">
+<defs>
+ <linearGradient id="ivory" x2="0" y2="1"><stop stop-color="#fff3d3"/><stop offset=".35" stop-color="#ead0a4"/><stop offset=".69" stop-color="#d9af75"/><stop offset="1" stop-color="#f4dcb0"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff7cc"/><stop offset=".29" stop-color="#e6ba6d"/><stop offset=".65" stop-color="#a9672b"/><stop offset="1" stop-color="#d5a05e"/></linearGradient>
+ <linearGradient id="relief" x2=".18" y2="1"><stop stop-color="#fff3d3"/><stop offset=".52" stop-color="#e7c89a"/><stop offset="1" stop-color="#b78650"/></linearGradient>
+ <filter id="stone" x="-5%" y="-10%" width="110%" height="120%"><feDropShadow dx="0" dy="1.8" stdDeviation="1.5" flood-color="#643a17" flood-opacity=".44"/></filter>
+ <pattern id="beads" width="11" height="7" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="3.5" r="2.55" fill="url(#gold)"/><circle cx="4.8" cy="2.7" r=".65" fill="#fff1b5"/></pattern>
+ <pattern id="leafwork" width="116" height="64" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#ac7744" stroke-width="1.5" opacity=".78">
+   <path d="M-1 38C22 11 47 17 58 42c8 18 29 17 39 2 7-12-3-23-14-19-6 2-8 10-3 14 4 3 8 0 8-3M117 38C96 13 67 13 56 38c-8 17-25 21-36 10-7-6-7-16 0-21 6-4 12-1 13 4 1 4-5 9-8 5"/>
+   <path d="M42 25C26 25 24 15 23 8c12 3 20 7 19 17Zm16 11C49 23 52 13 58 6c7 8 10 18 0 30Zm16-11c0-10 8-14 20-17-1 7-4 17-20 17Z"/>
+  </g>
+  <path d="M56 40C47 61 22 61 14 51M60 39c9 21 34 22 44 11M57 32C51 24 53 16 58 9c5 7 6 15 0 23" fill="none" stroke="#fff2d2" stroke-width="1.2"/>
+ </pattern>
+ <g id="elephant" stroke="#b48854" stroke-linejoin="round">
+  <path d="M12 92c4-9 9-18 18-24 13-9 33-11 49-6 7 2 12 5 17 7 6-5 17-4 22 4 5 9 4 21 12 18 3-1 3-4 2-7 7 2 8 12 2 17-9 8-20 2-25-7l-3 16h-9l-4-13-7 1-7 12H68V96H45l-6 14H28l2-16-9-4-8 9Z" fill="url(#relief)" stroke-width="1.6"/>
+  <path d="M92 71c-8 1-12 7-12 14 0 9 9 14 16 8m-59-23c16-10 32-7 43 1M36 73l4 17h34l4-17M44 78h28m-27 7h25m41-5 4 2m-7 7c4 4 7 5 10 4" fill="none" stroke-width="1.4"/>
+  <path d="M24 80c11-11 23-15 36-15 12 0 24 3 30 9m24 3c4 3 5 7 6 10" fill="none" stroke="#fff4d7" stroke-width="1.6"/>
+  <circle cx="108" cy="77" r="1.6" fill="#805323"/>
+ </g>
+ <path id="bracket" d="M4 8h176v19h-25v18h-24v14h-23v17H87v17H68v16H50v21H31v13H4Z"/>
+</defs>
+<g filter="url(#stone)">
+ <path d="M18 8h1164v105H18Z" fill="url(#ivory)" stroke="#9c693b" stroke-width="3"/>
+ <path d="M20 17h1160v15H20Zm4 21h1152v64H24Z" fill="none" stroke="#b1834e" stroke-width="1.6"/>
+ <path d="M30 41h1140v59H30Z" fill="url(#leafwork)" opacity=".86"/>
+ <path d="M17 10h1166v7H17Zm0 95h1166v10H17Z" fill="url(#gold)"/>
+ <path d="M23 98h1154v7H23Z" fill="url(#beads)"/>
+ <path d="M110 28H1090M83 117h1034" stroke="#fff0ca" stroke-width="1.6"/>
+ <use href="#bracket" fill="url(#ivory)" stroke="#ad763e" stroke-width="2"/>
+ <use href="#bracket" transform="translate(1200 0) scale(-1 1)" fill="url(#ivory)" stroke="#ad763e" stroke-width="2"/>
+ <g fill="none" stroke="#9a6330" stroke-width="1.2" opacity=".72">
+  <path id="step-detail" d="M12 17h157M13 30h135M13 44h111M13 58h91M13 73h71M13 88h53M13 103h32M13 121h13"/>
+  <use href="#step-detail" transform="translate(1200 0) scale(-1 1)"/>
+ </g>
+ <path d="M310 43h158v60H310zm422 0h158v60H732z" fill="url(#ivory)" opacity=".88"/>
+ <use href="#elephant" transform="translate(317 -13)"/>
+ <use href="#elephant" transform="translate(883 -13) scale(-1 1)"/>
+ <g>
+  <path d="M529 111h142V86h-13V65c-4-32-29-44-58-62-29 18-54 30-58 62v21h-13Z" fill="url(#gold)" stroke="#a36c35" stroke-width="2"/>
+  <path d="M545 102h110V86h-9V65c-7-20-22-30-46-47-24 17-39 27-46 47v21h-9Z" fill="url(#ivory)" stroke="#ffedbf" stroke-width="2"/>
+  <path d="M566 100h68V68c-5-17-17-26-34-37-17 11-29 20-34 37Z" fill="#824719" stroke="#d7a563" stroke-width="4"/>
+  <path d="M600 85c-13-9-11-20 0-30 11 10 13 21 0 30Zm-1 0c-12 3-20-3-24-12 12-1 18 3 24 12Zm2 0c12 3 20-3 24-12-12-1-18 3-24 12ZM582 91h36" fill="url(#gold)" stroke="#ffe4ae" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M524 103h152v12H524Z" fill="url(#gold)" stroke="#9c6230" stroke-width="1.5"/>
+ </g>
+</g>
+</svg>

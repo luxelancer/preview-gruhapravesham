@@ -1,0 +1,98 @@
+/* NTR draws smaller glyphs than the English serif at the same CSS size. */
+:root[lang=te] {
+ --te-secondary:clamp(1.2rem,2.1vw,1.48rem);
+ --te-reading:clamp(1.3rem,2.34vw,1.65rem);
+}
+:root[lang=te] .welcome .welcome-line {
+ font-size:var(--te-reading);
+ line-height:1.4;
+ color:#3e251a;
+}
+:root[lang=te] .welcome .welcome-copy .date {
+ font-size:var(--te-secondary);
+}
+:root[lang=te] .welcome .welcome-copy .date time {
+ padding:.22em .8em .3em;
+ white-space:normal;
+ line-height:1.35;
+}
+:root[lang=te] .invocation.invocation--hero {
+ font-size:clamp(1.13rem,2vw,1.38rem);
+ line-height:1.4;
+ color:#522d1e;
+}
+:root[lang=te] #schedule .schedule-intro .label {
+ font-size:clamp(1.4rem,2.45vw,1.85rem);
+ line-height:1.4;
+ margin-block:.6rem .3rem;
+ text-wrap:balance;
+ color:#542e20;
+}
+:root[lang=te] #schedule .section-date {
+ font-family:var(--invitation-telugu);
+ font-size:var(--te-reading);
+ line-height:1.4;
+}
+:root[lang=te] #schedule .timeline-event h3 {
+ font-size:clamp(1.57rem,2.9vw,2.16rem);
+ line-height:1.32;
+}
+:root[lang=te] #schedule .timeline-event :is(time,p) {
+ font-size:var(--te-secondary);
+ line-height:1.4;
+ text-wrap:balance;
+}
+:root[lang=te] #schedule .timeline-event:not(#pooja-event) p {color:#542e20}
+:root[lang=te] #schedule .timeline-event time {padding:.18em .55em .22em}
+:root[lang=te] #schedule #pooja-event .invocation.invocation--pooja {
+ font-size:var(--te-secondary);
+ line-height:1.45;
+}
+:root[lang=te] .clock .clock-label {
+ font-size:clamp(1.09rem,1.8vw,1.28rem);
+ line-height:1.28;
+}
+:root[lang=te] .countdown #count-text {
+ font-size:var(--te-secondary);
+ line-height:1.4;
+}
+:root[lang=te] .muggulu-footer .card-families,
+:root[lang=te] .muggulu-footer .footer-note {
+ font-size:var(--te-reading);
+ line-height:1.44;
+}
+:root[lang=te] .muggulu-footer #bless-heading {
+ font-size:clamp(1.86rem,4vw,2.64rem);
+ line-height:1.32;
+}
+@media (max-height:30rem) and (orientation:landscape) {
+ :root[lang=te] .welcome .welcome-line,
+ :root[lang=te] .welcome .welcome-copy .date {font-size:1.2rem}
+ :root[lang=te] .invocation.invocation--hero {font-size:1.1rem}
+}
+
+/* Give the Telugu hero title clear priority without moving the date or artwork. */
+:root[lang=te] .welcome h1#heading{
+ color:#741c2c;
+ font-size:clamp(1.85rem,4.8vw,4.3rem);
+ line-height:1.19;
+ text-wrap:balance;
+}
+:root[lang=te] .welcome .welcome-line{
+ font-size:clamp(1.16rem,2.06vw,1.45rem);
+ line-height:1.38;
+}
+@media(max-aspect-ratio:9/10){
+ :root[lang=te] .welcome h1#heading{font-size:clamp(1.42rem,7.2vw,3.42rem)}
+}
+@media(max-height:34rem) and (min-aspect-ratio:901/1000){
+ :root[lang=te] .welcome h1#heading{font-size:clamp(1.65rem,7.55svh,2.65rem)}
+ :root[lang=te] .welcome #heading ~ .welcome-line{font-size:1.1rem;line-height:1.28}
+}
+@media(min-width:43rem) and (min-aspect-ratio:901/1000){
+ :root[lang=te] .welcome h1#heading{
+  --te-title-span:min(76vw,max(100%,36rem));
+  inline-size:var(--te-title-span);
+  margin-inline:calc((100% - var(--te-title-span))/2);
+ }
+}
