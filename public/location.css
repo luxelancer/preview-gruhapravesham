@@ -42,7 +42,3 @@
 .venue-pending{font:400 .9rem/1.4 var(--font-utility),sans-serif;max-width:80%;margin:.65rem auto 0}
 :root[lang=te] .venue-location :is(h2,h3,address,.venue-maps-button,.venue-pending){font-family:var(--invitation-telugu),sans-serif}
 :root[lang=te] .venue-location h2{font-size:clamp(2.5rem,8vw,4.3rem);font-style:normal;line-height:1.4}
-@media(prefers-reduced-motion:no-preference){
- .venue-revealed{animation:venue-rise .85s cubic-bezier(.2,.65,.3,1) both}
- @keyframes venue-rise{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
-}

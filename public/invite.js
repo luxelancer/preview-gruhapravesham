@@ -51,13 +51,10 @@
     musicControl.hidden = false;
   }
   let openingTimer;
-  let frameId;
   function enter() {
     clearTimeout(openingTimer);
-    if (frameId != null) cancelAnimationFrame(frameId);
     gate.hidden = true;
     gate.classList.remove('is-opening');
-    gate.removeAttribute('style');
     main.classList.remove('synced-arrival');
     main.inert = false;
     root.classList.remove('at-entrance');
@@ -66,33 +63,15 @@
     reflectMusic();
     heading.focus({preventScroll:true});
   }
-  const smooth = (start, end, t) => {
-    const x=Math.min(1, Math.max(0,(t-start)/(end-start)));
-    return x*x*(3-2*x);
-  };
-  const entranceDuration = 4200;
-  function paintThreshold(ms) {
-    const swing = smooth(300,2650,ms);
-    gate.style.setProperty('--hinge-angle', (swing*88).toFixed(2)+'deg');
-    gate.style.setProperty('--door-light', (1-swing*.22).toFixed(3));
-    gate.style.setProperty('--walk-progress',smooth(980,entranceDuration,ms).toFixed(4));
-    gate.style.setProperty('--threshold-opacity',(1-smooth(2400,entranceDuration,ms)).toFixed(4));
-    gate.style.setProperty('--aperture-shadow',(1-smooth(780,3020,ms)).toFixed(4));
-  }
   function startVisual() {
-    const visualEpoch = performance.now();
-    paintThreshold(0);
     main.classList.add('synced-arrival');
     gate.classList.add('is-opening');
-    function tick(now) {
-      const elapsed=now-visualEpoch;
-      if (elapsed>=entranceDuration) { enter(); return; }
-      paintThreshold(elapsed);
-      frameId=requestAnimationFrame(tick);
-    }
-    frameId=requestAnimationFrame(tick);
-    openingTimer=setTimeout(enter,entranceDuration + 400);
+    // Complete the reveal even if the browser cancels the animation.
+    openingTimer = setTimeout(enter, 4000);
   }
+  gate.addEventListener('animationend', event => {
+    if (event.target === gate && event.animationName === 'door-fade') enter();
+  });
   function openInvitation() {
     if (opening.disabled) return;
     opening.disabled = true;
@@ -121,43 +100,17 @@
       hero.classList.toggle('hero-replaying', returning);
     }).observe(heading);
   }
-  if ('IntersectionObserver' in window && !reduce.matches) {
+  if ('IntersectionObserver' in window) {
     const appear = new IntersectionObserver(entries => {
       entries.forEach(({isIntersecting, target}) => {
         if (!isIntersecting) return;
-        target.classList.remove('motion-wait');
-        target.classList.add('motion-in');
+        if (!reduce.matches) target.classList.add('motion-in');
         appear.unobserve(target);
       });
-    }, {threshold:.12});
-    for (const target of document.querySelectorAll('.schedule-intro, .countdown > *, footer > :not(.footer-muggulu)')) {
-      target.classList.add('motion-wait');
+    }, {rootMargin:'0px 0px 40px'});
+    for (const target of document.querySelectorAll('.schedule-intro, .timeline-event, .countdown > *, #invitation-footer > *')) {
       appear.observe(target);
     }
-    // Follow direct links even if a browser waits to report the first intersection.
-    if (location.hash) for (const target of document.querySelectorAll('.motion-wait')) {
-      if (target.getBoundingClientRect().top < innerHeight) target.classList.remove('motion-wait');
-    }
-    // Keep card measurements fixed while waiting, including on direct timeline links.
-    const cards = [...document.querySelectorAll('.timeline-event')];
-    const revealAt = .30;
-    const revealCard = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting, intersectionRatio} of entries) {
-        if (!isIntersecting || intersectionRatio < revealAt) continue;
-        target.classList.replace('motion-wait','motion-in');
-        revealCard.unobserve(target);
-      }
-    }, {threshold:revealAt});
-    for (const card of cards) {
-      card.classList.add('motion-wait');
-      revealCard.observe(card);
-    }
-    reduce.addEventListener?.('change', event => {
-      if (!event.matches) return;
-      revealCard.disconnect();
-      cards.forEach(card => card.classList.remove('motion-wait'));
-    });
-
   }
   const target=Date.parse(schedule.querySelector('[data-event="housewarming"]').dateTime);
   const fields=['days','hrs','mins','secs'].map(id=>document.getElementById(id));

@@ -4,38 +4,33 @@
  :root:not(.at-entrance) .falling-petals{
   display:block;position:fixed;inset:0;z-index:8;
   overflow:hidden;pointer-events:none;
+  --fall-distance:calc(100vh + 48px);
   animation:petal-layer-in .9s ease-out both;
  }
+ @supports(height:100dvh){:root:not(.at-entrance) .falling-petals{--fall-distance:calc(100dvh + 48px)}}
  .falling-petals i{
   position:absolute;inset-block-start:-24px;inset-inline-start:var(--x);
   inline-size:var(--size);block-size:calc(var(--size) * 1.45);
-  animation:petal-fall var(--fall) var(--delay) linear infinite;
- }
- .falling-petals i::before{
-  content:"";display:block;inline-size:100%;block-size:100%;
   border-radius:66% 34% 60% 40% / 46% 43% 57% 54%;
   background:linear-gradient(140deg,#ffdd86 5%,#f4ab37 46%,#a65519 100%);
   box-shadow:inset 1px 0 0 #fff3d966,0 1px 2px #53240935;
-  animation:petal-flutter 4.1s var(--delay) ease-in-out infinite alternate;
+  animation:petal-fall var(--fall) var(--delay) linear infinite;
  }
- .falling-petals i:nth-child(3n)::before{
+ .falling-petals i:nth-child(even){--sway:-1}
+ .falling-petals i:nth-child(3n){
   background:linear-gradient(140deg,#f9b58c 2%,#d05b5a 53%,#8f243a 100%);
-  animation-duration:4.8s;
  }
- .falling-petals i:nth-child(3n + 2)::before{
+ .falling-petals i:nth-child(3n + 2){
   background:linear-gradient(140deg,#fff2cd 3%,#efc684 50%,#c98031 100%);
-  animation-duration:3.4s;
  }
  @keyframes petal-layer-in{from{opacity:0}to{opacity:1}}
  @keyframes petal-fall{
-  0%{transform:translate3d(0,0,0);opacity:0}
+  0%{transform:translate3d(0,0,0) rotate(-32deg);opacity:0}
   9%,88%{opacity:.8}
-  100%{transform:translate3d(var(--drift),calc(100dvh + 48px),0);opacity:0}
- }
- @keyframes petal-flutter{
-  0%{transform:translateX(-8px) rotate(-36deg) rotateY(15deg)}
-  55%{transform:translateX(11px) rotate(19deg) rotateY(65deg)}
-  100%{transform:translateX(-5px) rotate(54deg) rotateY(8deg)}
+  25%{transform:translate3d(calc(var(--drift)*.25 + var(--sway,1)*9px),calc(var(--fall-distance)*.25),0) rotate(24deg) rotateY(45deg)}
+  50%{transform:translate3d(calc(var(--drift)*.5),calc(var(--fall-distance)*.5),0) rotate(48deg) rotateY(12deg)}
+  75%{transform:translate3d(calc(var(--drift)*.75 - var(--sway,1)*9px),calc(var(--fall-distance)*.75),0) rotate(-12deg) rotateY(52deg)}
+  100%{transform:translate3d(var(--drift),var(--fall-distance),0) rotate(-32deg);opacity:0}
  }
 }
 

@@ -13,8 +13,7 @@
 }
 .timeline.schedule::after{inset:13px;outline:0;box-shadow:none;border-color:#c78a41}
 .timeline-scenery{position:absolute;z-index:-1;inset:0;pointer-events:none}
-.timeline .schedule-intro{position:relative;padding:0;margin:0 auto clamp(1.55rem,3.4vw,2.2rem)}
-.timeline-crest{display:block;width:clamp(8.25rem,23vw,16rem);height:auto;margin:0 auto -.32rem;color:#ae621d;opacity:.75}
+.timeline .schedule-intro{position:relative;isolation:isolate;padding:0;margin:0 auto clamp(1.55rem,3.4vw,2.2rem)}
 .timeline h2{
  margin:0;color:var(--wine);font:400 italic min(clamp(3rem,7.65vw,5.5rem),21vw)/.98 var(--italic);letter-spacing:-.056em;
  text-wrap:balance;overflow-wrap:anywhere;
@@ -109,16 +108,11 @@
  .timeline .timeline-event h3{margin:.52rem 0 .35rem}
 }
 @media (prefers-reduced-motion:no-preference){
- .timeline .timeline-event.motion-wait:not(:focus-within){opacity:0;transform:none}
- .timeline .timeline-event.motion-in{animation:timeline-rise .88s cubic-bezier(.18,.67,.28,1) both}
  .timeline .timeline-event.motion-in .timeline-medallion{animation:timeline-seal .76s .08s cubic-bezier(.18,.67,.28,1) both}
  .timeline .timeline-event + .timeline-event.motion-in::before{animation:timeline-stitch .64s cubic-bezier(.18,.67,.28,1) both}
  .timeline .timeline-event + .timeline-event.motion-in::after{animation:timeline-spark .5s .18s ease-out both}
  @keyframes timeline-stitch{from{scale:1 0}to{scale:1 1}}
  @keyframes timeline-spark{from{opacity:0}to{opacity:1}}
- @keyframes timeline-rise{from{opacity:0}to{opacity:1}}
- .timeline .timeline-event.motion-in .timeline-copy{animation:timeline-content .88s cubic-bezier(.18,.67,.28,1) both}
- @keyframes timeline-content{from{translate:0 12px}to{translate:0 0}}
  @keyframes timeline-seal{from{opacity:0;transform:translateY(-4px) scale(.96)}to{opacity:1;transform:none}}
 }
 @media(min-width:42.001rem){
@@ -148,10 +142,6 @@
   -webkit-mask-composite:source-in;
   mask-image:var(--pooja-feather-x),var(--pooja-feather-y);
   mask-composite:intersect;
-}
-@media (prefers-reduced-motion:no-preference){
- .timeline-event--pooja.motion-in .pooja-portrait{animation:pooja-portrait-arrival .72s .25s cubic-bezier(.17,.67,.24,1) both}
- @keyframes pooja-portrait-arrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 }
 
 /* Allow the lower scenes to breathe on wide screens without stretching the illustrations or text. */
@@ -190,11 +180,6 @@
  -webkit-mask-composite:source-in;
  mask-image:var(--event-edge-x),var(--event-edge-y);
  mask-composite:intersect;
-}
-@media (prefers-reduced-motion:no-preference){
- .timeline-event.motion-in .timeline-event-art{
-  animation:pooja-portrait-arrival .72s .18s cubic-bezier(.17,.67,.24,1) both;
- }
 }
 
 /* Keep content below the curved shoulders and separated inside every plate. */

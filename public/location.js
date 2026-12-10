@@ -30,7 +30,7 @@ if (ready || preview) {
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const view = new IntersectionObserver(entries=>{
       for (const item of entries) if(item.isIntersecting) {
-        if(!item.target.matches(':focus-within')) item.target.classList.add('venue-revealed');
+        if(!item.target.matches(':focus-within')) item.target.classList.add('motion-in');
         view.unobserve(item.target);
       }
     },{threshold:.15});

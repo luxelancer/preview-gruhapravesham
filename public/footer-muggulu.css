@@ -21,6 +21,11 @@
 }
 
 @media(prefers-reduced-motion:no-preference){
+ .muggulu-footer .footer-cattle img{
+  translate:0 calc(var(--scene-depth,0) * 13px);
+  scale:calc(1 + var(--scene-depth,0) * .025);
+  transform-origin:50% 96%;
+ }
  .muggulu-armed{
   --mug-rings-delay:1.55s;
   --mug-rings-duration:1.85s;

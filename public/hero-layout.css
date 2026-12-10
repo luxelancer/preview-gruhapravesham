@@ -12,9 +12,6 @@
 .welcome h1,.welcome h1#heading{
  font-size:clamp(1.75rem,4.3vw,4.5rem);line-height:1.02;
 }
-.welcome .host-names,:root[lang=te] .welcome .host-names{
- margin:.33rem auto 0;font-size:clamp(1.35rem,3.1vw,3.05rem);line-height:1.25;
-}
 .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{
  max-width:min(31rem,98%);margin:.4rem auto 0;
  font-size:clamp(.86rem,1.46vw,1.15rem);line-height:1.42;
@@ -32,7 +29,6 @@
   width:min(74%,38rem);padding-top:calc(var(--stage-height)*.202);
  }
  .welcome h1#heading{font-size:clamp(1.55rem,7.15vw,3.5rem)}
- .welcome .host-names,:root[lang=te] .welcome .host-names{font-size:clamp(1.35rem,5.35vw,2.5rem)}
  .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.82rem,3.16vw,1.02rem)}
 
 }
@@ -53,7 +49,6 @@
   width:77%;padding-top:calc(var(--stage-height)*.264);
  }
  .welcome h1#heading{font-size:clamp(1.48rem,6.75svh,2.25rem)}
- .welcome .host-names,:root[lang=te] .welcome .host-names{font-size:clamp(1.2rem,4.4svh,1.6rem);margin-top:.18rem}
  .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.78rem,2.68svh,.93rem);margin-top:.24rem;line-height:1.28}
  .welcome .welcome-copy .date,:root[lang=te] .welcome .welcome-copy .date{margin-top:.32rem;font-size:.86rem}
  .welcome .card-families,:root[lang=te] .welcome .card-families{

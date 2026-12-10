@@ -1,20 +1,37 @@
 /* Artwork coordinates keep the hinges registered to the closed scene. */
 #entrance{
+ position:fixed;inset:0;z-index:10;overflow:hidden;isolation:isolate;
+ background:#243725;
  --ratio:2;
  --walk-scale:2.65;
  --cover-art:url(art/golden-pavilion.webp);
 }
 #entrance .gate-frame{
+ --h:100vh;
+ --frame-w:max(100vw,calc(var(--h) * var(--ratio)));
  --door-edge:35.2%;--door-top:19.3%;--door-bottom:18.5%;
  --leaf-x:675.68%;--leaf-y:160.77%;--leaf-top:51.06%;
  --leaf-left:41.31%;--leaf-right:58.69%;
+ position:absolute;left:50%;top:50%;width:var(--frame-w);height:calc(var(--frame-w) / var(--ratio));
+ transform:translate(-50%,-50%);perspective:clamp(560px,110vw,1550px);
 }
+@supports(height:100svh){#entrance .gate-frame{--h:100svh}}
 #entrance .gate-frame::after{
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
  background:linear-gradient(180deg,#21140424,transparent 26%,transparent 78%,#24120535);
 }
 #entrance .gate-art{
- background-image:var(--cover-art);
+ position:absolute;inset:0;background:var(--cover-art) center / 100% 100% no-repeat;
 }
+.portal,.leaf{position:absolute;visibility:hidden;pointer-events:none}
+.portal{z-index:1;inset:var(--door-top) var(--door-edge) var(--door-bottom)}
+.leaf{
+ z-index:2;top:var(--door-top);bottom:var(--door-bottom);width:calc(50% - var(--door-edge));
+ background-image:var(--cover-art);background-size:var(--leaf-x) var(--leaf-y);
+ background-repeat:no-repeat;background-position-y:var(--leaf-top);backface-visibility:hidden;
+}
+.leaf.left{left:var(--door-edge);transform-origin:left center;background-position-x:var(--leaf-left);--open-angle:88deg}
+.leaf.right{right:var(--door-edge);transform-origin:right center;background-position-x:var(--leaf-right);--open-angle:-88deg}
 .door-open{
  position:absolute;inset:var(--door-top) var(--door-edge) var(--door-bottom);z-index:5;
  border:0;background:transparent;cursor:pointer;
@@ -63,7 +80,7 @@
   40%{opacity:.65}
   65%,100%{opacity:0;transform:scale(1.95)}
  }
- #entrance .gate-frame::before{
+ #entrance:not(.is-opening) .gate-frame::before{
   content:"";position:absolute;z-index:3;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% var(--lamp-y,84%),#ffc45664,transparent 2.65%),
              radial-gradient(ellipse at 22% 33%,#ffba4d42,transparent 3%),

@@ -2,7 +2,7 @@
  --count-ink:#742f16;--count-gold:#ad6b1f;
  color:var(--count-ink);padding:clamp(3.1rem,7vw,6rem) clamp(.65rem,4vw,2.5rem);
  background:radial-gradient(ellipse at 50% 45%,#fceac7,transparent 68%),radial-gradient(ellipse at 11% 0,#c88f44aa,transparent 52%),linear-gradient(120deg,#ecd1a7,#f9e6c3 38%,#e5c294);
- isolation:isolate;
+ isolation:isolate;overflow:clip;
 }
 #count::before{display:block;inset:0;height:auto;z-index:-1;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.6' filter='url(%23g)'/%3E%3C/svg%3E")}
 #count h2{color:#6b301b;margin:0 auto clamp(2rem,5vw,3.2rem);max-width:100%;font-size:clamp(1.62rem,5vw,2.9rem);text-wrap:balance;overflow-wrap:anywhere}

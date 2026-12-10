@@ -21,12 +21,6 @@ h1,h2,h3{font-weight:400}
  color:var(--teak);line-height:1.08;letter-spacing:-.045em;margin:0;white-space:nowrap;
 }
 .welcome-copy .lotus{color:var(--antique);margin:0 auto .58rem}
-.host-names{
- margin:.59rem auto .18rem;color:var(--sacred);
- font:500 clamp(1.72rem,7.6vw,2.15rem)/1.22 var(--font-copy);letter-spacing:-.037em;
-}
-.host-names span{display:inline-block}
-.host-names span:nth-child(2){color:var(--antique);font-size:.83em;margin-inline:.09em}
 .welcome-line{
  font:400 clamp(1rem,3.55vw,1.375rem)/1.48 var(--font-copy);
  margin:.65rem auto 0;color:var(--teak);
@@ -88,38 +82,26 @@ footer .sign{font:500 clamp(1.75rem,6vw,2.75rem)/1.24 var(--font-copy);color:var
 button{font-family:var(--font-utility)}
 @media(min-width:46rem){
  .welcome h1{font-size:clamp(2.7rem,6.2vw,5rem)}
- .host-names{font-size:clamp(2.28rem,4.55vw,3.5rem)}
  .schedule h2,.countdown h2{font-size:clamp(2.625rem,4.3vw,3rem)}
 }
 @media(max-width:22.5rem){
  .welcome-copy{padding-inline:1.9rem}
  .welcome h1{font-size:clamp(1.68rem,9.1vw,2rem)}
- .host-names{font-size:1.68rem}
  .events h3{font-size:1.375rem}
  .countdown{padding-inline:.82rem}
  .clock .clock-value{font-size:2rem}
 }
 @media(min-aspect-ratio:6/5) and (max-height:34rem){
  .welcome h1{font-size:clamp(1.82rem,5.8vw,3.6rem)}
- .host-names{font-size:clamp(1.55rem,4.4vw,2.72rem);margin-top:.28rem}
  .welcome-line{font-size:1rem;margin-top:.4rem}
  .welcome-copy .date{margin-top:.6rem}
  .card-families{margin-top:.57rem}
 }
 @media(prefers-reduced-motion:no-preference){
- .schedule-intro.motion-in h2,.countdown h2.motion-in{animation:type-mask .78s cubic-bezier(.17,.67,.29,1) both}
- .events li.motion-in h3{animation:type-entry .62s cubic-bezier(.19,.68,.24,1) both}
- .events li.motion-in time{animation:type-entry .63s .12s cubic-bezier(.19,.68,.24,1) both}
- .events li.motion-in:nth-child(2) h3{animation-delay:.10s}
- .events li.motion-in:nth-child(2) time{animation-delay:.21s}
- .events li.motion-in:nth-child(3) h3{animation-delay:.17s}
- .events li.motion-in:nth-child(3) time{animation-delay:.28s}
  .clock .digit-out{animation:digit-down .42s cubic-bezier(.25,.62,.41,1) both}
  .clock .digit-in{animation:digit-up .42s cubic-bezier(.25,.62,.41,1) both}
  @keyframes digit-down{to{transform:translateY(104%);opacity:0}}
  @keyframes digit-up{from{transform:translateY(-104%);opacity:.2}to{transform:none;opacity:1}}
- @keyframes type-mask{from{clip-path:inset(100% -.08em -.17em);transform:translateY(9px)}to{clip-path:inset(-.16em -.08em -.17em);transform:none}}
- @keyframes type-entry{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){.clock-slot .digit-out{display:none}}
 .clock .clock-value{font-variant-numeric:tabular-nums}
@@ -132,6 +114,5 @@ button{font-family:var(--font-utility)}
 
 @media (max-aspect-ratio:1/1){
  .welcome h1{font-size:clamp(1.8rem,7.35vw,3.55rem)}
- .welcome .host-names{font-size:clamp(1.65rem,5.6vw,2.75rem)}
  .welcome .card-families{font-size:clamp(.91rem,2.25vw,1.12rem)}
 }

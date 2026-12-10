@@ -1,32 +1,30 @@
 /* The live hero stays in place behind the opening. Only the foreground moves. */
 @media(prefers-reduced-motion:no-preference){
- .gate.is-opening{background:transparent;animation:none;opacity:var(--threshold-opacity,1)}
- .gate.is-opening .gate-frame{
-  animation:none;
-  transform:translate(-50%,-50%) scale(calc(1 + var(--walk-progress,0) * var(--walk-scale)));
+ #entrance.is-opening{background:transparent;animation:door-fade 3.45s ease-in-out both}
+ #entrance.is-opening .gate-frame{animation:door-walk 2.8s .65s cubic-bezier(.42,0,.25,1) both}
+ @supports (clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%)){
+  .gate.is-opening .gate-art{
+   clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
+    var(--door-edge) var(--door-top),
+    var(--door-edge) calc(100% - var(--door-bottom)),
+    calc(100% - var(--door-edge)) calc(100% - var(--door-bottom)),
+    calc(100% - var(--door-edge)) var(--door-top),
+    var(--door-edge) var(--door-top));
+  }
+  .gate.is-opening .portal{
+   visibility:visible;box-shadow:inset 0 0 36px 12px #311d1399;
+   animation:door-shadow 2.25s .6s ease-out both;
+  }
+  .gate.is-opening .leaf{visibility:visible;animation:door-hinge 2.15s .1s cubic-bezier(.32,.06,.22,1) both}
  }
- .gate.is-opening .gate-frame::after{
-  background:linear-gradient(180deg,#0e180d53,transparent 23%,transparent 77%,#1c140f60);
+ @keyframes door-hinge{from{transform:rotateY(0deg)}to{transform:rotateY(var(--open-angle))}}
+ @keyframes door-walk{
+  from{transform:translate(-50%,-50%) scale(1)}
+  to{transform:translate(-50%,-50%) scale(calc(1 + var(--walk-scale)))}
  }
- .gate.is-opening .portal{
-  background:linear-gradient(90deg,#26140c32,transparent 45%,transparent 55%,#26140c32);
-  box-shadow:inset 0 0 65px 22px #311d13df;
-  animation:none;
-  opacity:var(--aperture-shadow,.78);
- }
- .gate.is-opening .portal div{display:none}
- .gate.is-opening .gate-art{
-  clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
-   var(--door-edge) var(--door-top),
-   var(--door-edge) calc(100% - var(--door-bottom)),
-   calc(100% - var(--door-edge)) calc(100% - var(--door-bottom)),
-   calc(100% - var(--door-edge)) var(--door-top),
-   var(--door-edge) var(--door-top));
- }
- .gate.is-opening .leaf.left,.gate.is-opening .leaf.right{animation:none;filter:brightness(var(--door-light,1))}
- .gate.is-opening .leaf.left{transform:rotateY(var(--hinge-angle,0deg))}
- .gate.is-opening .leaf.right{transform:rotateY(calc(-1 * var(--hinge-angle,0deg)))}
- .synced-arrival{--hero-reveal-delay:1.88s}
+ @keyframes door-shadow{from{opacity:1}to{opacity:0}}
+ @keyframes door-fade{0%,55%{opacity:1}100%{opacity:0}}
+ .synced-arrival{--hero-reveal-delay:1.28s}
  :is(.synced-arrival,.hero-replaying) .welcome-copy > .invocation--hero{
   animation:threshold-type-in .7s var(--hero-reveal-delay,0s) cubic-bezier(.2,.75,.24,1) both;
  }
@@ -46,10 +44,5 @@
  @keyframes threshold-type-in{
   from{opacity:0;transform:translate3d(0,.48rem,0)}
   to{opacity:1;transform:none}
- }
-}
-@supports not (clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%)){
- @media(prefers-reduced-motion:no-preference){
-  .gate.is-opening .leaf,.gate.is-opening .portal{display:none}
  }
 }

@@ -39,6 +39,10 @@
     const width=hero.clientWidth, height=stage.clientHeight, native=image.naturalHeight;
     const fitted = width * native / image.naturalWidth;
     const dpr = Math.min(devicePixelRatio || 1, width < 640 ? 1.35 : 1.45, 2400 / width, 2450 / height);
+    if (layout?.src === src && layout.width === width && layout.stageHeight === height && layout.stageDpr === dpr) {
+      dirty = false;
+      return true;
+    }
     stage.width=Math.round(width*dpr);
     stage.height=Math.round(height*dpr);
     const [head, floor, motif, floorAim] = edges;
@@ -55,11 +59,15 @@
       const a=Math.round(to[i]*stage.height/height),b=Math.round(to[i+1]*stage.height/height);
       still.drawImage(image,0,y0,image.naturalWidth,y1-y0,0,a,stage.width,b-a);
     }
-    canvas.width = stage.width;
-    canvas.height = Math.round(dstHead*dpr);
-    canvas.style.height = `${canvas.height / dpr}px`;
-    ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
-    layout = { m, width, height:dstHead/head, sx: image.naturalWidth / width, sy: native / (dstHead/head), dpr };
+    canvas.classList.remove('is-rendering');
+    last=0;
+    canvas.width = Math.min(stage.width, Math.round(width * 1.15), 1600);
+    const motionDpr = canvas.width / width;
+    canvas.height = Math.round(dstHead*motionDpr);
+    canvas.style.height = `${dstHead}px`;
+    ctx?.setTransform(motionDpr, 0, 0, motionDpr, 0, 0);
+    layout = { src, m, width, height:dstHead/head, stageHeight:height, stageDpr:dpr,
+      sx:image.naturalWidth/width, sy:native/(dstHead/head), dpr:motionDpr };
     dirty = false;
     return true;
   }
@@ -73,7 +81,7 @@
     const x0 = m[5] * width, x1 = m[6] * width;
     const top = m[7] * height, bottom = m[8] * height, h = bottom - top;
     const a = top + h * .16, b = top + h * .82;
-    const n = Math.min(88, Math.max(30, Math.ceil((x1 - x0) / 11)));
+    const n = Math.min(52, Math.max(26, Math.ceil((x1 - x0) / 15)));
     const pixel = 1 / dpr;
     for (let i = 0; i < n; i++) {
       const u = (i + .5) / n, arch = u * m[9];
@@ -95,10 +103,11 @@
     const a=x0+w*.20, b=x1-w*.20, pixel=1/dpr;
     const tip = Math.min(8.8, Math.max(3.15, height*.0075))
       * Math.sin(t * TAU / (index ? 8.8 : 7.6) + (index ? 1.73 : 0)) * gain;
-    for (let i=0; i<22; i++) {
-      const u=(i+.5)/22;
-      const y=Math.round((top+span*i/22)*dpr)*pixel;
-      const end=Math.round((top+span*(i+1)/22)*dpr)*pixel;
+    const rows=16;
+    for (let i=0; i<rows; i++) {
+      const u=(i+.5)/rows;
+      const y=Math.round((top+span*i/rows)*dpr)*pixel;
+      const end=Math.round((top+span*(i+1)/rows)*dpr)*pixel;
       const dy=end-y;
       // Chain mount stays fixed; soften only the blank wall beyond the clapper.
       const offset=tip*Math.min(u/.76,1)*(1-smooth((u-.86)/.14));
@@ -113,24 +122,24 @@
     if (!active() || !ctx) return;
     if (dirty && !size()) return;
     if (last && now-last<33) { raf=requestAnimationFrame(tick); return; }
-    if (last) elapsed+=Math.min(now-last,70);
+    const firstFrame=!last;
+    if (!firstFrame) elapsed+=Math.min(now-last,70);
     last=now;
     const {width,dpr,m} = layout, h=canvas.height/dpr;
     tile(0,0,width,h,0,0,width,h);
     const gain=smooth(elapsed/1150), t=elapsed/1000;
     toran(t,gain);bell(m[0],t,gain,0);bell(m[1],t,gain,1);
-    canvas.classList.add('is-rendering');
+    if (firstFrame) canvas.classList.add('is-rendering');
     raf=requestAnimationFrame(tick);
   }
   function update() {
     const play=active();
-    hero.classList.toggle('hero-swaying',play);
     if (play && ctx && !raf) { last=0;raf=requestAnimationFrame(tick); }
     if (!play && raf) { cancelAnimationFrame(raf);raf=0; }
     if (reduce.matches) canvas.classList.remove('is-rendering');
   }
   function reframe() {
-    dirty=true;canvas.classList.remove('is-rendering');size();update();
+    dirty=true;size();update();
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update();}).observe(canvas);

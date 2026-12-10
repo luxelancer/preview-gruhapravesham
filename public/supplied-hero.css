@@ -1,13 +1,13 @@
 /* Match the exact source ratios so the entire supplied frame stays intact. */
-:root{--reveal-art:url(art/hero-temple-desktop.webp);--hero-ratio:calc(1672 / 941)}
+:root{--hero-ratio:calc(1672 / 941)}
 @media(max-aspect-ratio:17/10){
- :root{--reveal-art:url(art/hero-temple-wide.webp);--hero-ratio:calc(1586 / 992)}
+ :root{--hero-ratio:calc(1586 / 992)}
 }
 @media(max-aspect-ratio:3/2){
- :root{--reveal-art:url(art/hero-temple-tablet.webp);--hero-ratio:calc(1448 / 1086)}
+ :root{--hero-ratio:calc(1448 / 1086)}
 }
 @media(max-aspect-ratio:9/10){
- :root{--reveal-art:url(art/hero-temple-phone.webp);--hero-ratio:calc(941 / 1672)}
+ :root{--hero-ratio:calc(941 / 1672)}
 }
 .welcome{
  --stage-height:calc(100vw / var(--hero-ratio));
@@ -19,7 +19,6 @@
 @media(max-width:40rem) and (max-aspect-ratio:9/10){
  .welcome.is-framed{--stage-height:max(var(--viewport-hero),calc(90vw / var(--hero-ratio)),21rem)}
 }
-.welcome::before{display:none}
 /* The rendered scene is one continuous frame. The native image is the no-script fallback. */
 .supplied-hero-art,.hero-stage-art,.hero-ornament-motion{
  position:absolute;inset:0 0 auto;z-index:-2;pointer-events:none;display:block;width:100%;
