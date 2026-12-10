@@ -18,7 +18,7 @@
 .guest-rsvp-heading,.guest-rsvp-actions,.guest-rsvp-status,.guest-rsvp noscript{text-align:center}
 .guest-rsvp h2{
  color:#9a5827;font:400 clamp(3rem,12vw,4.55rem)/.98 var(--font-title),serif;
- letter-spacing:.045em;margin:0;
+ letter-spacing:.045em;margin:0;overflow-wrap:anywhere;text-wrap:balance;
 }
 .guest-rsvp-heading p{
  color:#724518;font:italic 600 clamp(1.2rem,5vw,1.62rem)/1.2 VenueScript,var(--font-copy),serif;
@@ -28,11 +28,11 @@
 .rsvp-lotus-rule::before,.rsvp-lotus-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ac793e)}
 .rsvp-lotus-rule::after{transform:scaleX(-1)}
 .rsvp-lotus-rule svg{width:1.58rem;height:1.1rem}
-.guest-rsvp-form{display:grid;gap:.85rem;margin-inline:auto;max-inline-size:25rem;text-align:start}
+.guest-rsvp-form{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;margin-inline:auto;max-inline-size:25rem;text-align:start;overflow-wrap:anywhere}
 .guest-rsvp [hidden]{display:none!important}
-.guest-rsvp-field{display:grid;gap:.28rem;min-width:0}
+.guest-rsvp-field{display:grid;grid-template-columns:minmax(0,1fr);gap:.28rem;min-width:0}
 .rsvp-label{
- display:flex;align-items:center;gap:.35rem;min-height:1.15rem;
+ display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;min-height:1.15rem;
  font:500 .95rem/1.24 var(--font-utility),sans-serif;
 }
 .rsvp-label > svg,.rsvp-choice-icon svg{
@@ -43,7 +43,7 @@
 .rsvp-label i{font-style:normal;color:#a62f21;margin-inline-start:-.2rem}
 .rsvp-label small{color:#704922;font-size:.87em}
 .guest-rsvp :is(input:not([type=radio],[type=hidden]),textarea){
- display:block;width:100%;min-height:2.75rem;border:1px solid var(--rsvp-line);border-radius:.64rem;
+ display:block;width:100%;min-width:0;min-height:2.75rem;border:1px solid var(--rsvp-line);border-radius:.64rem;
  background:#fff9e936;color:#36271f;padding:.61rem .77rem;
  font:400 1rem/1.25 var(--font-utility),sans-serif;transition:background .2s,border-color .2s;
 }
@@ -92,7 +92,10 @@
  .guest-rsvp-choices{grid-template-columns:minmax(0,1fr);gap:.48rem}
  .guest-rsvp-choices label{justify-content:flex-start;padding-inline:.7rem}
 }
-@media(max-width:360px){.guest-rsvp-paper{padding-inline:1.62rem}}
+@media(max-width:360px){
+ .guest-rsvp-paper{padding-inline:min(1.62rem,7vw)}
+ .guest-rsvp-send{max-inline-size:100%;padding-inline:min(1.48rem,5vw)}
+}
 @media(prefers-reduced-motion:no-preference){
  .guest-rsvp .is-rsvp-revealed{animation:rsvp-arrive .7s cubic-bezier(.17,.68,.29,1) both}
  #rsvp-party:not([hidden]){animation:rsvp-arrive .28s ease-out both}

@@ -1,7 +1,16 @@
+:root{
+ --controls-height:calc(max(44px,2.75rem) + env(safe-area-inset-top,0px) + 1px);
+ scroll-padding-block-start:calc(var(--controls-height) + .5rem);
+}
 .invitation-controls{
- position:fixed;z-index:100;display:flex;align-items:center;gap:.18rem;
- inset-block-start:max(.24rem,env(safe-area-inset-top));
- inset-inline-end:max(.54rem,env(safe-area-inset-right));
+ position:sticky;inset-block-start:0;z-index:100;
+ display:flex;align-items:center;justify-content:flex-end;gap:.18rem;
+ padding:env(safe-area-inset-top,0px) max(.54rem,env(safe-area-inset-right)) 0;
+ background:#f6e8cd;border-bottom:1px solid #cdb58b;
+}
+.invitation-controls:has(> [hidden] + [hidden]){display:none}
+.at-entrance .invitation-controls{
+ position:fixed;inset-inline-end:0;background:transparent;border:0;
 }
 .invitation-controls .language-switch{position:relative;inset:auto;z-index:auto}
 .invitation-music{

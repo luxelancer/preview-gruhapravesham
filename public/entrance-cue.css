@@ -7,6 +7,7 @@
  white-space:nowrap;
 }
 .gate .quiet-entry:focus-visible{outline:3px solid #fff1d1;outline-offset:3px}
+:root[lang=te] .quiet-entry{font-family:var(--invitation-telugu)}
 .gate.is-opening .quiet-entry{visibility:hidden}
 .gate .door-hit{padding:0;outline:none;-webkit-tap-highlight-color:transparent}
 .gate .door-hit .tap-cue{
