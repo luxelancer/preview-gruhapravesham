@@ -17,9 +17,11 @@
 <script>
  const invitationRoot = document.documentElement;
  if (!location.hash) invitationRoot.classList.add('at-entrance');
+ let invitationLanguage = 'te';
  try {
-   if (localStorage.getItem('temple-garden-language') === 'te') invitationRoot.lang = 'te';
+   if (localStorage.getItem('temple-garden-language') === 'en') invitationLanguage = 'en';
  } catch {}
+ invitationRoot.lang = invitationLanguage;
  document.addEventListener('DOMContentLoaded', () => {
    if (document.querySelector('#open:disabled')) invitationRoot.classList.remove('at-entrance');
  }, {once:true});
@@ -79,7 +81,7 @@
 </button>
 <div class="language-switch" role="group" aria-label="Invitation language" data-te-label="ఆహ్వాన భాష" hidden>
  <button type="button" data-language="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
- <button type="button" data-language="te" lang="te" aria-label="తెలుగు" aria-pressed="false">తెలుగు</button>
+ <button type="button" data-language="te" lang="te" aria-label="తెలుగు" aria-pressed="false">తె</button>
 </div>
 </header>
 <section class="gate" id="entrance" aria-label="Invitation entrance" data-te-label="ఆహ్వాన ప్రవేశం">

@@ -26,9 +26,7 @@
       document.dispatchEvent(new Event('invitationlanguagechange'));
     }
   }
-  let saved;
-  try { saved = localStorage.getItem(key); } catch {}
-  setLanguage(saved);
+  setLanguage(root.lang);
   for (const button of buttons) button.addEventListener('click', () => setLanguage(button.dataset.language, true));
   control.hidden = false;
 })();
