@@ -19,7 +19,6 @@ if (ready || preview) {
   if (ready) {
     activeLink.href = url;
     activeLink.hidden = false;
-    section.querySelector('.venue-demo-note').hidden = !venue.sample;
   } else {
     section.querySelector('button.venue-maps-button').hidden = false;
     section.querySelector('.venue-pending').hidden = false;
