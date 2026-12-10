@@ -28,7 +28,7 @@
     failure:['We couldn’t confirm your RSVP. Your answers are still here. Please try again.','మీ సమాధానం అందిందో లేదో నిర్ధారించలేకపోయాం. మీ వివరాలు అలాగే ఉన్నాయి. దయచేసి మళ్లీ ప్రయత్నించండి.']
   };
   let state='',busy=false, attempt=null;
-  const closed = Date.now() >= Date.parse('2026-12-25T00:00:00+05:30');
+  const closed = Date.now() >= Date.parse(form.dataset.closesAt);
   const locale=()=>document.documentElement.lang==='te'?1:0;
   function render(){
     status.textContent=messages[state]?.[locale()]||'';

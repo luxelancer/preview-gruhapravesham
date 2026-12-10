@@ -225,7 +225,7 @@
     });
 
   }
-  const target=Date.parse('2026-12-24T03:24:00+05:30');
+  const target=Date.parse(schedule.querySelector('[data-event="housewarming"]').dateTime);
   const fields=['days','hrs','mins','secs'].map(id=>document.getElementById(id));
   const countdown=document.querySelector('#count');
   const clock=document.querySelector('#clock');

@@ -4,6 +4,8 @@ import {resolve,extname,sep} from 'node:path';
 import {Readable} from 'node:stream';
 import worker from '../worker/index.js';
 import {fixture} from './preview-db.mjs';
+import { renderEventFiles } from './render-event.mjs';
+await renderEventFiles();
 const root=resolve('public');
 const {binding}=fixture();
 const types={'.ics':'text/calendar; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.mp3':'audio/mpeg'};

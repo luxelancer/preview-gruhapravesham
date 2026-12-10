@@ -1,6 +1,8 @@
+import { event } from '../event-config.js';
+
 const response = (status, statusText, extra={}) =>
   Response.json({status:statusText},{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extra}});
-const cutoff = Date.parse('2026-12-25T00:00:00+05:30');
+const cutoff = Date.parse(event.rsvpClosesAt);
 const limiter = new Map();
 function limited(ip){
   if (!ip) return false;

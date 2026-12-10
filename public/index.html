@@ -102,7 +102,7 @@
      </svg>
     </h1>
     <p class="welcome-line" data-te="మా నూతన గృహప్రవేశానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.">We cordially invite you to the gruhapravesam of our new home.</p>
-    <p class="date"><time datetime="2026-12-24" data-te="గురువారం, 24 డిసెంబర్ 2026">Thursday, 24 December 2026</time></p>
+    <p class="date"><time data-event="date" datetime="2026-12-24" data-te="24, డిసెంబర్ 2026, గురువారం">Thursday, 24 December 2026</time></p>
 
    </div>
   </div>
@@ -130,7 +130,7 @@
    <h2 id="schedule-title" tabindex="-1" data-te="కార్యక్రమ వివరాలు">Event Timeline</h2>
    <p class="label" data-te="గృహప్రవేశ వేడుకల కార్యక్రమం">Our housewarming schedule</p>
    <div class="timeline-divider" aria-hidden="true"><svg viewBox="0 0 72 44"><use href="#lotus"/></svg></div>
-   <p class="section-date"><time datetime="2026-12-24" data-te="గురువారం, 24 డిసెంబర్ 2026">Thursday, 24 December 2026</time></p>
+   <p class="section-date"><time data-event="date" datetime="2026-12-24" data-te="24, డిసెంబర్ 2026, గురువారం">Thursday, 24 December 2026</time></p>
   </div>
   <div class="timeline-sequence">
   <ol class="events timeline-events" role="list">
@@ -138,7 +138,7 @@
     <span class="timeline-medallion" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#timeline-home"/></svg></span>
     <svg class="timeline-plate" viewBox="0 0 240 264" preserveAspectRatio="none" aria-hidden="true"><use href="#timeline-card"/><use href="#timeline-card"/></svg>
     <div class="timeline-copy">
-     <time datetime="2026-12-24T03:24:00" data-te="తెల్లవారుజామున 3:24 గంటలకు">3:24 AM</time>
+     <time data-event="housewarming" datetime="2026-12-24T03:24:00+05:30" data-te="తెల్లవారుజామున 3:24 గంటలకు">3:24 AM</time>
      <h3 data-te="గృహప్రవేశం">Gruhapravesham</h3>
      <p data-te="శుభ ముహూర్తం">Ceremonial home entry</p>
      <figure class="timeline-event-art">
@@ -155,7 +155,7 @@
     <span class="timeline-medallion" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#timeline-kalash"/></svg></span>
     <span class="timeline-plate" aria-hidden="true"></span>
     <div class="timeline-copy">
-     <time datetime="2026-12-24T06:00:00" data-te="ఉదయం 6:00 గంటలకు">6:00 AM</time>
+     <time data-event="pooja" datetime="2026-12-24T06:00:00+05:30" data-te="ఉదయం 6:00 గంటలకు">6:00 AM</time>
      <h3 data-te="శ్రీ సత్యనారాయణ స్వామి పూజ">Satyanarayana Swamy Pooja</h3>
      <p data-te="పూజ, దైవాశీస్సులు">Prayer and blessings</p>
      <figure class="pooja-portrait">
@@ -173,7 +173,7 @@
     <span class="timeline-medallion" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#timeline-meal"/></svg></span>
     <svg class="timeline-plate" viewBox="0 0 240 264" preserveAspectRatio="none" aria-hidden="true"><use href="#timeline-card"/><use href="#timeline-card"/></svg>
     <div class="timeline-copy">
-     <time datetime="2026-12-24T12:00:00" data-te="మధ్యాహ్నం 12:00 గంటలకు">12:00 PM</time>
+     <time data-event="lunch" datetime="2026-12-24T12:00:00+05:30" data-te="మధ్యాహ్నం 12:00 గంటలకు">12:00 PM</time>
      <h3 data-te="భోజనం">Lunch</h3>
      <p data-te="ఆత్మీయ విందు">A meal together</p>
      <figure class="timeline-event-art">
@@ -265,7 +265,7 @@
     <p data-te="మా గృహప్రవేశ వేడుకకు మీరు వస్తున్నారా?">Will you be joining our Housewarming?</p>
     <div class="rsvp-lotus-rule" aria-hidden="true"><svg viewBox="0 0 72 44"><use href="#lotus"/></svg></div>
    </div>
-   <form class="guest-rsvp-form" hidden>
+   <form class="guest-rsvp-form" data-closes-at="2026-12-25T00:00:00+05:30" data-event-id="temple-garden-20261224@luxelancer.com" hidden>
     <label class="guest-rsvp-field" data-rsvp-reveal>
      <span class="rsvp-label"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#rsvp-person"/></svg><span data-te="మీ పేరు">Your Name</span><i aria-hidden="true">*</i></span>
      <input name="name" placeholder="Enter your name" autocomplete="name" maxlength="80" required>

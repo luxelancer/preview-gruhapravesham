@@ -1,8 +1,11 @@
 import {mkdir,cp,writeFile,readFile,rm} from 'node:fs/promises';
+import { renderEventFiles } from './render-event.mjs';
+await renderEventFiles();
 await rm('dist',{recursive:true,force:true});
 for (const dir of ['dist/server','dist/.openai']) await mkdir(dir,{recursive:true});
 await cp('public','dist/client',{recursive:true});
 await cp('worker/index.js','dist/server/index.js');
+await cp('event-config.js','dist/event-config.js');
 await cp('.openai/hosting.json','dist/.openai/hosting.json');
 await cp('drizzle','dist/drizzle',{recursive:true});
 const {d1} = JSON.parse(await readFile('.openai/hosting.json','utf8'));
