@@ -30,8 +30,3 @@
 .is-framed .supplied-hero-art{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.hero-ornament-motion{visibility:hidden}}
 .invitation-paper{grid-area:1/1;align-self:start;position:relative;z-index:1;width:100%;justify-self:center}
-.footer-cattle{
- position:relative;width:clamp(6.5rem,24vw,10rem);margin:1rem auto 0;
- filter:drop-shadow(0 5px 4px #6a45242c);
-}
-.footer-cattle img{display:block;width:100%;height:auto;aspect-ratio:640 / 550;object-fit:contain}
