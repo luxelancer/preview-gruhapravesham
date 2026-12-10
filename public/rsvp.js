@@ -28,6 +28,11 @@
     failure:['We couldn’t confirm your RSVP. Your answers are still here. Please try again.','మీ సమాధానం అందిందో లేదో నిర్ధారించలేకపోయాం. మీ వివరాలు అలాగే ఉన్నాయి. దయచేసి మళ్లీ ప్రయత్నించండి.']
   };
   let state='',busy=false, attempt=null;
+  const receiptKey = 'rsvp-received:' + form.dataset.eventId;
+  function hasReceipt() {
+    try { return localStorage.getItem(receiptKey) === 'saved'; }
+    catch { return false; }
+  }
   const closed = Date.now() >= Date.parse(form.dataset.closesAt);
   const locale=()=>document.documentElement.lang==='te'?1:0;
   function render(){
@@ -60,7 +65,10 @@
     try {
       const reply=await fetch('/api/rsvp',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,id:attempt.id}),signal:AbortSignal.timeout(12000)});
       const json=await reply.json();
-      if (reply.ok && json.status==='saved') { state='saved';form.reset();form.hidden=true;status.tabIndex=-1; }
+      if (reply.ok && json.status==='saved') {
+        try { localStorage.setItem(receiptKey,'saved'); } catch {}
+        state='saved';form.reset();form.hidden=true;status.tabIndex=-1;
+      }
       else if (reply.status===410) {state='closed';form.hidden=true;}
       else if (reply.status===429) state='wait';
       else if (reply.status===400) state='invalid';
@@ -71,7 +79,14 @@
       if(state==='saved') status.focus();
     }
   });
-  if (closed) {state='closed';render();} else {form.hidden=false;updateParty();render();}
+  if (hasReceipt()) {state='saved';render();}
+  else if (closed) {state='closed';render();}
+  else {form.hidden=false;updateParty();render();}
+  window.addEventListener('storage', event => {
+    if (event.key === receiptKey && hasReceipt()) {
+      state='saved';form.hidden=true;render();
+    }
+  });
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     const observer=new IntersectionObserver(entries=>{
       for(const entry of entries) if(entry.isIntersecting){
