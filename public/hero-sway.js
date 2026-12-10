@@ -25,6 +25,8 @@
     desktop: [.320,.804,.963,.800],
   };
   const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+  // Everything above this point in the phone artwork includes the carved frame or rangoli.
+  const phoneFloorTail = .875;
   let raf = 0, last = 0, elapsed = 0, visible = false, dirty = true, layout;
   const TAU = Math.PI * 2;
   const smooth = x => { x = Math.max(0, Math.min(x, 1)); return x * x * (3 - 2 * x); };
@@ -40,13 +42,15 @@
     stage.width=Math.round(width*dpr);
     stage.height=Math.round(height*dpr);
     const [head, floor, motif, floorAim] = edges;
+    const preservePhone = key === 'phone' && fitted * phoneFloorTail < height;
     const ratio = fitted/height;
     const close = 1 - Math.min(Math.abs(ratio-1)*3, 1);
-    const dstHead = clamp(fitted*head, height*head*.86, height*head*1.13);
+    const dstHead = preservePhone ? fitted * head : clamp(fitted*head, height*head*.86, height*head*1.13);
     const dstFloor = height*(floor*close + floorAim*(1-close));
     const dstMotif = Math.min(height*.977, dstFloor + Math.min(fitted, height*1.04)*(motif-floor));
-    const from = [0, head, floor, motif, 1], to = [0,dstHead,dstFloor,dstMotif,height];
-    for (let i=0;i<4;i++) {
+    const from = preservePhone ? [0, phoneFloorTail, 1] : [0, head, floor, motif, 1];
+    const to = preservePhone ? [0, fitted * phoneFloorTail, height] : [0, dstHead, dstFloor, dstMotif, height];
+    for (let i=0;i<from.length-1;i++) {
       const y0=Math.round(from[i]*native),y1=Math.round(from[i+1]*native);
       const a=Math.round(to[i]*stage.height/height),b=Math.round(to[i+1]*stage.height/height);
       still.drawImage(image,0,y0,image.naturalWidth,y1-y0,0,a,stage.width,b-a);
