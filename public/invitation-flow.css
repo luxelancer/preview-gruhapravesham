@@ -41,13 +41,13 @@
 }
 .muhurtham-calendar svg,.venue-maps-button svg{inline-size:1.1rem;block-size:1.1rem}
 @media(prefers-reduced-motion:no-preference){
- :is(.muhurtham-calendar,a.venue-maps-button,.guest-rsvp-send,.entrance-action){
+ :is(.muhurtham-calendar,a.venue-maps-button,.guest-rsvp-send){
   transition:translate .2s ease-out,scale .15s ease-out,box-shadow .2s ease-out;
  }
  @media(hover:hover) and (pointer:fine){
-  :is(.muhurtham-calendar,a.venue-maps-button,.guest-rsvp-send,.entrance-action):hover{translate:0 -2px}
+  :is(.muhurtham-calendar,a.venue-maps-button,.guest-rsvp-send):hover{translate:0 -2px}
  }
- :is(.muhurtham-calendar,a.venue-maps-button,.guest-rsvp-send,.entrance-action):active{translate:0 0;scale:.98}
+ :is(.muhurtham-calendar,a.venue-maps-button,.guest-rsvp-send):active{translate:0 0;scale:.98}
 }
 :root[lang=te] .venue-location .venue-maps-button{font:400 1.12rem/1.18 var(--invitation-telugu),sans-serif}
 /* One italic family for the three companion English headings. */

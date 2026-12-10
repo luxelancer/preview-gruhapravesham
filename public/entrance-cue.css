@@ -3,7 +3,6 @@
  --ratio:2;
  --walk-scale:2.65;
  --cover-art:url(art/golden-pavilion.webp);
- --invitation-gold:#ffe6a1;
 }
 #entrance .gate-frame{
  --door-edge:35.2%;--door-top:19.3%;--door-bottom:18.5%;
@@ -16,73 +15,29 @@
 #entrance .gate-art{
  background-image:var(--cover-art);
 }
-#entrance .gate-art::after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:radial-gradient(ellipse at 50% 41%,#3a1208c2,transparent 30%);
-}
-.door-lettering{
- position:absolute;z-index:4;left:50%;transform:translateX(-50%);
- text-align:center;pointer-events:none;
- top:23.4%;width:min(92vw,46rem);color:#fff3da;
- text-shadow:0 2px 4px #321004,0 0 16px #4e1709;
-}
-.door-lettering p{
- margin:.15em 0 .18em;font:500 min(clamp(.94rem,1.36vw,2.9svh),4.9svh)/1.2 var(--font-copy);
-}
-.door-lettering h2{
- margin:0;color:var(--invitation-gold);
- font:400 min(clamp(1.62rem,3.2vw,7svh),9svh)/1.02 var(--font-title);
- letter-spacing:-.045em;
-}
-:root[lang=en] .door-lettering h2::first-letter{font-size:1.17em}
-.door-emblem{
- width:min(clamp(1.8rem,4vw,8.2svh),8.5svh);height:auto;
- color:var(--invitation-gold);filter:drop-shadow(0 1px 2px #471b05);
-}
-.door-rule{
- display:flex;align-items:center;gap:.3rem;justify-content:center;
- width:min(75%,19.5rem);margin:.45rem auto 0;color:var(--invitation-gold);
-}
-.door-rule::before,.door-rule::after{
- content:"";height:2px;flex:1;
- background:linear-gradient(90deg,transparent,#e3a634 65%,#ffdf80);
-}
-.door-rule::after{scale:-1 1}
-.door-rule svg{width:clamp(3.3rem,7.5vw,13svh);height:auto;flex:none}
-.door-plaque{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
-.door-plaque-rim{fill:none;stroke:url(#door-plaque-gold);stroke-width:4}
-.door-plaque-inset{fill:none;stroke:#efb44c;stroke-width:1.5}
-.entrance-action{
- position:absolute;z-index:7;top:60%;left:50%;transform:translateX(-50%);
- display:grid;place-content:center;isolation:isolate;
- inline-size:min(76vw,clamp(8rem,13vw,13rem));
- border:0;background:none;
- min-height:max(44px,6.7svh);padding:.5rem .85rem;
- grid-auto-flow:column;align-items:center;gap:.6em;
- color:#fff0c7;text-align:center;text-decoration:none;
- font:500 clamp(1.05rem,1.38vw,min(3svh,1.55rem))/1.15 var(--font-copy);
- filter:drop-shadow(0 5px 10px #300400ab);
-}
-.door-link-chevron{
- width:.54em;height:.7em;fill:none;stroke:currentColor;
- stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;
-}
-.entrance-action:hover .door-plaque{filter:brightness(1.13)}
 .door-open{
  position:absolute;inset:var(--door-top) var(--door-edge) var(--door-bottom);z-index:5;
  border:0;background:transparent;cursor:pointer;
 }
-.door-open:focus-visible,.entrance-action:focus-visible{outline:2px solid #fff0c7}
-.door-open:focus-visible{outline-offset:-4px}
-.gate button:disabled{pointer-events:none}
-.gate.is-opening :is(.door-lettering,.entrance-action){opacity:0}
-:root[lang=te] .gate :is(.door-lettering p,.door-lettering h2,.entrance-action){
- font-family:var(--invitation-telugu);letter-spacing:0;
+.door-open:focus-visible{outline:2px solid #fff0c7;outline-offset:-4px}
+.door-open:disabled{pointer-events:none}
+.door-tap-cue{
+ position:absolute;inset:50% auto auto 50%;translate:-50% -50%;
+ width:clamp(2.75rem,4vw,3.75rem);height:auto;overflow:visible;
+ opacity:.78;pointer-events:none;color:#fff0c7;
+ filter:drop-shadow(0 2px 3px #24130c);
 }
-.at-entrance .invitation-controls{inset-block-start:max(.65rem,env(safe-area-inset-top));inset-inline-end:max(1rem,env(safe-area-inset-right))}
-.at-entrance .language-switch::before{background:#591b0c;border-color:#efc778}
-.at-entrance .language-switch::after{background:#ffe6af}
-.at-entrance .language-switch button{min-width:clamp(3.25rem,3.9vw,4.25rem)}
+.door-tap-hand{
+ fill:#ffdf9c28;stroke:currentColor;stroke-width:2.2;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+.door-tap-ripple{
+ fill:none;stroke:currentColor;stroke-width:1.2;opacity:0;
+ transform-box:fill-box;transform-origin:center;
+}
+.door-open:is(:hover,:focus-visible) .door-tap-cue{opacity:1}
+.gate.is-opening .door-tap-cue{opacity:0}
+.at-entrance .invitation-controls{visibility:hidden}
 @media(max-aspect-ratio:1/1){
  #entrance{--cover-art:url(art/golden-doorway.webp);--ratio:calc(900 / 1599);--walk-scale:1.05}
  #entrance .gate-frame{
@@ -90,20 +45,24 @@
   --leaf-x:360.36%;--leaf-y:186.92%;--leaf-top:51.61%;
   --leaf-left:30.8%;--leaf-right:69.2%;
  }
- #entrance .gate-art::after{background:radial-gradient(ellipse at 50% 42%,#2e0d0070,transparent 43%)}
- .door-lettering{top:26%;width:min(87vw,31rem)}
- .door-lettering p{font-size:min(clamp(.9rem,3.9vw,1.2rem),6.2vw)}
- .door-lettering h2{font-size:min(clamp(1.64rem,7.35vw,3rem),10.5vw)}
- .door-emblem{width:min(clamp(2.05rem,10vw,3.35rem),8svh)}
- .door-rule{width:66%}
-}
-@media(orientation:landscape) and (max-height:500px){
- .door-lettering{top:21%}
- .entrance-action{top:65%}
 }
 @media(prefers-reduced-motion:no-preference){
- .door-lettering{transition:opacity .27s ease-out}
- .gate.is-opening .entrance-action{transition:opacity .27s ease-out}
+ .door-tap-cue{transition:opacity .3s ease-out}
+ .door-tap-hand{
+  transform-origin:25px 15px;
+  animation:door-hand-tap 2.4s .35s cubic-bezier(.3,.05,.25,1) 2;
+ }
+ .door-tap-ripple{animation:door-tap-ripple 2.4s .35s ease-out 2}
+ @keyframes door-hand-tap{
+  0%,28%,61%,100%{transform:none}
+  37%{transform:scale(.91)}
+  47%{transform:scale(1.025)}
+ }
+ @keyframes door-tap-ripple{
+  0%,36%{opacity:0;transform:scale(.65)}
+  40%{opacity:.65}
+  65%,100%{opacity:0;transform:scale(1.95)}
+ }
  #entrance .gate-frame::before{
   content:"";position:absolute;z-index:3;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% var(--lamp-y,84%),#ffc45664,transparent 2.65%),

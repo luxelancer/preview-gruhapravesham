@@ -2,7 +2,6 @@
   const gate = document.querySelector('#entrance');
   const main = document.querySelector('#invitation');
   const opening = document.querySelector('#open');
-  const openButton = gate.querySelector('.entrance-action');
   const heading = document.querySelector('#heading');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const scrollCue = main.querySelector('.hero-scroll-cue');
@@ -45,7 +44,6 @@
   if (root.classList.contains('at-entrance')) {
     main.inert = true;
     opening.disabled = false;
-    openButton.disabled = false;
     if (!navigator.connection?.saveData) music.preload = 'auto';
   } else {
     gate.hidden = true;
@@ -131,7 +129,6 @@
   function openInvitation() {
     if (opening.disabled) return;
     opening.disabled = true;
-    openButton.disabled = true;
     window.scrollTo({top:0,left:0,behavior:'instant'});
     const noMotion=reduce.matches;
     const attempt=++musicAttempt;
@@ -171,7 +168,6 @@
     if (noMotion) enter();
   }
   opening.addEventListener('click', openInvitation);
-  openButton.addEventListener('click', openInvitation);
   reduce.addEventListener?.('change', event => {
     if (event.matches && !gate.hidden && opening.disabled) {
       if (music.currentTime<musicCue) seekMusic(musicCue);
