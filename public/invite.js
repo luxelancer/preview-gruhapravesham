@@ -149,6 +149,8 @@
   const target=Date.parse(schedule.querySelector('[data-event="housewarming"]').dateTime);
   const fields=['days','hrs','mins','secs'].map(id=>document.getElementById(id));
   const countdown=document.querySelector('#count');
+  const end=Date.parse(countdown.dataset.eventEnd);
+  const stateElements=countdown.querySelectorAll('[data-count-state]');
   const clock=document.querySelector('#clock');
   const tickBead=clock.querySelector('.clock-unit:last-child .dial-bead');
   const firstTick=Math.floor(Date.now()/1000);
@@ -186,28 +188,44 @@
     }
     unit.value=next;
   }
-  if (Date.now() < target) {
-    countdown.hidden = false;
-    const update = () => {
-      const left=Math.max(0,Math.ceil((target-Date.now())/1000));
-      const units=[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60];
-      const box=countdown.getBoundingClientRect();
-      const canRoll=!reduce.matches&&!document.hidden&&box.bottom>0&&box.top<innerHeight;
-      units.forEach((value,i)=>updateDigits(i,value,canRoll));
-      const tick=Math.floor(Date.now()/1000);
-      if (tick!==lastTick){
-        tickBead.classList.toggle('roll',canRoll&&lastCanRoll&&tick===lastTick+1);
-        tickBead.style.setProperty('--phase',((firstTick%60)+(tick-firstTick))*6+'deg');
-        lastTick=tick;
-        lastCanRoll=canRoll;
-      }
-      const telugu=document.documentElement.lang==='te';
-      clock.setAttribute('aria-label',units.map((n,i)=>n+' '+(telugu?teluguUnits[i]:unitNames[i]+(n===1?'':'s'))).join(', '));
-      if (!left) countdown.hidden = true;
-      return left;
-    };
-    update();
-    document.addEventListener('invitationlanguagechange',update);
-    const t = setInterval(() => {if (!update()) clearInterval(t)}, 1000);
+  let countdownState, countdownTimer;
+  function updateCountdown() {
+    clearTimeout(countdownTimer);
+    const now = Date.now();
+    const state = now < target ? 'counting' : now < end ? 'started' : 'complete';
+    if (state !== countdownState) {
+      for (const element of stateElements) element.hidden = element.dataset.countState !== state;
+      countdownState = state;
+      countdown.hidden = false;
+    }
+    if (state === 'complete') {
+      document.removeEventListener('visibilitychange',updateCountdown);
+      document.removeEventListener('invitationlanguagechange',updateCountdown);
+      return;
+    }
+    if (state === 'started') {
+      countdownTimer = setTimeout(updateCountdown, Math.min(end - now, 2147483647));
+      return;
+    }
+
+    const remaining = target - now;
+    const left = Math.ceil(remaining / 1000);
+    const units=[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60];
+    const box=countdown.getBoundingClientRect();
+    const canRoll=!reduce.matches&&!document.hidden&&box.bottom>0&&box.top<innerHeight;
+    units.forEach((value,i)=>updateDigits(i,value,canRoll));
+    const tick=Math.floor(now/1000);
+    if (tick!==lastTick){
+      tickBead.classList.toggle('roll',canRoll&&lastCanRoll&&tick===lastTick+1);
+      tickBead.style.setProperty('--phase',((firstTick%60)+(tick-firstTick))*6+'deg');
+      lastTick=tick;
+      lastCanRoll=canRoll;
+    }
+    const telugu=document.documentElement.lang==='te';
+    clock.setAttribute('aria-label',units.map((n,i)=>n+' '+(telugu?teluguUnits[i]:unitNames[i]+(n===1?'':'s'))).join(', '));
+    countdownTimer = setTimeout(updateCountdown, remaining % 1000 || 1000);
   }
+  document.addEventListener('visibilitychange',updateCountdown);
+  document.addEventListener('invitationlanguagechange',updateCountdown);
+  updateCountdown();
 })();

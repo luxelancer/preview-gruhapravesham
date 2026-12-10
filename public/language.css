@@ -39,7 +39,7 @@
 :root[lang=te] .card,
 :root[lang=te] :is(.welcome h1,.welcome-line,.welcome-copy .date,.card-families h2,
 .schedule .label,.schedule h2,.section-date,.timeline .timeline-event time,.timeline .timeline-event h3,
-.timeline .timeline-event p,.countdown h2,.clock .clock-label,.countdown #count-text,footer .footer-note,footer .sign){
+.timeline .timeline-event p,.countdown h2,.clock .clock-label,#count .count-caption,footer .footer-note,footer .sign){
  font-family:var(--invitation-telugu);font-weight:400;letter-spacing:0;line-height:1.55;text-transform:none;
 }
 :root[lang=te] .welcome h1{font-size:clamp(1.42rem,6.15vw,3.75rem);white-space:normal}

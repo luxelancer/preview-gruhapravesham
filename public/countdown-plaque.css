@@ -31,9 +31,13 @@
 .muhurtham-divider i{height:1px;width:29%;position:relative;background:linear-gradient(90deg,transparent,#b87825)}
 .muhurtham-divider i::after{position:absolute;right:0;top:0;transform:translateY(-50%);width:.21rem;height:.21rem;background:#b87825;border-radius:50%;content:""}
 .muhurtham-divider i:last-child{transform:scaleX(-1)}
-#count #count-text{color:#743b23;font-size:clamp(.86rem,2.85vw,1.13rem);margin:clamp(1rem,4vw,1.4rem) auto .9rem}
-:root[lang=te] #count #count-text{
+#count .count-caption{color:#743b23;font-size:clamp(.86rem,2.85vw,1.13rem);margin:clamp(1rem,4vw,1.4rem) auto .9rem}
+:root[lang=te] #count .count-caption{
  font-size:clamp(1.3rem,2.65vw,1.68rem);line-height:1.4;
+ text-wrap:balance;overflow-wrap:anywhere;
+}
+#count .count-message{
+ max-inline-size:34rem;margin-block-start:.4rem;padding-inline:.6rem;
  text-wrap:balance;overflow-wrap:anywhere;
 }
 .muhurtham-calendar{
@@ -52,6 +56,7 @@
  #count .clock{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:no-preference){
+ #count .count-message:not([hidden]){animation:dial-arrive .48s cubic-bezier(.2,.8,.2,1) backwards}
  .muhurtham-plaque.motion-in .clock-unit{
   animation:dial-arrive .48s var(--dial-delay,0ms) cubic-bezier(.2,.8,.2,1) backwards;
  }

@@ -239,8 +239,12 @@
   <a class="muhurtham-calendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Yagna+%26+Manasa%27s+Gruhapravesham&amp;dates=20261223T215400Z%2F20261224T083000Z&amp;stz=Asia%2FKolkata&amp;etz=Asia%2FKolkata&amp;details=Schedule+%28India+Standard+Time%29%0A3%3A24+AM+%E2%80%94+Gruhapravesham%0A6%3A00+AM+%E2%80%94+Satyanarayana+Swamy+Pooja%0A12%3A00+PM+%E2%80%94+Lunch%0ADirections%0Ahttps%3A%2F%2Fmaps.app.goo.gl%2FTgMaNm4RLtqPMRBf6%3Fg_st%3Daw&amp;location=Flat+No.+5011%2C+Al+Raheem+Square%2C+Sector+4%2C+Burma+Colony%2C+Near+Masjid+Junction%2C+Murali+Nagar%2C+Visakhapatnam+530007" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M7.8 3v4M16.2 3v4M3.5 9.5h17m-12 5.5 2.1 2.1 4.7-4.8"/></svg><span data-te="తేదీని క్యాలెండర్‌లో దాచుకోండి">Save the Date</span></a>
   </div>
  </section>
- <section class="countdown" aria-labelledby="count-title" id="count" hidden>
-  <h2 id="count-title" data-te="శుభ ముహూర్తానికి ఇంకా">Until the Gruhapravesham</h2>
+ <section class="countdown" aria-labelledby="count-title" id="count" data-event-end="2026-12-24T14:00:00+05:30" hidden>
+  <h2 id="count-title">
+   <span data-count-state="counting" data-te="శుభ ముహూర్తానికి ఇంకా">Until the Gruhapravesham</span>
+   <span data-count-state="started" data-te="గృహప్రవేశ వేడుక ప్రారంభమైంది" hidden>The Gruhapravesham Has Begun</span>
+   <span data-count-state="complete" data-te="మీ అందరికీ హృదయపూర్వక ధన్యవాదాలు" hidden>Thank You for Celebrating With Us</span>
+  </h2>
   <div class="muhurtham-plaque">
    <svg class="muhurtham-frame" viewBox="0 0 610 196" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -265,15 +269,19 @@
      </symbol>
     </defs>
    </svg>
-  <div class="clock" id="clock" role="timer" aria-live="off">
+  <div class="clock" id="clock" role="timer" aria-live="off" data-count-state="counting">
    <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="days" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-te="రోజులు">Days</span></div>
    <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="hrs" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-te="గంటలు">Hours</span></div>
    <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="mins" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-te="నిమిషాలు">Minutes</span></div>
    <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="secs" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-te="సెకన్లు">Seconds</span></div>
   </div>
+   <div role="status" aria-atomic="true">
+    <p class="count-caption count-message" data-count-state="started" data-te="మా ఈ ప్రత్యేక రోజున మాతో ఉన్నందుకు ధన్యవాదాలు." hidden>Thank you for sharing this special day with us.</p>
+    <p class="count-caption count-message" data-count-state="complete" data-te="మా గృహప్రవేశ వేడుక ముగిసింది. మా కొత్త ఇంటికి మీ ఆశీస్సులు అందించినందుకు కృతజ్ఞతలు." hidden>Our Gruhapravesham has concluded. We’re grateful for your blessings as we begin life in our new home.</p>
+   </div>
    <div class="muhurtham-divider" aria-hidden="true"><i></i><svg viewBox="0 0 72 44"><use href="#lotus"/></svg><i></i></div>
   </div>
-  <p id="count-text" data-te="24 డిసెంబర్ · తెల్లవారుజామున 3:24">24 December · 3:24 AM IST</p>
+  <p id="count-text" class="count-caption" data-count-state="counting" data-te="24 డిసెంబర్ · తెల్లవారుజామున 3:24">24 December · 3:24 AM IST</p>
  </section>
  <section id="location" class="venue-location" aria-labelledby="venue-heading" hidden>
   <div class="venue-paper">
