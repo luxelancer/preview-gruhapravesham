@@ -3,7 +3,6 @@
   const control = document.querySelector('.language-switch');
   const buttons = [...control.querySelectorAll('[data-language]')];
   const title = document.title;
-  const key = 'temple-garden-language';
   const fields = [];
   for (const [dataset, attr] of [['te', null], ['teLabel', 'aria-label'], ['teAlt', 'alt']]) {
     const selector = '[data-' + dataset.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase()) + ']';
@@ -11,7 +10,7 @@
       fields.push({node, attr, en: attr ? node.getAttribute(attr) : node.textContent, te:node.dataset[dataset]});
     }
   }
-  function setLanguage(language, persist = false) {
+  function setLanguage(language) {
     const te = language === 'te';
     root.lang = te ? 'te' : 'en';
     document.title = te ? 'యజ్ఞ – మానస · గృహప్రవేశ ఆహ్వానం' : title;
@@ -21,12 +20,13 @@
       else node.textContent = value;
     }
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === root.lang)));
-    if (persist) {
-      try { localStorage.setItem(key, root.lang); } catch {}
-      document.dispatchEvent(new Event('invitationlanguagechange'));
-    }
   }
   setLanguage(root.lang);
-  for (const button of buttons) button.addEventListener('click', () => setLanguage(button.dataset.language, true));
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      setLanguage(button.dataset.language);
+      document.dispatchEvent(new Event('invitationlanguagechange'));
+    });
+  }
   control.hidden = false;
 })();

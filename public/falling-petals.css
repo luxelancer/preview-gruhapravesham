@@ -1,8 +1,7 @@
 .falling-petals{display:none}
-.petal-toggle[aria-pressed=true] .petal-toggle-slash{display:none}
 
 @media(prefers-reduced-motion:no-preference){
- :root:not(.at-entrance) .falling-petals:not([hidden]){
+ :root:not(.at-entrance) .falling-petals{
   display:block;position:fixed;inset:0;z-index:8;
   overflow:hidden;pointer-events:none;
   animation:petal-layer-in .9s ease-out both;
@@ -40,4 +39,4 @@
  }
 }
 
-@media(max-width:40rem){.falling-petals i:nth-child(n + 9){display:none}}
+@media(max-width:40rem){.falling-petals i:nth-child(n + 17){display:none}}

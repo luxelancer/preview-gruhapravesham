@@ -9,23 +9,23 @@
 }
 .invitation-controls:not(:has(> :not([hidden]))){display:none}
 .invitation-controls .language-switch{position:relative;inset:auto;z-index:auto}
-:is(.invitation-music,.petal-toggle){
+.invitation-music{
  position:relative;isolation:isolate;display:grid;place-items:center;appearance:none;
  width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;
  color:#f8ebcc;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
-:is(.invitation-music,.petal-toggle)::before{
+.invitation-music::before{
  content:"";position:absolute;z-index:-1;inset:7px;border:1px solid #d9ba7d;
  border-radius:999px;background:#2b281eee;box-shadow:0 2px 9px #351a1629;
  pointer-events:none;
 }
-:is(.invitation-music,.petal-toggle)[hidden]{display:none}
-:is(.invitation-music,.petal-toggle) svg{width:1rem;height:1rem}
+.invitation-music[hidden]{display:none}
+.invitation-music svg{width:1rem;height:1rem}
 .invitation-music svg:last-child,.invitation-music[data-playing=true] svg:first-child{display:none}
 .invitation-music[data-playing=true] svg:last-child{display:block}
-:is(.invitation-music,.petal-toggle):focus-visible{outline:none}
-:is(.invitation-music,.petal-toggle):focus-visible::before{outline:2px solid #fff2cd;outline-offset:2px}
-@media(hover:hover){:is(.invitation-music,.petal-toggle):hover::before{background:#4d3826}}
+.invitation-music:focus-visible{outline:none}
+.invitation-music:focus-visible::before{outline:2px solid #fff2cd;outline-offset:2px}
+@media(hover:hover){.invitation-music:hover::before{background:#4d3826}}
 @media(prefers-reduced-motion:no-preference){
  .invitation-music:not([hidden]){animation:music-arrive .32s cubic-bezier(.2,.8,.2,1)}
  .invitation-music svg{animation:music-symbol .22s ease-out}
