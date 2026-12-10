@@ -1,17 +1,16 @@
+import { watchTimelineReveal } from './timeline-reveal.js';
+
 (() => {
   const figure = document.querySelector('.timeline-home-art');
-  if (!figure || !('IntersectionObserver' in window)) return;
+  if (!figure || typeof Path2D === 'undefined') return;
   const image = figure.querySelector('img');
   const canvas = figure.querySelector('canvas');
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const context = canvas.getContext('2d');
   if (!context) return;
 
   // Measurements use the same 760 × 570 composition for both responsive image files.
   const width = 760, height = 570;
   const texture = document.createElement('canvas');
-  texture.width = width;
-  texture.height = height;
   const textureContext = texture.getContext('2d', {alpha:false});
   if (!textureContext) return;
   const doors = [
@@ -30,7 +29,6 @@
     'Q379 514 347 497Q328 482 329 457Z'
   );
 
-  let frame = 0, started = false, visible = false;
   const mix = (a,b,t) => a+(b-a)*t;
   function paintDoor(door, progress, direction) {
     const {hinge,inner,top,bottom,innerTop,innerBottom,sampleTop} = door;
@@ -78,53 +76,28 @@
     context.drawImage(texture,0,0);
     context.restore();
   }
-  function finish() {
-    cancelAnimationFrame(frame);
-    canvas.hidden = true;
-    canvas.width = texture.width = 0;
-    observer.disconnect();
+  function prepare() {
+    if (!image.complete || !image.naturalWidth) return false;
+    canvas.width = Math.min(width, Math.max(1, Math.round(figure.clientWidth * Math.min(devicePixelRatio,2))));
+    canvas.height = Math.round(canvas.width * height / width);
+    context.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+    // Normalize the responsive source so srcset density cannot shift the crop coordinates.
+    texture.width = width;
+    texture.height = height;
+    textureContext.drawImage(image,0,0,width,height);
+    return true;
   }
-  function tryReveal() {
-    if (started || !motion.matches || !image.complete || !image.naturalWidth) return;
-    if (canvas.hidden) {
-      canvas.width = Math.min(width, Math.max(1, Math.round(figure.clientWidth * Math.min(devicePixelRatio,2))));
-      canvas.height = Math.round(canvas.width * height / width);
-      context.setTransform(canvas.width / width,0,0,canvas.height / height,0,0);
-      // Normalize the responsive source once so srcset density cannot shift the crop coordinates.
-      textureContext.drawImage(image,0,0,width,height);
-      paint(0,0);
-      canvas.hidden = false;
-    }
-    if (!visible) return;
-    started = true;
-    let start;
-    const ease = t => {
-      const x = Math.min(1, Math.max(0,t));
-      return x*x*(3-2*x);
-    };
-    function tick(now) {
-      start ??= now;
-      const ms = now - start;
-      if (ms >= 1740) { finish(); return; }
+  function ease(t) {
+    const x = Math.min(1, Math.max(0,t));
+    return x*x*(3-2*x);
+  }
+  const schedule = watchTimelineReveal(figure, canvas, {
+    threshold:.3, duration:1740, prepare,
+    draw(ms) {
       paint(ease(ms/1450),ease((ms-105)/1450));
       canvas.style.opacity = String(1-ease((ms-1370)/370));
-      frame = requestAnimationFrame(tick);
-    }
-    frame = requestAnimationFrame(tick);
-  }
-  const observer = new IntersectionObserver(([entry]) => {
-    if (started && !entry.isIntersecting) {
-      finish();
-      return;
-    }
-    visible = entry.intersectionRatio >= .3;
-    tryReveal();
-  }, {threshold:.3});
-  observer.observe(figure);
-  image.addEventListener('load',tryReveal);
-  motion.addEventListener('change', () => {
-    if (!motion.matches && started) finish();
-    else tryReveal();
+    },
+    release() { texture.width = 0; },
   });
-  tryReveal();
+  image.addEventListener('load',schedule);
 })();

@@ -1,10 +1,11 @@
+import { watchTimelineReveal } from './timeline-reveal.js';
+
 (() => {
   const figure = document.querySelector('.timeline-lunch-art');
-  if (!figure || !('IntersectionObserver' in window) || typeof Path2D === 'undefined') return;
+  if (!figure || typeof Path2D === 'undefined') return;
   const image = figure.querySelector('img');
   const canvas = figure.querySelector('canvas');
   const context = canvas.getContext('2d');
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   if (!context) return;
 
   const width = 760, height = 570;
@@ -31,8 +32,8 @@
   ];
   const leaf = new Image();
   leaf.decoding = 'async';
-  let base, sprites, near = false, visible = false, started = false, finished = false;
-  let frame = 0, deadline;
+  const servedAt = (portions.length-1)*step+dropTime;
+  let base, sprites, settling = false;
 
   function layer(w,h) {
     const surface = document.createElement('canvas');
@@ -41,6 +42,8 @@
     return surface.getContext('2d');
   }
   function prepare() {
+    if (!leaf.src) leaf.src = 'art/timeline-lunch-leaf.webp';
+    if (!image.complete || !image.naturalWidth || !leaf.complete || !leaf.naturalWidth) return false;
     // Use the full decoded image at a common size regardless of its srcset density.
     const served = layer(width,height);
     served.drawImage(image,0,0,width,height);
@@ -69,8 +72,8 @@
     canvas.width = rasterWidth;
     canvas.height = Math.round(rasterWidth * height / width);
     context.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
-    context.drawImage(base,0,0,width,height);
-    canvas.hidden = false;
+    settling = false;
+    return true;
   }
 
   function draw(ms) {
@@ -95,62 +98,18 @@
     });
   }
 
-  function finish() {
-    finished = true;
-    clearTimeout(deadline);
-    cancelAnimationFrame(frame);
-    canvas.hidden = true;
-    canvas.width = 0;
-    base = sprites = null;
-    proximity.disconnect();
-    viewport.disconnect();
-  }
-  function update() {
-    if (finished || started || !motion.matches || !near) return;
-    if (!leaf.src) leaf.src = 'art/timeline-lunch-leaf.webp';
-    if (!base && image.complete && image.naturalWidth && leaf.complete && leaf.naturalWidth) prepare();
-    if (!visible) return;
-    if (!base) {
-      deadline ??= setTimeout(finish,320);
-      return;
-    }
-
-    started = true;
-    clearTimeout(deadline);
-    let start, settling = false;
-    const servedAt = (sprites.length-1)*step+dropTime;
-    function tick(now) {
-      start ??= now;
-      const elapsed = now-start;
-      if (elapsed >= servedAt+settleTime) { finish(); return; }
+  const schedule = watchTimelineReveal(figure, canvas, {
+    threshold:.34, duration:servedAt+settleTime, prepare,
+    draw(elapsed) {
       if (elapsed < servedAt) draw(elapsed);
       else {
         if (!settling) draw(servedAt);
         settling = true;
         canvas.style.opacity = String(1-(elapsed-servedAt)/settleTime);
       }
-      frame = requestAnimationFrame(tick);
-    }
-    frame = requestAnimationFrame(tick);
-  }
-
-  const proximity = new IntersectionObserver(([entry]) => {
-    near = entry.isIntersecting;
-    update();
-  }, {rootMargin:'420px 0px'});
-  const viewport = new IntersectionObserver(([entry]) => {
-    if (started && !entry.isIntersecting) { finish(); return; }
-    visible = entry.intersectionRatio >= .34;
-    if (visible && !motion.matches) finish();
-    else update();
-  }, {threshold:.34});
-  image.addEventListener('load',update);
-  leaf.addEventListener('load',update);
-  leaf.addEventListener('error',finish);
-  motion.addEventListener('change',() => {
-    if (!motion.matches && (started || visible)) finish();
-    else update();
+    },
+    release() { base = sprites = null; },
   });
-  proximity.observe(figure);
-  viewport.observe(figure);
+  image.addEventListener('load',schedule);
+  leaf.addEventListener('load',schedule);
 })();
