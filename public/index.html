@@ -52,6 +52,7 @@
 <script src="invite.js" defer></script>
 <script src="hero-sway.js" type="module"></script>
 <script src="timeline-frame.js" type="module"></script>
+<script src="timeline-door.js" defer></script>
 <script src="footer-muggulu.js" defer></script>
 </head>
 <body>
@@ -188,12 +189,13 @@
      <time data-event="housewarming" datetime="2026-12-24T03:24:00+05:30" data-te="తెల్లవారుజామున 3:24 గంటలకు">3:24 AM</time>
      <h3 data-te="గృహప్రవేశం">Gruhapravesham</h3>
      <p data-te="శుభ ముహూర్తం">Ceremonial home entry</p>
-     <figure class="timeline-event-art">
+     <figure class="timeline-event-art timeline-home-art">
       <img src="art/timeline-home-420.webp"
            srcset="art/timeline-home-420.webp 420w, art/timeline-home-760.webp 760w"
            sizes="(max-width: 23rem) 69vw, 272px"
            width="420" height="315" loading="lazy" decoding="async"
            alt="Illustration of a brass kalash at a flower-decorated doorway with a white muggu." data-te-alt="పూలతో అలంకరించిన గుమ్మం ముందు ఇత్తడి కలశం, తెల్లని ముగ్గు.">
+      <canvas class="timeline-door-motion" aria-hidden="true" hidden></canvas>
      </figure>
      <svg class="timeline-lotus" viewBox="0 0 72 44" aria-hidden="true"><use href="#lotus"/></svg>
     </div>
