@@ -3,6 +3,8 @@
   const main = document.querySelector('#invitation');
   const opening = document.querySelector('#open');
   const heading = document.querySelector('#heading');
+  const root = document.documentElement;
+  const atEntrance = root.classList.contains('at-entrance');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const scrollCue = main.querySelector('.hero-scroll-cue');
   const schedule = main.querySelector('#schedule');
@@ -14,9 +16,8 @@
   });
   const music = document.querySelector('#entrance-music');
   const musicControl = document.querySelector('#music-control');
-  const musicCue = 1.91; // The audio asset has this much silence before the recording.
-  let musicAttempt = 0;
-  let visualEpoch = null;
+  // The door mix begins with the bell and brings in the original music at 1.25s.
+  const musicCue = atEntrance ? 1.25 : 1.91;
   let musicDeadline;
   function reflectMusic(){
     const on = !music.paused && !music.ended && music.readyState >= 2;
@@ -31,20 +32,19 @@
   new MutationObserver(reflectMusic).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   function seekMusic(time){try { music.currentTime=time; } catch {}}
   musicControl.addEventListener('click',()=>{
-    musicAttempt++;
     clearTimeout(musicDeadline);
     if (!music.paused && !music.ended) music.pause();
     else {
-      if (music.currentTime<musicCue || music.ended) seekMusic(musicCue);
+      if (music.currentTime===0 || music.ended) seekMusic(musicCue);
       music.play().catch(reflectMusic);
     }
   });
   reflectMusic();
-  const root = document.documentElement;
-  if (root.classList.contains('at-entrance')) {
+  if (atEntrance) {
     main.inert = true;
+    music.preload = 'auto';
+    music.src = music.dataset.doorMix;
     opening.disabled = false;
-    if (!navigator.connection?.saveData) music.preload = 'auto';
   } else {
     gate.hidden = true;
     musicControl.hidden = false;
@@ -65,36 +65,6 @@
     reflectMusic();
     heading.focus({preventScroll:true});
   }
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  let audio;
-  function playEntranceTap() {
-    if (!Audio) return;
-    try {
-      audio ||= new Audio();
-      const play = () => {
-        const t = audio.currentTime;
-        const layers = [
-          [0,230,128,.067,.108], [0,563,470,.024,.151], [0,937,825,.011,.077],
-          [.37,710,710,.016,.8], [.37,1418,1418,.009,.55], [.37,2080,2080,.004,.36],
-        ];
-        for (const [delay, pitch, end, volume, duration] of layers) {
-          const start = t + delay;
-          const tone=audio.createOscillator(), env=audio.createGain();
-          tone.type='sine';
-          tone.frequency.setValueAtTime(pitch,start);
-          tone.frequency.exponentialRampToValueAtTime(end,start+duration);
-          env.gain.setValueAtTime(.0001,start);
-          env.gain.exponentialRampToValueAtTime(volume,start+.006);
-          env.gain.exponentialRampToValueAtTime(.0001,start+duration);
-          tone.connect(env).connect(audio.destination);
-          tone.start(start);
-          tone.stop(start+duration+.012);
-        }
-      };
-      if (audio.state === 'running') play();
-      else audio.resume().then(() => { if (audio.state === 'running') play(); }).catch(() => {});
-    } catch {} // Audio is optional; never block the entrance.
-  }
   const smooth = (start, end, t) => {
     const x=Math.min(1, Math.max(0,(t-start)/(end-start)));
     return x*x*(3-2*x);
@@ -109,7 +79,7 @@
     gate.style.setProperty('--aperture-shadow',(1-smooth(780,3020,ms)).toFixed(4));
   }
   function startVisual() {
-    visualEpoch = performance.now();
+    const visualEpoch = performance.now();
     paintThreshold(0);
     main.classList.add('synced-arrival');
     gate.classList.add('is-opening');
@@ -126,47 +96,19 @@
     if (opening.disabled) return;
     opening.disabled = true;
     window.scrollTo({top:0,left:0,behavior:'instant'});
-    const noMotion=reduce.matches;
-    const attempt=++musicAttempt;
-    if(noMotion) seekMusic(musicCue);
-    const onPlaying=()=>{
-      if (attempt!==musicAttempt) return;
-      clearTimeout(musicDeadline);
-      if (!gate.hidden && visualEpoch!==null) {
-        // If startup buffered, catch the track up to the already-running camera.
-        const at=(performance.now()-visualEpoch)/1000;
-        if (at < entranceDuration/1000 && Math.abs(at-music.currentTime)>.17) seekMusic(at);
-      }
-    };
-    music.addEventListener('playing',onPlaying,{once:true});
-    if (!noMotion) {
-      startVisual();
-      playEntranceTap();
-      // A stalled download may finish after the entrance. Keep that playback opt-in.
-      musicDeadline=setTimeout(()=>{
-        if (attempt!==musicAttempt) return;
-        music.removeEventListener('playing',onPlaying);
-        music.pause();
-        seekMusic(musicCue);
-      },3300);
-    }
-    // Call play synchronously in the tap handler for phone browsers.
-    try {
-      music.play().catch(()=>{
-        clearTimeout(musicDeadline);
-        music.removeEventListener('playing',onPlaying);
-        reflectMusic();
-      });
-    } catch {
-      clearTimeout(musicDeadline);
-      music.removeEventListener('playing',onPlaying);
-    }
-    if (noMotion) enter();
+    // Keep playback in the gesture handler, including on mobile browsers.
+    musicDeadline = setTimeout(() => {
+      // If audio is still loading, let the entrance finish without a late bell.
+      music.pause();
+      seekMusic(musicCue);
+    }, 850);
+    music.play().catch(reflectMusic).finally(() => clearTimeout(musicDeadline));
+    if (reduce.matches) enter();
+    else startVisual();
   }
   opening.addEventListener('click', openInvitation);
   reduce.addEventListener?.('change', event => {
     if (event.matches && !gate.hidden && opening.disabled) {
-      if (music.currentTime<musicCue) seekMusic(musicCue);
       enter();
     }
   });
