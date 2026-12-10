@@ -10,6 +10,8 @@ import { watchTimelineReveal } from './timeline-reveal.js';
 
   // Measurements use the same 760 × 570 composition for both responsive image files.
   const width = 760, height = 570;
+  const swingTime = 1450, rightDelay = 105, handoffTime = 120;
+  const fullyOpenAt = swingTime + rightDelay;
   const texture = document.createElement('canvas');
   const textureContext = texture.getContext('2d', {alpha:false});
   if (!textureContext) return;
@@ -30,6 +32,7 @@ import { watchTimelineReveal } from './timeline-reveal.js';
   );
 
   const mix = (a,b,t) => a+(b-a)*t;
+  let settled = false;
   function paintDoor(door, progress, direction) {
     const {hinge,inner,top,bottom,innerTop,innerBottom,sampleTop} = door;
     // Project the free edge inwards while the hinge stays fixed to the jamb.
@@ -43,6 +46,9 @@ import { watchTimelineReveal } from './timeline-reveal.js';
     const strips = Math.max(12, Math.round(Math.abs(free-hinge)/4));
     const strip = (free-hinge)/strips;
     const sourceStrip = (inner-hinge)/strips;
+    const overlap = .4;
+    const xScale = Math.abs(sourceStrip/strip);
+    const lineWidth = Math.abs(strip)+2*overlap;
     context.save();
     context.beginPath();
     context.moveTo(hinge,top);
@@ -53,15 +59,23 @@ import { watchTimelineReveal } from './timeline-reveal.js';
     context.clip();
     for (let i=0;i<strips;i++) {
       const u = (i+.5)/strips;
-      const sourceX = hinge + sourceStrip * (i + direction);
-      const destX = hinge + strip * (i + direction);
-      const sourceStart = sampleTop + (innerTop-top)*u;
+      const sourceX = hinge + sourceStrip * (i + direction) - overlap*xScale;
+      const destX = hinge + strip * (i + direction) - overlap;
+      const sourceStart = mix(top,innerTop,u);
       const sourceEnd = mix(bottom,innerBottom,u);
       const destStart = mix(top,farTop,u);
       const destEnd = mix(bottom,farBottom,u);
-      // Slightly overlap strips within the silhouette so no light appears between them.
-      context.drawImage(texture, sourceX, sourceStart, Math.abs(sourceStrip), sourceEnd-sourceStart,
-        destX-.35, destStart-1, Math.abs(strip)+.8, destEnd-destStart+2);
+      const cleanTop = sourceStart + sampleTop-top;
+      const join = mix(destStart,destEnd,(cleanTop-sourceStart)/(sourceEnd-sourceStart));
+      // Sample clean wood under the garland while moving. The main carvings
+      // map directly to the resting artwork as the leaf reaches its open angle.
+      const capStart = mix(sourceStart,cleanTop-5,reach);
+      const capScale = (cleanTop-capStart)/(join-destStart);
+      context.drawImage(texture, sourceX, capStart-.8*capScale, lineWidth*xScale, cleanTop-capStart+1.4*capScale,
+        destX, destStart-.8, lineWidth, join-destStart+1.4);
+      const bodyScale = (sourceEnd-cleanTop)/(destEnd-join);
+      context.drawImage(texture, sourceX, cleanTop, lineWidth*xScale, sourceEnd-cleanTop+.8*bodyScale,
+        destX, join, lineWidth, destEnd-join+.8);
     }
     context.fillStyle = 'rgba(50, 19, 5, ' + (.14*reach) + ')';
     context.fillRect(Math.min(hinge,free), top, Math.abs(hinge-free), bottom-top);
@@ -85,6 +99,7 @@ import { watchTimelineReveal } from './timeline-reveal.js';
     texture.width = width;
     texture.height = height;
     textureContext.drawImage(image,0,0,width,height);
+    settled = false;
     return true;
   }
   function ease(t) {
@@ -92,10 +107,13 @@ import { watchTimelineReveal } from './timeline-reveal.js';
     return x*x*(3-2*x);
   }
   const schedule = watchTimelineReveal(figure, canvas, {
-    threshold:.3, duration:1740, prepare,
+    threshold:.3, duration:fullyOpenAt+handoffTime, prepare,
     draw(ms) {
-      paint(ease(ms/1450),ease((ms-105)/1450));
-      canvas.style.opacity = String(1-ease((ms-1370)/370));
+      if (!settled) {
+        paint(ease(ms/swingTime),ease((ms-rightDelay)/swingTime));
+        settled = ms >= fullyOpenAt;
+      }
+      canvas.style.opacity = String(1-ease((ms-fullyOpenAt)/handoffTime));
     },
     release() { texture.width = 0; },
   });

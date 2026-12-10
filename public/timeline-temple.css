@@ -23,19 +23,42 @@
 .timeline-frame,.timeline-breeze {opacity:0}
 .timeline-scenery.is-fitted .timeline-frame,.timeline-breeze.is-rendering {opacity:1}
 .timeline-scenery.is-fitted .timeline-reference {opacity:0}
+.timeline-bell-hanger {
+ --bell-height:clamp(6rem,16.5vw,12.5rem);
+ --hanger-length:clamp(.6rem,1.65vw,1.3rem);
+ position:absolute;top:0;left:17%;
+ padding-top:var(--hanger-length);translate:-50% 0;
+}
+.timeline-bell-hanger--right {left:83%}
+.timeline-bell-hanger::before,.timeline-bell-hanger::after {
+ content:"";position:absolute;left:49%;z-index:1;translate:-50% 0;
+}
+.timeline-bell-hanger::before {
+ top:0;width:2px;height:var(--hanger-length);
+ background:linear-gradient(90deg,#644420,#c19b4a 52%,#79561e);
+ box-shadow:1px 0 1px #50331642;
+}
+.timeline-bell-hanger::after {
+ top:calc(var(--hanger-length) - 4px);width:5px;height:7px;
+ border:1px solid #85602c;border-radius:50%;
+ box-shadow:inset 1px 0 #edca86,1px 1px 1px #43280d3d;
+}
 .timeline-thoranam-bell {
- position:absolute;top:clamp(.55rem,2.1vw,2rem);left:16%;
- width:auto;height:clamp(4.75rem,13vw,10rem);
- transform-origin:50% 0;
+ position:relative;display:block;overflow:hidden;
+ width:calc(var(--bell-height) * .265);height:calc(var(--bell-height) * .86);
+ transform-origin:49% 0;
  filter:drop-shadow(2px 4px 3px #54341342);
 }
-.timeline-thoranam-bell--right {left:auto;right:16%}
+.timeline-thoranam-bell img {
+ position:absolute;top:calc(var(--bell-height) * -.14);left:0;
+ width:100%;height:var(--bell-height);
+}
 @media (prefers-reduced-motion:no-preference) {
  .timeline-thoranam-bell {
   --bell-travel:1;
   animation:thoranam-bell 8.4s cubic-bezier(.42,0,.58,1) infinite paused;
  }
- .timeline-thoranam-bell--right {--bell-travel:-.84;animation-duration:9.3s;animation-delay:-3.2s}
+ .timeline-bell-hanger--right .timeline-thoranam-bell {--bell-travel:-.84;animation-duration:9.3s;animation-delay:-3.2s}
  .timeline-scenery.is-breezy .timeline-thoranam-bell {animation-play-state:running}
  @keyframes thoranam-bell {
   0%,100% {transform:rotate(calc(-1.6deg * var(--bell-travel)))}
@@ -47,13 +70,13 @@
 :root[lang=en] .timeline #schedule-title {font-family:var(--italic);font-style:italic;font-weight:400}
 @media (orientation:portrait) {
  .timeline .schedule-intro {padding-top:clamp(8rem,28vw,14rem)}
- .timeline-thoranam-bell {height:clamp(5rem,18vw,8.5rem)}
+ .timeline-bell-hanger {--bell-height:clamp(6.3rem,23vw,11.25rem)}
 }
 @media (max-width:540px) and (orientation:portrait) {
  .timeline.schedule {padding-inline:clamp(1.1rem,8.5vw,3rem)}
  .timeline .timeline-events > .timeline-event:not(#pooja-event) {
   inline-size:25rem;
  }
- .timeline-thoranam-bell {left:10%}
- .timeline-thoranam-bell--right {left:auto;right:10%}
+ .timeline-bell-hanger {left:12%}
+ .timeline-bell-hanger--right {left:88%}
 }
