@@ -94,25 +94,30 @@
  .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{padding-top:calc(var(--stage-height)*.24)}
 }
 
-/* The English heading uses traced outlines of the supplied lettering, not a font guess. */
-.welcome #heading .hero-title-lettering {
- display:none;
- width:min(69vw,37rem,max(16.9rem,calc(var(--stage-height)*.74)));
+@font-face{
+ font-family:"Great Vibes";
+ src:url(art/fonts/great-vibes-latin-400.woff2) format("woff2");
+ font-style:normal;font-weight:400;font-display:swap;
+}
+.hero-title-en{
+ display:grid;justify-items:center;
+ inline-size:max-content;max-inline-size:calc(100vw - 1.5rem);
  position:relative;left:50%;transform:translateX(-50%);
- height:auto;
- max-height:none;
- margin:.32rem 0 .52rem;
+ margin:.32rem 0 .42rem;
+ font-size:min(9.1vw,5.2rem,calc(var(--stage-height)*.113));
 }
-:root[lang=en] .welcome #heading .hero-title-lettering {display:block}
-:root[lang=en] .welcome #heading .hero-title-text {
- position:absolute;
- width:1px;height:1px;
- overflow:hidden;
- clip-path:inset(50%);
- white-space:nowrap;
+.hero-title-main{
+ color:#681823;font:600 1em/1.02 Cormorant,Georgia,serif;
+ letter-spacing:-.035em;overflow-wrap:anywhere;
 }
-@media(max-height:30rem) and (min-aspect-ratio:901/1000){
- .welcome #heading .hero-title-lettering {width:min(68vw,calc(var(--stage-height)*.76));margin-block:.12rem .22rem}
+.hero-title-script{
+ color:#a06017;font:400 1.06em/.93 "Great Vibes",VenueScript,serif;
+ padding-inline:.18em;
+}
+:root[lang=te] .hero-title-en,.hero-title-te{display:none}
+:root[lang=te] .hero-title-te{display:inline}
+@media(max-height:30rem) and (orientation:landscape){
+ .hero-title-en{margin-block:.12rem .2rem;font-size:min(8vw,calc(var(--stage-height)*.103))}
 }
 
 
