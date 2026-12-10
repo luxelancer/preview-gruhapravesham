@@ -17,8 +17,7 @@
   });
   const music = document.querySelector('#entrance-music');
   const musicControl = document.querySelector('#music-control');
-  // The door mix begins with the bell and brings in the original music at 1.25s.
-  const musicCue = atEntrance ? 1.25 : 1.91;
+  const mainMusic = music.src;
   let musicDeadline;
   function reflectMusic(){
     const on = !music.paused && !music.ended && music.readyState >= 2;
@@ -31,12 +30,21 @@
   }
   for(const event of ['play','playing','pause','ended','error']) music.addEventListener(event,reflectMusic);
   new MutationObserver(reflectMusic).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  function seekMusic(time){try { music.currentTime=time; } catch {}}
+  function useMainMusic() {
+    music.loop = true;
+    music.src = mainMusic;
+  }
+  music.addEventListener('ended', () => {
+    if (music.loop || !music.ended) return;
+    // Keep playback on the same element and loop only the standalone track.
+    useMainMusic();
+    music.play().catch(reflectMusic);
+  });
   musicControl.addEventListener('click',()=>{
     clearTimeout(musicDeadline);
     if (!music.paused && !music.ended) music.pause();
     else {
-      if (music.currentTime===0 || music.ended) seekMusic(musicCue);
+      if (!music.loop && (music.currentTime === 0 || music.ended)) useMainMusic();
       music.play().catch(reflectMusic);
     }
   });
@@ -68,6 +76,7 @@
       showDoorArt();
     });
     music.preload = 'auto';
+    music.loop = false;
     music.src = music.dataset.doorMix;
     opening.disabled = false;
     showDoorArt();
@@ -105,7 +114,7 @@
     musicDeadline = setTimeout(() => {
       // If audio is still loading, let the entrance finish without a late bell.
       music.pause();
-      seekMusic(musicCue);
+      useMainMusic();
     }, 850);
     music.play().catch(reflectMusic).finally(() => clearTimeout(musicDeadline));
     if (reduce.matches || !gate.classList.contains('has-door-art')) enter();
