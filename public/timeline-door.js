@@ -107,7 +107,7 @@ import { watchTimelineReveal } from './timeline-reveal.js';
     return x*x*(3-2*x);
   }
   const schedule = watchTimelineReveal(figure, canvas, {
-    threshold:.3, duration:fullyOpenAt+handoffTime, prepare,
+    threshold:.15, duration:fullyOpenAt+handoffTime, scrollLinked:true, prepare,
     draw(ms) {
       if (!settled) {
         paint(ease(ms/swingTime),ease((ms-rightDelay)/swingTime));

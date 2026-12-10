@@ -4,13 +4,15 @@ import { watchTimelineReveal } from './timeline-reveal.js';
   const figure = document.querySelector('.timeline-lunch-art');
   if (!figure || typeof Path2D === 'undefined') return;
   const image = figure.querySelector('img');
-  const canvas = figure.querySelector('canvas');
-  const context = canvas.getContext('2d');
-  if (!context) return;
+  const backdrop = figure.querySelector('.timeline-lunch-backdrop');
+  const flight = figure.querySelector('.timeline-lunch-motion');
+  const ground = backdrop.getContext('2d');
+  const air = flight.getContext('2d');
+  if (!ground || !air) return;
 
   const width = 760, height = 570;
-  const step = 220, dropTime = 310, settleTime = 260;
-  // Crops trace the food in the original 760 × 570 artwork in serving order.
+  const step = 255, dropTime = 375, settleTime = 290, padding = 12;
+  // Silhouettes follow the food in the original 760 × 570 artwork in serving order.
   const portions = [
     // Rice
     [291,232,211,165,'M297 284Q303 269 313 265L316 255 330 249 340 245 355 241 369 236 387 239 400 234 421 240 438 245 455 257 471 270 484 286 491 301 495 324 491 347 484 366 483 380 467 387 449 390Q434 373 415 373Q389 372 373 394L359 391 344 388 334 366 321 342 301 328 294 315 296 299 293 294Z'],
@@ -32,8 +34,13 @@ import { watchTimelineReveal } from './timeline-reveal.js';
   ];
   const leaf = new Image();
   leaf.decoding = 'async';
+  // Rebuild the two parts of the rice mound hidden by the papad and laddu.
+  const riceBase = new Path2D(
+    'M297 307Q308 320 325 330Q340 355 354 377Q368 390 385 380Q410 370 425 377 ' +
+    'Q444 384 465 380Q450 400 426 406Q391 419 355 403Q322 393 306 370Q292 346 297 307Z'
+  );
   const servedAt = (portions.length-1)*step+dropTime;
-  let base, sprites, settling = false;
+  let sprites, landed;
 
   function layer(w,h) {
     const surface = document.createElement('canvas');
@@ -57,58 +64,97 @@ import { watchTimelineReveal } from './timeline-reveal.js';
       '445 143Q476 134 515 137L576 151 621 167 655 187 690 208 683 270 668 318 ' +
       '627 355 565 397 505 421 454 451 409 472 314 481 237 481 167 474 104 455 79 432Z'
     ));
-    const background = layer(width,height);
-    background.drawImage(served.canvas,0,0);
-    background.drawImage(uncovered.canvas,0,0);
-    base = background.canvas;
-    sprites = portions.map(([x,y,w,h,outline]) => {
-      const cutout = layer(w,h);
-      cutout.translate(-x,-y);
-      cutout.clip(new Path2D(outline));
-      cutout.drawImage(served.canvas,0,0);
+    sprites = portions.map(([x,y,w,h,outline],index) => {
+      const left = x-padding, top = y-padding;
+      const cutout = layer(w+padding*2,h+padding*2);
+      const mask = layer(cutout.canvas.width,cutout.canvas.height);
+      const silhouette = new Path2D(outline);
+      mask.translate(-left,-top);
+      mask.filter = 'blur(1.6px)';
+      mask.lineJoin = 'round';
+      mask.lineWidth = 3;
+      mask.stroke(silhouette);
+      mask.fill(silhouette);
+      cutout.drawImage(served.canvas,-left,-top);
+      cutout.globalCompositeOperation = 'destination-in';
+      cutout.drawImage(mask.canvas,0,0);
+      if (index === 0) {
+        const hiddenRice = layer(cutout.canvas.width,cutout.canvas.height);
+        hiddenRice.translate(-left,-top);
+        hiddenRice.drawImage(served.canvas,354,287,64,94,294,313,64,94);
+        hiddenRice.drawImage(served.canvas,348,316,110,49,354,361,110,49);
+        hiddenRice.globalCompositeOperation = 'destination-in';
+        hiddenRice.filter = 'blur(1.6px)';
+        hiddenRice.fill(riceBase);
+        cutout.globalCompositeOperation = 'destination-over';
+        cutout.drawImage(hiddenRice.canvas,0,0);
+      }
       return {x,y,w,h,surface:cutout.canvas};
     });
     const rasterWidth = Math.min(width, Math.max(1, Math.round(figure.clientWidth * Math.min(devicePixelRatio,2))));
-    canvas.width = rasterWidth;
-    canvas.height = Math.round(rasterWidth * height / width);
-    context.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
-    settling = false;
+    for (const context of [ground,air]) {
+      context.canvas.width = rasterWidth;
+      context.canvas.height = Math.round(rasterWidth * height / width);
+      context.setTransform(rasterWidth/width,0,0,context.canvas.height/height,0,0);
+    }
+    ground.drawImage(served.canvas,0,0);
+    ground.drawImage(uncovered.canvas,0,0);
+    landed = 0;
+    flight.hidden = false;
     return true;
   }
 
   function draw(ms) {
-    context.drawImage(base,0,0,width,height);
-    sprites.forEach(({x,y,w,h,surface}, index) => {
-      const t = Math.min(1,(ms - index*step)/dropTime);
-      if (t <= 0) return;
-      if (t === 1) { context.drawImage(surface,x,y); return; }
+    air.clearRect(0,0,width,height);
+    while (landed < sprites.length && ms >= landed*step+dropTime) {
+      const {x,y,surface} = sprites[landed++];
+      ground.drawImage(surface,x-padding,y-padding);
+    }
+    for (let index = landed; index < sprites.length && ms > index*step; index++) {
+      const {x,y,w,h,surface} = sprites[index];
+      const t = (ms-index*step)/dropTime;
+      const fall = Math.min(1,t/.78);
+      const distance = (1-fall*fall)*Math.min(72,38+h*.22);
+      const settling = Math.max(0,(t-.78)/.22);
+      const compression = Math.sin(Math.PI*settling)*(1-settling);
+      const direction = index%2 ? -1 : 1;
+      const contact = fall*fall*(1-settling);
+      const center = x+w/2;
 
-      const fall = Math.min(1,t/.76);
-      const distance = (1-fall*fall) * Math.min(96,44+h*.34);
-      const landing = Math.max(0,(t-.76)/.24);
-      const settle = Math.sin(landing*Math.PI) * (1-landing);
-      const tilt = (index%2 ? -.10 : .10) * (1-fall);
-      context.save();
-      context.globalAlpha = Math.min(1,t*5);
-      context.translate(x+w/2,y+h-distance-settle*4);
-      context.rotate(tilt);
-      context.scale(.96+.04*fall+.035*settle,.97+.03*fall-.06*settle);
-      context.drawImage(surface,-w/2,-h);
-      context.restore();
-    });
+      air.save();
+      air.globalAlpha = contact*.3;
+      air.translate(center,y+h*.82);
+      air.scale(w*(.57-.1*fall),h*.28);
+      const shadow = air.createRadialGradient(0,0,0,0,0,1);
+      shadow.addColorStop(0,'#2c240b');
+      shadow.addColorStop(1,'transparent');
+      air.fillStyle = shadow;
+      air.fillRect(-1,-1,2,2);
+      air.restore();
+
+      air.save();
+      air.globalAlpha = Math.min(1,t*9);
+      air.translate(center+direction*6*(1-fall),y+h-distance);
+      air.rotate(direction*.06*(1-fall));
+      air.scale(1+.022*compression,1-.05*compression);
+      air.drawImage(surface,-w/2-padding,-h-padding);
+      air.restore();
+    }
   }
 
-  const schedule = watchTimelineReveal(figure, canvas, {
+  const schedule = watchTimelineReveal(figure, backdrop, {
     threshold:.34, duration:servedAt+settleTime, prepare,
     draw(elapsed) {
-      if (elapsed < servedAt) draw(elapsed);
-      else {
-        if (!settling) draw(servedAt);
-        settling = true;
-        canvas.style.opacity = String(1-(elapsed-servedAt)/settleTime);
+      if (landed < sprites.length) draw(elapsed);
+      if (elapsed >= servedAt) {
+        backdrop.style.opacity = String(1-(elapsed-servedAt)/settleTime);
       }
     },
-    release() { base = sprites = null; },
+    release() {
+      flight.hidden = true;
+      flight.width = 0;
+      sprites = null;
+    },
   });
   image.addEventListener('load',schedule);
   leaf.addEventListener('load',schedule);

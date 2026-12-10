@@ -1,19 +1,35 @@
 // Keep each illustration ready for a downward pass and rearm it above the fold.
-export function watchTimelineReveal(figure, canvas, {threshold, duration, prepare, draw, release}) {
+export function watchTimelineReveal(figure, canvas, {threshold, duration, scrollLinked = false, prepare, draw, release}) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   let armed = true, prepared = false, previousY = window.scrollY;
   let pending = 0, animation = 0, deadline;
+  let playhead = 0, target = 0, previousFrame = 0;
 
   function reset() {
     clearTimeout(deadline);
     deadline = undefined;
     cancelAnimationFrame(animation);
     animation = 0;
+    playhead = target = previousFrame = 0;
     if (!prepared) return;
     canvas.hidden = true;
     canvas.width = 0;
     release();
     prepared = false;
+  }
+
+  function followScroll(now) {
+    animation = 0;
+    const dt = previousFrame ? Math.min(50, now - previousFrame) : 16;
+    previousFrame = now;
+    const remaining = target - playhead;
+    playhead = remaining < .004 ? target : playhead + remaining * (1 - Math.exp(-dt / 105));
+    draw(playhead * duration);
+    if (playhead >= 1) {
+      armed = false;
+      reset();
+    } else if (playhead < target) animation = requestAnimationFrame(followScroll);
+    else previousFrame = 0;
   }
 
   function play() {
@@ -39,7 +55,7 @@ export function watchTimelineReveal(figure, canvas, {threshold, duration, prepar
     previousY = window.scrollY;
 
     if (top >= viewport) {
-      if (!armed) reset();
+      if (!armed || target) reset();
       armed = true;
       clearTimeout(deadline);
       deadline = undefined;
@@ -55,7 +71,7 @@ export function watchTimelineReveal(figure, canvas, {threshold, duration, prepar
     if (!armed || !height) return;
 
     const readyToPlay = Math.min(bottom,viewport) - Math.max(top,0) >= height * threshold;
-    if (readyToPlay && upward) {
+    if (readyToPlay && upward && !target) {
       armed = false;
       reset();
       return;
@@ -67,7 +83,14 @@ export function watchTimelineReveal(figure, canvas, {threshold, duration, prepar
       canvas.hidden = false;
     }
     if (!readyToPlay) return;
-    if (prepared) play();
+    if (prepared && scrollLinked) {
+      clearTimeout(deadline);
+      deadline = undefined;
+      // Finish as the figure clears the bottom of the viewport, then hold it open.
+      const progress = (viewport - top - height * threshold) / (height * (1 - threshold));
+      target = Math.max(target, Math.min(1, progress));
+      if (!animation && playhead < target) animation = requestAnimationFrame(followScroll);
+    } else if (prepared) play();
     else deadline ??= setTimeout(() => {
       // Keep the finished illustration if an animation asset is slow on this pass.
       armed = false;

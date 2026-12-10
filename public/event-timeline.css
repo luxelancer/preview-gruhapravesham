@@ -175,7 +175,7 @@
  width:100%;
  height:auto;
 }
-.timeline .timeline-event-art:not(.timeline-lunch-art) img,.timeline .timeline-lunch-art {
+.timeline .timeline-event-art:not(.timeline-lunch-art) img,.timeline .timeline-lunch-scene {
  --event-edge-x:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);
  --event-edge-y:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
  -webkit-mask-image:var(--event-edge-x),var(--event-edge-y);
@@ -183,9 +183,9 @@
  mask-image:var(--event-edge-x),var(--event-edge-y);
  mask-composite:intersect;
 }
-.timeline-home-art,.timeline-lunch-art{position:relative}
-.timeline-door-motion,.timeline-lunch-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.timeline-door-motion,.timeline-lunch-motion{display:none}}
+.timeline-home-art,.timeline-lunch-art,.timeline-lunch-scene{position:relative}
+.timeline-door-motion,.timeline-lunch-backdrop,.timeline-lunch-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.timeline-door-motion,.timeline-lunch-backdrop,.timeline-lunch-motion{display:none}}
 
 /* Keep content below the curved shoulders and separated inside every plate. */
 .timeline .timeline-events .timeline-event .timeline-copy {
