@@ -17,7 +17,7 @@
 }
 .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{
  max-width:min(31rem,98%);margin:.4rem auto 0;
- font-size:clamp(.91rem,1.58vw,1.24rem);line-height:1.42;
+ font-size:clamp(.86rem,1.46vw,1.15rem);line-height:1.42;
 }
 .welcome .welcome-copy .date,:root[lang=te] .welcome .welcome-copy .date{
  margin:.48rem auto 0;font-size:clamp(.89rem,1.34vw,1.07rem);line-height:1.38;
@@ -33,7 +33,7 @@
  }
  .welcome h1#heading{font-size:clamp(1.55rem,7.15vw,3.5rem)}
  .welcome .host-names,:root[lang=te] .welcome .host-names{font-size:clamp(1.35rem,5.35vw,2.5rem)}
- .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.87rem,3.42vw,1.1rem)}
+ .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.82rem,3.16vw,1.02rem)}
 
 }
 @media(max-width:22rem) and (max-aspect-ratio:9/10){
@@ -54,7 +54,7 @@
  }
  .welcome h1#heading{font-size:clamp(1.48rem,6.75svh,2.25rem)}
  .welcome .host-names,:root[lang=te] .welcome .host-names{font-size:clamp(1.2rem,4.4svh,1.6rem);margin-top:.18rem}
- .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.82rem,2.9svh,1rem);margin-top:.24rem;line-height:1.28}
+ .welcome .welcome-line,:root[lang=te] .welcome .welcome-line{font-size:clamp(.78rem,2.68svh,.93rem);margin-top:.24rem;line-height:1.28}
  .welcome .welcome-copy .date,:root[lang=te] .welcome .welcome-copy .date{margin-top:.32rem;font-size:.86rem}
  .welcome .card-families,:root[lang=te] .welcome .card-families{
   margin-top:.36rem;display:grid;grid-template-columns:1fr 1fr;gap:0 .5rem;
@@ -137,7 +137,7 @@
 /* A small date seal ties the hero back to the title's burgundy and gold. */
 .welcome .welcome-copy .welcome-line {
  max-width:min(29rem,100%);
- text-wrap:balance;
+ text-wrap:balance;overflow-wrap:anywhere;
 }
 @media (max-width:39rem), (max-width:60rem) and (max-height:30rem) {
  .welcome .welcome-copy,
@@ -145,7 +145,7 @@
   padding-block-end:calc(4.6rem + env(safe-area-inset-bottom,0px));
  }
  .welcome .welcome-copy .welcome-line{
-  font-size:clamp(1.2rem,4.9vw,1.38rem);
+  font-size:clamp(1.11rem,4.53vw,1.28rem);
   line-height:1.3;
  }
 }

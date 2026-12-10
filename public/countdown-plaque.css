@@ -32,6 +32,10 @@
 .muhurtham-divider i::after{position:absolute;right:0;top:0;transform:translateY(-50%);width:.21rem;height:.21rem;background:#b87825;border-radius:50%;content:""}
 .muhurtham-divider i:last-child{transform:scaleX(-1)}
 #count #count-text{color:#743b23;font-size:clamp(.86rem,2.85vw,1.13rem);margin:clamp(1rem,4vw,1.4rem) auto .9rem}
+:root[lang=te] #count #count-text{
+ font-size:clamp(1.3rem,2.65vw,1.68rem);line-height:1.4;
+ text-wrap:balance;overflow-wrap:anywhere;
+}
 .muhurtham-calendar{
  margin-block-start:1rem;
  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3rem;

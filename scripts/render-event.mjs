@@ -43,7 +43,7 @@ function renderPage(html) {
     .replace(/(<a class="muhurtham-calendar" href=")[^"]+/, (_, prefix) =>
       prefix + calendarUrl().replaceAll('&', '&amp;'))
     .replace(/<p id="count-text"[^>]*>[^<]*<\/p>/,
-      `<p id="count-text" data-te="${format('te-IN', shortDate)} · ${ceremony.te} (భారత కాలమానం)">${format('en-GB', shortDate)} · ${ceremony.en} IST</p>`);
+      `<p id="count-text" data-te="${format('te-IN', shortDate)} · ${ceremony.te}">${format('en-GB', shortDate)} · ${ceremony.en} IST</p>`);
 }
 
 function calendarUrl() {
