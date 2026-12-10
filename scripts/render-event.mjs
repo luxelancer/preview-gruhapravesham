@@ -53,7 +53,14 @@ function renderCalendar() {
   const location = (venue.sample ? 'Sample location: ' : '') + venue.address;
   const maps = googleMapsLink(venue.mapsUrl);
   const note = venue.sample ? 'Sample pin only. Check the invitation for confirmed directions.' : 'Directions';
-  const description = [note, maps].filter(Boolean).join('\n');
+  const { housewarming, pooja, lunch } = event.ceremonies;
+  const description = [
+    'Schedule (India Standard Time)',
+    times(housewarming).en + ' — Gruhapravesham',
+    times(pooja).en + ' — Satyanarayana Swamy Pooja',
+    times(lunch).en + ' — Lunch',
+    note, maps,
+  ].filter(Boolean).join('\n');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Luxelancer//Temple Garden Invitation//EN',
     'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + event.uid,
     'DTSTAMP:20261210T080000Z', 'DTSTART:' + start.toISOString().replace(/[-:]/g, '').replace('.000', ''),

@@ -21,12 +21,33 @@ import { rsvpLink } from './rsvp-link.js';
     }
   });
   const deadline = Date.parse(form.dataset.closesAt);
+  let deadlineTimer;
+  function refreshDeadline() {
+    clearTimeout(deadlineTimer);
+    const remaining = deadline - Date.now();
+    form.hidden = remaining <= 0;
+    if (form.hidden) {
+      status.textContent = document.documentElement.lang === 'te'
+        ? 'సమాధానాలు పంపే గడువు ముగిసింది.' : 'RSVPs are now closed.';
+    } else {
+      // Browser timeouts use a signed 32-bit delay.
+      deadlineTimer = setTimeout(refreshDeadline, Math.min(remaining, 2147483647));
+    }
+  }
+  function updateValidity() {
+    const te = document.documentElement.lang === 'te';
+    const { name, attendance } = form.elements;
+    name.setCustomValidity(name.value.trim() ? '' : (te ? 'మీ పేరు నమోదు చేయండి.' : 'Enter your name.'));
+    for (const radio of attendance) {
+      radio.setCustomValidity(attendance.value ? '' : (te ? 'మీరు వస్తున్నారో లేదో ఎంచుకోండి.' : 'Choose whether you’re attending.'));
+    }
+  }
   function render() {
     const te = document.documentElement.lang === 'te';
     form.elements.name.placeholder = te ? 'మీ పేరు నమోదు చేయండి' : 'Enter your name';
     form.elements.message.placeholder = te ? 'మీ సందేశాన్ని రాయండి…' : 'Leave us a note…';
-    form.hidden = Date.now() >= deadline;
-    status.textContent = form.hidden ? (te ? 'సమాధానాలు పంపే గడువు ముగిసింది.' : 'RSVPs are now closed.') : '';
+    updateValidity();
+    refreshDeadline();
   }
   function updateParty(){
     const visible=form.elements.attendance.value==='yes';
@@ -34,6 +55,11 @@ import { rsvpLink } from './rsvp-link.js';
     party.disabled=!visible;
   }
   form.addEventListener('change',updateParty);
+  form.addEventListener('input',updateValidity);
+  window.addEventListener('pageshow',refreshDeadline);
+  document.addEventListener('visibilitychange',() => {
+    if (!document.hidden) refreshDeadline();
+  });
   document.addEventListener('invitationlanguagechange',render);
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -49,8 +75,8 @@ import { rsvpLink } from './rsvp-link.js';
     }, telugu);
     if (link) window.location.assign(link.href);
     else {
-      status.textContent = telugu ? 'పేరు, అతిథుల సంఖ్య సరిచూడండి.' : 'Check your name and guest count.';
-      fields.name.focus();
+      status.textContent = telugu ? 'అతిథుల సంఖ్య 1 నుండి 20 మధ్య ఎంచుకోండి.' : 'Choose a guest count between 1 and 20.';
+      steps[0].focus();
     }
   });
   updateParty();
