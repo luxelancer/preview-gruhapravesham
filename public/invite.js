@@ -92,8 +92,8 @@
     main.classList.remove('synced-arrival');
     main.inert = false;
     root.classList.remove('at-entrance');
-    history.replaceState({...history.state, invitationOpened:true}, '');
     window.scrollTo({top:0,left:0,behavior:'instant'});
+    history.scrollRestoration = 'auto';
     musicControl.hidden = false;
     reflectMusic();
     heading.focus({preventScroll:true});

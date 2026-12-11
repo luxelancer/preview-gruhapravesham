@@ -17,9 +17,16 @@
 </style>
 <script>
  const invitationRoot = document.documentElement;
- if (!location.hash && !history.state?.invitationOpened) invitationRoot.classList.add('at-entrance');
+ const isRefresh = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+ if (!location.hash || isRefresh) {
+   invitationRoot.classList.add('at-entrance');
+   history.scrollRestoration = 'manual';
+ }
  document.addEventListener('DOMContentLoaded', () => {
-   if (document.querySelector('#open:disabled')) invitationRoot.classList.remove('at-entrance');
+   if (invitationRoot.classList.contains('at-entrance') && document.querySelector('#open:disabled')) {
+     invitationRoot.classList.remove('at-entrance');
+     history.scrollRestoration = 'auto';
+   }
  }, {once:true});
 </script>
 <link rel="stylesheet" href="style.css">
