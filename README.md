@@ -17,4 +17,4 @@ Edit `event-config.js` for ceremony times and the calendar end time. Set `siteUr
 
 Run `npm run build` and publish `dist/client/` to a static host. The build also includes a Cloudflare Worker entry point at `dist/server/index.js` for hosting with the `ASSETS` binding. The included audio is the track supplied for this invitation. Confirm usage rights before republishing it elsewhere.
 
-Set `SITE_URL` in the build environment to override `siteUrl` in the prefilled calendar details.
+Set `SITE_URL` in the build environment to override `siteUrl` in the prefilled calendar details and link preview. The preview defaults to the live Hostinger invitation address.

@@ -6,6 +6,8 @@ const localStart = time => event.date + 'T' + time + ':00+05:30';
 const start = new Date(localStart(event.ceremonies.housewarming));
 const calendarTimestamp = date => date.toISOString().replace(/[-:]/g, '').replace('.000', '');
 const timeZone = 'Asia/Kolkata';
+const publicInvitationUrl = 'https://yagna-manasa-housewarming-invitation.luxelancer.com/';
+const escapeAttribute = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 function format(locale, options, date = start) {
   return date.toLocaleString(locale, { timeZone, ...options });
 }
@@ -32,8 +34,21 @@ export function renderEventPage(html) {
   const enDate = format('en-GB', longDate);
   const teDate = format('te-IN', longDate);
   const ceremony = times(event.ceremonies.housewarming);
+  const previewDate = format('te-IN', weekday) + ', ' + format('te-IN', calendarDate).replace(',', '');
+  const description = previewDate + ' · మాయా నిలయం, విశాఖపట్నం. ఆహ్వానం తెరవండి.';
+  const previewUrl = new URL(siteUrl || publicInvitationUrl);
+  previewUrl.search = '';
+  previewUrl.hash = '';
+  if (!previewUrl.pathname.endsWith('/') && !/\.html?$/i.test(previewUrl.pathname)) previewUrl.pathname += '/';
+  const preview = {
+    description,
+    'og:description': description,
+    'og:url': previewUrl.href,
+    'og:image': new URL('art/maya-nilayam-share.jpg', previewUrl).href,
+  };
   return html
-    .replace(/(<meta name="description" content=")[^"]+"/, '$1A housewarming invitation. ' + enDate + '."')
+    .replace(/(<meta (?:name|property)="(description|og:description|og:url|og:image)" content=")[^"]*/g,
+      (_, prefix, key) => prefix + escapeAttribute(preview[key]))
     .replace(/<time data-event="([\w-]+)"[^>]*>[\s\S]*?<\/time>/g, (_, key) => {
       if (key === 'hero-date') {
         const label = options => `<span data-en="${format('en-GB', options)}">${format('te-IN', options)}</span>`;
