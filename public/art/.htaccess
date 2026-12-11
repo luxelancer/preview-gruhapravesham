@@ -1,0 +1,5 @@
+<IfModule mod_headers.c>
+  <Files "maya-nilayam-wide.jpg">
+    Header set Cache-Control "public, max-age=86400, no-transform"
+  </Files>
+</IfModule>

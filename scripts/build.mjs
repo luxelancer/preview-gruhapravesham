@@ -37,6 +37,10 @@ await Promise.all(modules.map(file => rename(client + file, client + modulePath 
 page = page.replace(/(<script src=")([\w-]+\.js)(" type="module"><\/script>)/g,
   (_, prefix, file, suffix) => prefix + modulePath + '/' + file + suffix);
 await writeFile(client + 'index.html', page);
+// Keep a fresh, directly shareable URL for apps that cached the home page's preview.
+const sharePage = page.replace(/(<meta property="og:url" content=")([^"]+)/,
+  (_, prefix, url) => prefix + new URL('invite.html', url).href);
+await writeFile(client + 'invite.html', sharePage);
 await cp('worker/index.js','dist/server/index.js');
 await cp('.openai/hosting.json','dist/.openai/hosting.json');
 await writeFile('dist/server/wrangler.json',JSON.stringify({

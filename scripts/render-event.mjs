@@ -40,14 +40,16 @@ export function renderEventPage(html) {
   previewUrl.search = '';
   previewUrl.hash = '';
   if (!previewUrl.pathname.endsWith('/') && !/\.html?$/i.test(previewUrl.pathname)) previewUrl.pathname += '/';
+  const imageUrl = new URL('art/maya-nilayam-wide.jpg', previewUrl).href;
   const preview = {
     description,
     'og:description': description,
     'og:url': previewUrl.href,
-    'og:image': new URL('art/maya-nilayam-share.jpg', previewUrl).href,
+    'og:image': imageUrl,
+    'og:image:secure_url': imageUrl,
   };
   return html
-    .replace(/(<meta (?:name|property)="(description|og:description|og:url|og:image)" content=")[^"]*/g,
+    .replace(/(<meta (?:name|property)="(description|og:description|og:url|og:image|og:image:secure_url)" content=")[^"]*/g,
       (_, prefix, key) => prefix + escapeAttribute(preview[key]))
     .replace(/<time data-event="([\w-]+)"[^>]*>[\s\S]*?<\/time>/g, (_, key) => {
       if (key === 'hero-date') {
