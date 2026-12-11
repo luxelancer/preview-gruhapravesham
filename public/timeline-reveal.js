@@ -14,7 +14,7 @@ export function watchTimelineReveal(figure, canvas, {threshold, duration, scroll
     if (!prepared) return;
     canvas.hidden = true;
     canvas.width = 0;
-    release();
+    release?.();
     prepared = false;
   }
 

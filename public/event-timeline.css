@@ -187,9 +187,10 @@
  mask-image:var(--event-edge-x),var(--event-edge-y);
  mask-composite:intersect;
 }
-.timeline-home-art,.timeline-lunch-art,.timeline-lunch-scene{position:relative}
-.timeline-door-motion,.timeline-lunch-backdrop,.timeline-lunch-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.timeline-door-motion,.timeline-lunch-backdrop,.timeline-lunch-motion{display:none}}
+.timeline-home-art{position:relative}
+.timeline .timeline-lunch-scene{display:block;position:relative}
+.timeline-door-motion,.timeline-lunch-reveal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.timeline-door-motion,.timeline-lunch-reveal{display:none}}
 
 /* Keep content below the curved shoulders and separated inside every plate. */
 .timeline .timeline-events .timeline-event .timeline-copy {
