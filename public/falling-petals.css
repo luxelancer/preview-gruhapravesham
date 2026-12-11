@@ -4,33 +4,46 @@
  :root:not(.at-entrance) .falling-petals{
   display:block;position:fixed;inset:0;z-index:8;
   overflow:hidden;pointer-events:none;
-  --fall-distance:calc(100vh + 48px);
+  --fall-distance:calc(100vh + 64px);
   animation:petal-layer-in .9s ease-out both;
  }
- @supports(height:100dvh){:root:not(.at-entrance) .falling-petals{--fall-distance:calc(100dvh + 48px)}}
+ @supports(height:100dvh){:root:not(.at-entrance) .falling-petals{--fall-distance:calc(100dvh + 64px)}}
  .falling-petals i{
-  position:absolute;inset-block-start:-24px;inset-inline-start:var(--x);
-  inline-size:var(--size);block-size:calc(var(--size) * 1.45);
-  border-radius:66% 34% 60% 40% / 46% 43% 57% 54%;
-  background:linear-gradient(140deg,#ffdd86 5%,#f4ab37 46%,#a65519 100%);
-  box-shadow:inset 1px 0 0 #fff3d966,0 1px 2px #53240935;
-  animation:petal-fall var(--fall) var(--delay) linear infinite;
+  position:absolute;inset-block-start:-32px;inset-inline-start:var(--x);
+  inline-size:calc(var(--size) * var(--depth,1.2));aspect-ratio:1;
+  animation:petal-fall calc(var(--fall) * .76) var(--delay) linear infinite;
  }
- .falling-petals i:nth-child(even){--sway:-1}
- .falling-petals i:nth-child(3n){
-  background:linear-gradient(140deg,#f9b58c 2%,#d05b5a 53%,#8f243a 100%);
+ .falling-petals i::before{
+  content:"";position:absolute;inset:0;
+  background:url(art/falling-petals.webp) var(--sprite,0 0) / 200% 200% no-repeat;
+  transform-origin:50% 62%;
+  animation:
+   petal-flutter var(--flutter,2.7s) calc(var(--delay) * .8) ease-in-out infinite,
+   petal-sway var(--breeze,3.7s) var(--delay) ease-in-out infinite;
  }
- .falling-petals i:nth-child(3n + 2){
-  background:linear-gradient(140deg,#fff2cd 3%,#efc684 50%,#c98031 100%);
+ .falling-petals i:nth-child(even){
+  --direction:-1;--flutter:3.2s;--breeze:4.9s;--depth:.94;--petal-opacity:.64
  }
+ .falling-petals i:nth-child(4n + 2){--sprite:100% 0}
+ .falling-petals i:nth-child(4n + 3){--sprite:0 100%;--flutter:2.35s}
+ .falling-petals i:nth-child(4n){--sprite:100% 100%;--flutter:3.6s}
+ .falling-petals i:nth-child(5n){--depth:1.34;--sway-distance:21px;--petal-opacity:.88}
  @keyframes petal-layer-in{from{opacity:0}to{opacity:1}}
  @keyframes petal-fall{
-  0%{transform:translate3d(0,0,0) rotate(-32deg);opacity:0}
-  9%,88%{opacity:.8}
-  25%{transform:translate3d(calc(var(--drift)*.25 + var(--sway,1)*9px),calc(var(--fall-distance)*.25),0) rotate(24deg) rotateY(45deg)}
-  50%{transform:translate3d(calc(var(--drift)*.5),calc(var(--fall-distance)*.5),0) rotate(48deg) rotateY(12deg)}
-  75%{transform:translate3d(calc(var(--drift)*.75 - var(--sway,1)*9px),calc(var(--fall-distance)*.75),0) rotate(-12deg) rotateY(52deg)}
-  100%{transform:translate3d(var(--drift),var(--fall-distance),0) rotate(-32deg);opacity:0}
+  from{transform:translate3d(0,0,0);opacity:0}
+  6%,95%{opacity:var(--petal-opacity,.78)}
+  to{transform:translate3d(var(--drift),var(--fall-distance),0);opacity:0}
+ }
+ @keyframes petal-sway{
+  0%,100%{translate:0 0}
+  30%{translate:calc(var(--sway-distance,15px) * var(--direction,1)) -4px}
+  76%{translate:calc(var(--sway-distance,15px) * var(--direction,1) * -.66) 5px}
+ }
+ @keyframes petal-flutter{
+  0%,100%{transform:rotate(-28deg) rotateX(20deg) rotateY(12deg)}
+  27%{transform:rotate(calc(46deg * var(--direction,1))) rotateX(46deg) rotateY(72deg)}
+  54%{transform:rotate(24deg) rotateX(12deg) rotateY(155deg)}
+  78%{transform:rotate(calc(-51deg * var(--direction,1))) rotateX(57deg) rotateY(64deg)}
  }
 }
 

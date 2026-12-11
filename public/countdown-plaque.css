@@ -34,6 +34,7 @@
 .muhurtham-divider i:last-child{transform-origin:left;background:linear-gradient(90deg,#b87825,transparent)}
 .muhurtham-divider i:last-child::after{left:0;right:auto}
 #count .count-caption{color:#743b23;font-size:clamp(.86rem,2.85vw,1.13rem);margin:clamp(1rem,4vw,1.4rem) auto .9rem}
+:root[lang=en] #count #count-text{font-size:clamp(1.12rem,3.75vw,1.46rem);text-wrap:balance}
 :root[lang=te] #count .count-caption{
  font-size:clamp(1.3rem,2.65vw,1.68rem);line-height:1.4;
  text-wrap:balance;overflow-wrap:anywhere;
