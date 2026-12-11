@@ -11,7 +11,7 @@ import { watchTimelineReveal } from './timeline-reveal.js';
   if (!ground || !air) return;
 
   const width = 760, height = 570;
-  const step = 255, dropTime = 375, settleTime = 290, padding = 12;
+  const step = 255, dropTime = 375, padding = 12;
   // Silhouettes follow the food in the original 760 × 570 artwork in serving order.
   const portions = [
     // Rice
@@ -40,7 +40,7 @@ import { watchTimelineReveal } from './timeline-reveal.js';
     'Q444 384 465 380Q450 400 426 406Q391 419 355 403Q322 393 306 370Q292 346 297 307Z'
   );
   const servedAt = (portions.length-1)*step+dropTime;
-  let sprites, landed;
+  let sprites, landed, emptyLeaf, unserved;
 
   function layer(w,h) {
     const surface = document.createElement('canvas');
@@ -54,16 +54,9 @@ import { watchTimelineReveal } from './timeline-reveal.js';
     // Use the full decoded image at a common size regardless of its srcset density.
     const served = layer(width,height);
     served.drawImage(image,0,0,width,height);
-    const uncovered = layer(width,height);
-    uncovered.drawImage(leaf,0,0,width,height);
-    uncovered.globalCompositeOperation = 'destination-in';
-    uncovered.filter = 'blur(5px)';
-    // Retain the original background, cup and outer contour of the leaf.
-    uncovered.fill(new Path2D(
-      'M71 329Q91 276 123 252L183 219Q217 198 255 190L288 177 333 165 393 153 ' +
-      '445 143Q476 134 515 137L576 151 621 167 655 187 690 208 683 270 668 318 ' +
-      '627 355 565 397 505 421 454 451 409 472 314 481 237 481 167 474 104 455 79 432Z'
-    ));
+    emptyLeaf = layer(width,height);
+    emptyLeaf.drawImage(leaf,0,0,width,height);
+    unserved = layer(width,height);
     sprites = portions.map(([x,y,w,h,outline],index) => {
       const left = x-padding, top = y-padding;
       const cutout = layer(w+padding*2,h+padding*2);
@@ -89,7 +82,7 @@ import { watchTimelineReveal } from './timeline-reveal.js';
         cutout.globalCompositeOperation = 'destination-over';
         cutout.drawImage(hiddenRice.canvas,0,0);
       }
-      return {x,y,w,h,surface:cutout.canvas};
+      return {x,y,w,h,silhouette,surface:cutout.canvas};
     });
     const rasterWidth = Math.min(width, Math.max(1, Math.round(figure.clientWidth * Math.min(devicePixelRatio,2))));
     for (const context of [ground,air]) {
@@ -97,18 +90,48 @@ import { watchTimelineReveal } from './timeline-reveal.js';
       context.canvas.height = Math.round(rasterWidth * height / width);
       context.setTransform(rasterWidth/width,0,0,context.canvas.height/height,0,0);
     }
-    ground.drawImage(served.canvas,0,0);
-    ground.drawImage(uncovered.canvas,0,0);
     landed = 0;
+    paintGround();
     flight.hidden = false;
     return true;
   }
 
+  function paintGround() {
+    ground.drawImage(image,0,0,width,height);
+    if (landed === sprites.length) return;
+
+    // Cover only the portions still in flight. A landing reveals the original
+    // pixels in that spot, so the full meal never needs a different ending image.
+    const pending = new Path2D();
+    for (let index = landed; index < sprites.length; index++) {
+      pending.addPath(sprites[index].silhouette);
+    }
+    unserved.clearRect(0,0,width,height);
+    unserved.save();
+    unserved.filter = 'blur(3px)';
+    unserved.lineJoin = 'round';
+    unserved.lineWidth = 16;
+    unserved.stroke(pending);
+    unserved.fill(pending);
+    unserved.filter = 'none';
+    unserved.globalCompositeOperation = 'source-in';
+    unserved.drawImage(emptyLeaf.canvas,0,0);
+    if (landed) {
+      // The rice stays whole until the papad and laddu cover its lower edge.
+      unserved.globalCompositeOperation = 'source-atop';
+      const {x,y,surface} = sprites[0];
+      unserved.drawImage(surface,x-padding,y-padding);
+    }
+    unserved.restore();
+    ground.drawImage(unserved.canvas,0,0);
+  }
+
   function draw(ms) {
     air.clearRect(0,0,width,height);
-    while (landed < sprites.length && ms >= landed*step+dropTime) {
-      const {x,y,surface} = sprites[landed++];
-      ground.drawImage(surface,x-padding,y-padding);
+    const count = Math.min(sprites.length, Math.floor((ms+step-dropTime)/step));
+    if (count > landed) {
+      landed = count;
+      paintGround();
     }
     for (let index = landed; index < sprites.length && ms > index*step; index++) {
       const {x,y,w,h,surface} = sprites[index];
@@ -143,17 +166,14 @@ import { watchTimelineReveal } from './timeline-reveal.js';
   }
 
   const schedule = watchTimelineReveal(figure, backdrop, {
-    threshold:.34, duration:servedAt+settleTime, prepare,
+    threshold:.34, duration:servedAt+100, prepare,
     draw(elapsed) {
       if (landed < sprites.length) draw(elapsed);
-      if (elapsed >= servedAt) {
-        backdrop.style.opacity = String(1-(elapsed-servedAt)/settleTime);
-      }
     },
     release() {
       flight.hidden = true;
       flight.width = 0;
-      sprites = null;
+      sprites = emptyLeaf = unserved = null;
     },
   });
   image.addEventListener('load',schedule);

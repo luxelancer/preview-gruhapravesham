@@ -23,7 +23,9 @@ export function watchTimelineReveal(figure, canvas, {threshold, duration, scroll
     const dt = previousFrame ? Math.min(50, now - previousFrame) : 16;
     previousFrame = now;
     const remaining = target - playhead;
-    playhead = remaining < .004 ? target : playhead + remaining * (1 - Math.exp(-dt / 105));
+    // Keep a fast scroll from pulling the doors through their whole swing at once.
+    const travel = Math.min(dt / 1300, remaining * (1 - Math.exp(-dt / 175)));
+    playhead = remaining < .003 ? target : playhead + travel;
     draw(playhead * duration);
     if (playhead >= 1) {
       armed = false;
@@ -86,8 +88,9 @@ export function watchTimelineReveal(figure, canvas, {threshold, duration, scroll
     if (prepared && scrollLinked) {
       clearTimeout(deadline);
       deadline = undefined;
-      // Finish as the figure clears the bottom of the viewport, then hold it open.
-      const progress = (viewport - top - height * threshold) / (height * (1 - threshold));
+      // Spread the opening across the figure's entry and its travel into view.
+      const distance = Math.max(height * 1.5, viewport * .35);
+      const progress = (viewport - top - height * threshold) / distance;
       target = Math.max(target, Math.min(1, progress));
       if (!animation && playhead < target) animation = requestAnimationFrame(followScroll);
     } else if (prepared) play();
