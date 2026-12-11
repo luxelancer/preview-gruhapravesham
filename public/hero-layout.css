@@ -114,14 +114,14 @@
 }
 
 .hero-home-name{
- margin:clamp(.15rem,1.2svh,.7rem) auto 0;
+ inline-size:max-content;max-inline-size:calc(100vw - 3rem);
+ position:relative;inset-inline-start:50%;translate:-50% 0;
+ margin:clamp(.15rem,1.2svh,.7rem) 0 0;
  color:#681823;-webkit-text-stroke:.02em currentColor;paint-order:stroke fill;
  font:400 clamp(1.28rem,3.48vw,2.2rem)/1.18 var(--font-title);
  letter-spacing:.085em;text-wrap:balance;overflow-wrap:anywhere;
 }
 :root[lang=en] .hero-home-name{
- inline-size:max-content;max-inline-size:calc(100vw - 3rem);
- position:relative;inset-inline-start:50%;translate:-50% 0;margin-inline:0;
  margin-block-start:clamp(.16rem,.6svh,.5rem);
  font-size:clamp(1.6rem,7.25vw,3.2rem);
  font-weight:500;letter-spacing:.025em;
@@ -130,7 +130,7 @@
 }
 :root[lang=te] .hero-home-name{
  font-family:var(--invitation-telugu);
- font-size:clamp(1.45rem,3.9vw,2.5rem);
+ font-size:clamp(1.7rem,5.4vw,2.85rem);
  letter-spacing:.025em;
 }
 @media(max-height:30rem) and (orientation:landscape){
@@ -139,7 +139,7 @@
   margin-block-start:.22rem;
  }
  :root[lang=en] .hero-home-name{font-size:clamp(1.45rem,6.7svh,2.1rem)}
- :root[lang=te] .hero-home-name{font-size:clamp(1.1rem,4.8svh,1.55rem)}
+ :root[lang=te] .hero-home-name{font-size:clamp(1.35rem,5.5svh,1.8rem)}
 }
 
 /* A small date seal ties the hero back to the title's burgundy and gold. */
