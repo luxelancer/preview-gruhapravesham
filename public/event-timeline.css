@@ -33,16 +33,17 @@
 .lotus-outline{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
 @media(prefers-reduced-motion:no-preference){
  .lotus-ready use{stroke-dasharray:1;stroke-dashoffset:1}
- .lotus-ready.motion-in use{
-  animation:lotus-trace .78s var(--petal-delay,0s) cubic-bezier(.32,.08,.28,1) forwards;
+ :root:not(.at-entrance) .lotus-drawing use{
+  animation:lotus-trace 1.55s var(--petal-delay,0s) cubic-bezier(.38,.1,.34,1) forwards;
  }
- .lotus-outline > use:nth-child(2){--petal-delay:.16s}
- .lotus-outline > use:nth-child(3){--petal-delay:.33s}
+ .lotus-outline > use:nth-child(2){--petal-delay:.34s}
+ .lotus-outline > use:nth-child(3){--petal-delay:.69s}
  .timeline-divider.lotus-ready::before,.timeline-divider.lotus-ready::after,
  .muhurtham-divider.lotus-ready > i{scale:0 1}
- .timeline-divider.motion-in::before,.timeline-divider.motion-in::after,
- .muhurtham-divider.motion-in > i{
-  animation:lotus-rules .7s .64s cubic-bezier(.2,.8,.2,1) forwards;
+ :root:not(.at-entrance) .timeline-divider.lotus-drawing::before,
+ :root:not(.at-entrance) .timeline-divider.lotus-drawing::after,
+ :root:not(.at-entrance) .muhurtham-divider.lotus-drawing > i{
+  animation:lotus-rules 1.05s 1.55s cubic-bezier(.24,.7,.25,1) forwards;
  }
  @keyframes lotus-trace{to{stroke-dashoffset:0}}
  @keyframes lotus-rules{to{scale:1 1}}

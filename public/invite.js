@@ -92,6 +92,7 @@
     main.classList.remove('synced-arrival');
     main.inert = false;
     root.classList.remove('at-entrance');
+    history.replaceState({...history.state, invitationOpened:true}, '');
     window.scrollTo({top:0,left:0,behavior:'instant'});
     musicControl.hidden = false;
     reflectMusic();
@@ -145,10 +146,27 @@
     for (const target of document.querySelectorAll('.schedule-intro, .timeline-event, .countdown > *, #invitation-footer > *')) {
       appear.observe(target);
     }
-    for (const lotus of document.querySelectorAll('.lotus-reveal')) {
+
+    const lotuses = document.querySelectorAll('.lotus-reveal');
+    const traceLotus = new IntersectionObserver(entries => {
+      for (const {target,isIntersecting,intersectionRatio} of entries) {
+        // Rearm only after the ornament has left the viewport.
+        if (!isIntersecting) target.classList.remove('lotus-drawing');
+        else if (intersectionRatio >= .6) target.classList.add('lotus-drawing');
+      }
+    }, {threshold:[0,.6]});
+    for (const lotus of lotuses) {
       lotus.classList.add('lotus-ready');
-      appear.observe(lotus);
+      traceLotus.observe(lotus);
     }
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      for (const lotus of lotuses) {
+        lotus.classList.remove('lotus-drawing');
+        traceLotus.unobserve(lotus);
+        traceLotus.observe(lotus);
+      }
+    });
   }
   const target=Date.parse(schedule.querySelector('[data-event="housewarming"]').dateTime);
   const fields=['days','hrs','mins','secs'].map(id=>document.getElementById(id));
