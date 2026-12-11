@@ -31,21 +31,21 @@ function renderPage(html) {
     .replace(/(<meta name="description" content=")[^"]+"/, '$1A housewarming invitation. ' + enDate + '."')
     .replace(/<time data-event="([\w-]+)"[^>]*>[\s\S]*?<\/time>/g, (_, key) => {
       if (key === 'hero-date') {
-        const label = options => `<span data-te="${format('te-IN', options)}">${format('en-GB', options)}</span>`;
+        const label = options => `<span data-en="${format('en-GB', options)}">${format('te-IN', options)}</span>`;
         return `<time data-event="${key}" datetime="${event.date}">${label(weekday)} ${label(calendarDate)}</time>`;
       }
       const time = event.ceremonies[key];
       const isDate = key === 'date';
       if (!isDate && !time) throw new Error('Unknown ceremony ' + key);
       const { en, te } = isDate ? { en: enDate, te: teDate } : times(time);
-      return `<time data-event="${key}" datetime="${isDate ? event.date : localStart(time)}" data-te="${te}${isDate ? '' : ' గంటలకు'}">${en}</time>`;
+      return `<time data-event="${key}" datetime="${isDate ? event.date : localStart(time)}" data-en="${en}">${te}${isDate ? '' : ' గంటలకు'}</time>`;
     })
     .replace(/(<a class="muhurtham-calendar" href=")[^"]+/, (_, prefix) =>
       prefix + calendarUrl().replaceAll('&', '&amp;'))
     .replace(/(<section class="countdown"[^>]*data-event-end=")[^"]+/, (_, prefix) =>
       prefix + localStart(event.calendarEndsAt))
     .replace(/<p id="count-text"[^>]*>[^<]*<\/p>/,
-      `<p id="count-text" class="count-caption" data-count-state="counting" data-te="${format('te-IN', shortDate)} · ${ceremony.te}">${format('en-GB', shortDate)} · ${ceremony.en} IST</p>`);
+      `<p id="count-text" class="count-caption" data-count-state="counting" data-en="${format('en-GB', shortDate)} · ${ceremony.en} IST">${format('te-IN', shortDate)} · ${ceremony.te}</p>`);
 }
 
 function calendarUrl() {

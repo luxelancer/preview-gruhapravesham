@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" translate="no">
+<html lang="te" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#263527">
 <meta name="description" content="A housewarming invitation. Thursday, 24 December 2026.">
-<title>Yagna &amp; Manasa · Gruhapravesham</title>
+<title data-en="Yagna &amp; Manasa · Gruhapravesham">యజ్ఞ – మానస · గృహప్రవేశ ఆహ్వానం</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
  html:not(.at-entrance) #entrance{display:none}
@@ -18,7 +18,6 @@
 <script>
  const invitationRoot = document.documentElement;
  if (!location.hash && !history.state?.invitationOpened) invitationRoot.classList.add('at-entrance');
- invitationRoot.lang = 'te';
  document.addEventListener('DOMContentLoaded', () => {
    if (document.querySelector('#open:disabled')) invitationRoot.classList.remove('at-entrance');
  }, {once:true});
@@ -31,6 +30,7 @@
 <link rel="stylesheet" href="supplied-hero.css">
 <link rel="stylesheet" href="entrance-cue.css">
 <link rel="stylesheet" href="threshold.css">
+<link rel="preload" href="art/fonts/ntr-telugu.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="art/fonts/marcellus-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/fonts/eczar-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/golden-doorway.webp" as="image" fetchpriority="high" media="(max-aspect-ratio: 1/1)">
@@ -75,12 +75,12 @@
  <symbol id="timeline-meal" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 49h54l-3 5H8Zm5-5a22 22 0 0 1 44 0Zm7-6c3-6 7-8 11-9M29 22a3 3 0 1 1 6 0m-10-4c-5-4 4-7 0-12m10 10c-4-5 4-7 1-12m9 15c-4-4 4-6 1-10"/></g></symbol>
 </svg>
 <audio id="entrance-music" src="art/entrance-music.mp3" data-door-mix="art/door-entrance-mix.mp3" preload="none" loop aria-hidden="true"></audio>
-<header class="invitation-controls" aria-label="Invitation controls" data-te-label="ఆహ్వాన నియంత్రణలు">
-<button class="invitation-music" id="music-control" type="button" aria-label="Play background music" hidden>
+<header class="invitation-controls" aria-label="ఆహ్వాన నియంత్రణలు" data-en-label="Invitation controls">
+<button class="invitation-music" id="music-control" type="button" aria-label="సంగీతాన్ని వినండి" hidden>
  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.4V6.5l9-2v10.9M10 17.4c0 1.1-1.3 2.2-2.9 2.5-1.6.3-2.9-.4-2.9-1.5s1.3-2.2 2.9-2.5c1.6-.3 2.9.4 2.9 1.5Zm9-2c0 1.1-1.3 2.2-2.9 2.5-1.6.3-2.9-.4-2.9-1.5s1.3-2.2 2.9-2.5c1.6-.3 2.9.4 2.9 1.5Z"/></svg>
  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></svg>
 </button>
-<div class="language-switch" role="group" aria-label="Invitation language" data-te-label="ఆహ్వాన భాష" hidden>
+<div class="language-switch" role="group" aria-label="ఆహ్వాన భాష" data-en-label="Invitation language" hidden>
  <button type="button" data-language="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
  <button type="button" data-language="te" lang="te" aria-label="తెలుగు" aria-pressed="true">తె</button>
 </div>
@@ -111,7 +111,7 @@
  <i style="--x:81%;--drift:30px;--size:10px;--fall:13s;--delay:-8s"></i>
  <i style="--x:98%;--drift:-55px;--size:12px;--fall:15s;--delay:-3s"></i>
 </div>
-<section class="gate" id="entrance" aria-label="Invitation entrance" data-te-label="ఆహ్వాన ప్రవేశం">
+<section class="gate" id="entrance" aria-label="ఆహ్వాన ప్రవేశం" data-en-label="Invitation entrance">
  <div class="gate-frame">
   <picture class="gate-art" aria-hidden="true">
    <source media="(max-aspect-ratio: 1/1)" srcset="art/golden-doorway.webp" width="900" height="1599">
@@ -149,13 +149,13 @@
      </span>
      <span class="hero-title-te" lang="te">గృహప్రవేశ ఆహ్వానం</span>
     </h1>
-    <h2 class="hero-home-name"><span data-te="మాయా నిలయం">Maya Nilayam</span></h2>
-    <p class="welcome-line" data-te="మా నూతన గృహప్రవేశానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.">Please join us for our Gruhapravesham.</p>
-    <p class="date"><time data-event="hero-date" datetime="2026-12-24"><span data-te="గురువారం">Thursday</span> <span data-te="24 డిసెంబర్, 2026">24 December 2026</span></time></p>
+    <h2 class="hero-home-name"><span data-en="Maya Nilayam">మాయా నిలయం</span></h2>
+    <p class="welcome-line" data-en="Please join us for our Gruhapravesham.">మా నూతన గృహప్రవేశానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.</p>
+    <p class="date"><time data-event="hero-date" datetime="2026-12-24"><span data-en="Thursday">గురువారం</span> <span data-en="24 December 2026">24 డిసెంబర్, 2026</span></time></p>
 
    </div>
   </div>
-  <a class="hero-scroll-cue" href="#schedule" aria-label="Scroll down to the event timeline" data-te-label="కార్యక్రమ వివరాలు చూడటానికి కిందికి వెళ్లండి">
+  <a class="hero-scroll-cue" href="#schedule" aria-label="కార్యక్రమ వివరాలు చూడటానికి కిందికి వెళ్లండి" data-en-label="Scroll down to the event timeline">
    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 8 5 4.5L17 8"/><path d="m7 13 5 4.5L17 13"/></svg>
   </a>
  </section>
@@ -176,10 +176,10 @@
    <span class="timeline-bell-hanger timeline-bell-hanger--right"><span class="timeline-thoranam-bell"><img src="art/timeline-brass-real.webp" alt="" width="212" height="800" loading="lazy" decoding="async"></span></span>
   </div>
   <div class="schedule-intro">
-   <h2 id="schedule-title" tabindex="-1" data-te="కార్యక్రమ వివరాలు">Event Timeline</h2>
-   <p class="label" data-te="గృహప్రవేశ వేడుకల కార్యక్రమం">Our housewarming schedule</p>
+   <h2 id="schedule-title" tabindex="-1" data-en="Event Timeline">కార్యక్రమ వివరాలు</h2>
+   <p class="label" data-en="Our housewarming schedule">గృహప్రవేశ వేడుకల కార్యక్రమం</p>
    <div class="timeline-divider lotus-reveal" aria-hidden="true"><svg class="lotus-outline" viewBox="0 0 72 44"><use href="#lotus-center"/><use href="#lotus-inner"/><use href="#lotus-outer"/></svg></div>
-   <p class="section-date"><time data-event="date" datetime="2026-12-24" data-te="24, డిసెంబర్ 2026, గురువారం">Thursday, 24 December 2026</time></p>
+   <p class="section-date"><time data-event="date" datetime="2026-12-24" data-en="Thursday, 24 December 2026">24, డిసెంబర్ 2026, గురువారం</time></p>
   </div>
   <div class="timeline-sequence">
   <ol class="events timeline-events" role="list">
@@ -187,15 +187,15 @@
     <span class="timeline-medallion" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#timeline-home"/></svg></span>
     <svg class="timeline-plate" viewBox="0 0 240 264" preserveAspectRatio="none" aria-hidden="true"><use href="#timeline-card"/><use href="#timeline-card"/></svg>
     <div class="timeline-copy">
-     <time data-event="housewarming" datetime="2026-12-24T03:24:00+05:30" data-te="తెల్లవారుజామున 3:24 గంటలకు">3:24 AM</time>
-     <h3 data-te="గృహప్రవేశం">Gruhapravesham</h3>
-     <p data-te="శుభ ముహూర్తం">Ceremonial home entry</p>
+     <time data-event="housewarming" datetime="2026-12-24T03:24:00+05:30" data-en="3:24 AM">తెల్లవారుజామున 3:24 గంటలకు</time>
+     <h3 data-en="Gruhapravesham">గృహప్రవేశం</h3>
+     <p data-en="Ceremonial home entry">శుభ ముహూర్తం</p>
      <figure class="timeline-event-art timeline-home-art">
       <img src="art/timeline-home-420.webp"
            srcset="art/timeline-home-420.webp 420w, art/timeline-home-760.webp 760w"
            sizes="(max-width: 23rem) 69vw, 272px"
            width="420" height="315" loading="lazy" decoding="async"
-           alt="Illustration of a brass kalash at a flower-decorated doorway with a white muggu." data-te-alt="పూలతో అలంకరించిన గుమ్మం ముందు ఇత్తడి కలశం, తెల్లని ముగ్గు.">
+           alt="పూలతో అలంకరించిన గుమ్మం ముందు ఇత్తడి కలశం, తెల్లని ముగ్గు." data-en-alt="Illustration of a brass kalash at a flower-decorated doorway with a white muggu.">
       <canvas class="timeline-door-motion" aria-hidden="true" hidden></canvas>
      </figure>
      <svg class="timeline-lotus lotus-outline lotus-reveal" viewBox="0 0 72 44" aria-hidden="true"><use href="#lotus-center"/><use href="#lotus-inner"/><use href="#lotus-outer"/></svg>
@@ -205,16 +205,15 @@
     <span class="timeline-medallion" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#timeline-kalash"/></svg></span>
     <span class="timeline-plate" aria-hidden="true"></span>
     <div class="timeline-copy">
-     <time data-event="pooja" datetime="2026-12-24T06:00:00+05:30" data-te="ఉదయం 6:00 గంటలకు">6:00 AM</time>
-     <h3 data-te="శ్రీ సత్యనారాయణ స్వామి పూజ">Satyanarayana Swamy Pooja</h3>
-     <p data-te="పూజ, దైవాశీస్సులు">Prayer and blessings</p>
+     <time data-event="pooja" datetime="2026-12-24T06:00:00+05:30" data-en="6:00 AM">ఉదయం 6:00 గంటలకు</time>
+     <h3 data-en="Satyanarayana Swamy Pooja">శ్రీ సత్యనారాయణ స్వామి పూజ</h3>
+     <p data-en="Prayer and blessings">పూజ, దైవాశీస్సులు</p>
      <figure class="pooja-portrait">
       <img src="art/sri-satyanarayana-full-480.webp"
            srcset="art/sri-satyanarayana-full-480.webp 480w, art/sri-satyanarayana-full-900.webp 900w"
            sizes="(max-width: 22rem) 245px, (max-width: 42rem) 273px, 296px"
            width="480" height="480" loading="lazy" decoding="async"
-           alt="Full-length painting of Sri Satyanarayana Swamy on a lotus pedestal beneath a golden arch."
-           data-te-alt="బంగారు తోరణం కింద పద్మపీఠంపై నిలిచిన శ్రీ సత్యనారాయణ స్వామి పూర్తి చిత్రం.">
+           alt="బంగారు తోరణం కింద పద్మపీఠంపై నిలిచిన శ్రీ సత్యనారాయణ స్వామి పూర్తి చిత్రం." data-en-alt="Full-length painting of Sri Satyanarayana Swamy on a lotus pedestal beneath a golden arch.">
      </figure>
      <p class="invocation invocation--pooja" lang="te">ఓం శ్రీ సత్యనారాయణాయ నమః</p>
     </div>
@@ -223,16 +222,16 @@
     <span class="timeline-medallion" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#timeline-meal"/></svg></span>
     <svg class="timeline-plate" viewBox="0 0 240 264" preserveAspectRatio="none" aria-hidden="true"><use href="#timeline-card"/><use href="#timeline-card"/></svg>
     <div class="timeline-copy">
-     <time data-event="lunch" datetime="2026-12-24T12:00:00+05:30" data-te="మధ్యాహ్నం 12:00 గంటలకు">12:00 PM</time>
-     <h3 data-te="భోజనం">Lunch</h3>
-     <p data-te="ఆత్మీయ విందు">A meal together</p>
+     <time data-event="lunch" datetime="2026-12-24T12:00:00+05:30" data-en="12:00 PM">మధ్యాహ్నం 12:00 గంటలకు</time>
+     <h3 data-en="Lunch">భోజనం</h3>
+     <p data-en="A meal together">ఆత్మీయ విందు</p>
      <figure class="timeline-event-art timeline-lunch-art">
       <div class="timeline-lunch-scene">
        <img src="art/timeline-lunch-420.webp"
             srcset="art/timeline-lunch-420.webp 420w, art/timeline-lunch-760.webp 760w"
             sizes="(max-width: 23rem) 69vw, 272px"
             width="420" height="315" loading="lazy" decoding="async"
-            alt="Illustration of a traditional meal served on a banana leaf." data-te-alt="అరటి ఆకులో వడ్డించిన సంప్రదాయ భోజనం.">
+            alt="అరటి ఆకులో వడ్డించిన సంప్రదాయ భోజనం." data-en-alt="Illustration of a traditional meal served on a banana leaf.">
        <canvas class="timeline-lunch-backdrop" aria-hidden="true" hidden></canvas>
       </div>
       <canvas class="timeline-lunch-motion" aria-hidden="true" hidden></canvas>
@@ -241,14 +240,14 @@
     </div>
    </li>
   </ol>
-  <a class="muhurtham-calendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Yagna+%26+Manasa%27s+Gruhapravesham&amp;dates=20261223T215400Z%2F20261224T083000Z&amp;stz=Asia%2FKolkata&amp;etz=Asia%2FKolkata&amp;details=Schedule+%28India+Standard+Time%29%0A3%3A24+AM+%E2%80%94+Gruhapravesham%0A6%3A00+AM+%E2%80%94+Satyanarayana+Swamy+Pooja%0A12%3A00+PM+%E2%80%94+Lunch%0ADirections%0Ahttps%3A%2F%2Fmaps.app.goo.gl%2FTgMaNm4RLtqPMRBf6%3Fg_st%3Daw&amp;location=Flat+No.+5011%2C+Al+Raheem+Square%2C+Sector+4%2C+Burma+Colony%2C+Near+Masjid+Junction%2C+Murali+Nagar%2C+Visakhapatnam+530007" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M7.8 3v4M16.2 3v4M3.5 9.5h17m-12 5.5 2.1 2.1 4.7-4.8"/></svg><span data-te="తేదీని క్యాలెండర్‌లో చేర్చుకోండి">Save the Date</span></a>
+  <a class="muhurtham-calendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Yagna+%26+Manasa%27s+Gruhapravesham&amp;dates=20261223T215400Z%2F20261224T083000Z&amp;stz=Asia%2FKolkata&amp;etz=Asia%2FKolkata&amp;details=Schedule+%28India+Standard+Time%29%0A3%3A24+AM+%E2%80%94+Gruhapravesham%0A6%3A00+AM+%E2%80%94+Satyanarayana+Swamy+Pooja%0A12%3A00+PM+%E2%80%94+Lunch%0ADirections%0Ahttps%3A%2F%2Fmaps.app.goo.gl%2FTgMaNm4RLtqPMRBf6%3Fg_st%3Daw&amp;location=Flat+No.+5011%2C+Al+Raheem+Square%2C+Sector+4%2C+Burma+Colony%2C+Near+Masjid+Junction%2C+Murali+Nagar%2C+Visakhapatnam+530007" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M7.8 3v4M16.2 3v4M3.5 9.5h17m-12 5.5 2.1 2.1 4.7-4.8"/></svg><span data-en="Save the Date">తేదీని క్యాలెండర్‌లో చేర్చుకోండి</span></a>
   </div>
  </section>
  <section class="countdown" aria-labelledby="count-title" id="count" data-event-end="2026-12-24T14:00:00+05:30" hidden>
   <h2 id="count-title">
-   <span data-count-state="counting" data-te="శుభ ముహూర్తానికి ఇంకా">Until the Gruhapravesham</span>
-   <span data-count-state="started" data-te="గృహప్రవేశ వేడుక ప్రారంభమైంది" hidden>The Gruhapravesham Has Begun</span>
-   <span data-count-state="complete" data-te="మీ అందరికీ హృదయపూర్వక ధన్యవాదాలు" hidden>Thank You for Celebrating With Us</span>
+   <span data-count-state="counting" data-en="Until the Gruhapravesham">శుభ ముహూర్తానికి ఇంకా</span>
+   <span data-count-state="started" data-en="The Gruhapravesham Has Begun" hidden>గృహప్రవేశ వేడుక ప్రారంభమైంది</span>
+   <span data-count-state="complete" data-en="Thank You for Celebrating With Us" hidden>మీ అందరికీ హృదయపూర్వక ధన్యవాదాలు</span>
   </h2>
   <div class="muhurtham-plaque">
    <svg class="muhurtham-frame" viewBox="0 0 610 196" preserveAspectRatio="none" aria-hidden="true">
@@ -275,24 +274,24 @@
     </defs>
    </svg>
   <div class="clock" id="clock" role="timer" aria-live="off" data-count-state="counting">
-   <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="days" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-te="రోజులు">Days</span></div>
-   <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="hrs" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-te="గంటలు">Hours</span></div>
-   <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="mins" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-te="నిమిషాలు">Minutes</span></div>
-   <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="secs" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-te="సెకన్లు">Seconds</span></div>
+   <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="days" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-en="Days">రోజులు</span></div>
+   <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="hrs" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-en="Hours">గంటలు</span></div>
+   <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="mins" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-en="Minutes">నిమిషాలు</span></div>
+   <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="secs" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-en="Seconds">సెకన్లు</span></div>
   </div>
    <div role="status" aria-atomic="true">
-    <p class="count-caption count-message" data-count-state="started" data-te="మా ఈ ప్రత్యేక రోజున మాతో ఉన్నందుకు ధన్యవాదాలు." hidden>Thank you for sharing this special day with us.</p>
-    <p class="count-caption count-message" data-count-state="complete" data-te="మా గృహప్రవేశ వేడుక ముగిసింది. మా కొత్త ఇంటికి మీ ఆశీస్సులు అందించినందుకు కృతజ్ఞతలు." hidden>Our Gruhapravesham has concluded. We’re grateful for your blessings as we begin life in our new home.</p>
+    <p class="count-caption count-message" data-count-state="started" data-en="Thank you for sharing this special day with us." hidden>మా ఈ ప్రత్యేక రోజున మాతో ఉన్నందుకు ధన్యవాదాలు.</p>
+    <p class="count-caption count-message" data-count-state="complete" data-en="Our Gruhapravesham has concluded. We’re grateful for your blessings as we begin life in our new home." hidden>మా గృహప్రవేశ వేడుక ముగిసింది. మా కొత్త ఇంటికి మీ ఆశీస్సులు అందించినందుకు కృతజ్ఞతలు.</p>
    </div>
    <div class="muhurtham-divider lotus-reveal" aria-hidden="true"><i></i><svg class="lotus-outline" viewBox="0 0 72 44"><use href="#lotus-center"/><use href="#lotus-inner"/><use href="#lotus-outer"/></svg><i></i></div>
   </div>
-  <p id="count-text" class="count-caption" data-count-state="counting" data-te="24 డిసెంబర్ · తెల్లవారుజామున 3:24">24 December · 3:24 AM IST</p>
+  <p id="count-text" class="count-caption" data-count-state="counting" data-en="24 December · 3:24 AM IST">24 డిసెంబర్ · తెల్లవారుజామున 3:24</p>
  </section>
  <section id="location" class="venue-location" aria-labelledby="venue-heading" hidden>
   <div class="venue-paper">
    <h2 id="venue-heading" data-venue-reveal>
     <svg viewBox="0 0 58 36" aria-hidden="true"><path d="M55 27Q31 30 6 14m47 13Q30 22 22 6m26 23Q31 32 13 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 22C13 8 5 9 1 11c5 8 8 11 19 11ZM29 20C31 11 26 5 20 3c-2 7 1 14 9 17ZM26 29C17 23 11 24 4 27c6 5 15 7 22 2Zm13-2c4-9 1-15-3-18-5 8-3 13 3 18Zm-1 3c-5 6-10 7-18 6 4-6 10-8 18-6Z" fill="currentColor"/></svg>
-    <span data-te="వేదిక">Location</span>
+    <span data-en="Location">వేదిక</span>
     <svg viewBox="0 0 58 36" aria-hidden="true"><path d="M55 27Q31 30 6 14m47 13Q30 22 22 6m26 23Q31 32 13 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 22C13 8 5 9 1 11c5 8 8 11 19 11ZM29 20C31 11 26 5 20 3c-2 7 1 14 9 17ZM26 29C17 23 11 24 4 27c6 5 15 7 22 2Zm13-2c4-9 1-15-3-18-5 8-3 13 3 18Zm-1 3c-5 6-10 7-18 6 4-6 10-8 18-6Z" fill="currentColor"/></svg>
    </h2>
    <div class="venue-map-art" aria-hidden="true" data-venue-reveal>
@@ -320,12 +319,12 @@
    </div>
    <div class="venue-details" data-venue-reveal>
     <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31C7 24 1 16 1 11a11 11 0 1 1 22 0c0 5-6 13-11 20Z" fill="currentColor"/><circle cx="12" cy="11" r="4.4" fill="#fff2d6"/></svg>
-    <div><h3 id="venue-place-name">Maya Nilayam</h3><address id="venue-address"></address></div>
+    <div><h3 id="venue-place-name">మాయా నిలయం</h3><address id="venue-address"></address></div>
    </div>
    <div class="venue-action" data-venue-reveal>
-    <a class="venue-maps-button" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 10c0 5-7.2 10.6-7.2 10.6S4.8 15 4.8 10a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.9" r="2.45"/></svg><span data-te="మ్యాప్స్‌లో తెరవండి">Open in Maps</span></a>
-    <button type="button" class="venue-maps-button" disabled hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 10c0 5-7.2 10.6-7.2 10.6S4.8 15 4.8 10a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.9" r="2.45"/></svg><span data-te="మ్యాప్స్‌లో తెరవండి">Open in Maps</span></button>
-    <p class="venue-pending" data-te="ముందస్తు వీక్షణ మాత్రమే · మ్యాప్స్ పిన్ ఇంకా నిర్ధారించబడలేదు." hidden>Design preview only. The Maps pin isn’t confirmed yet.</p>
+    <a class="venue-maps-button" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 10c0 5-7.2 10.6-7.2 10.6S4.8 15 4.8 10a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.9" r="2.45"/></svg><span data-en="Open in Maps">మ్యాప్స్‌లో తెరవండి</span></a>
+    <button type="button" class="venue-maps-button" disabled hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 10c0 5-7.2 10.6-7.2 10.6S4.8 15 4.8 10a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.9" r="2.45"/></svg><span data-en="Open in Maps">మ్యాప్స్‌లో తెరవండి</span></button>
+    <p class="venue-pending" data-en="Design preview only. The Maps pin isn’t confirmed yet." hidden>ముందస్తు వీక్షణ మాత్రమే · మ్యాప్స్ పిన్ ఇంకా నిర్ధారించబడలేదు.</p>
    </div>
   </div>
  </section>
@@ -337,7 +336,7 @@
     <circle class="mug-line" pathLength="1" cx="627" cy="581" r="473" transform="rotate(-90 627 581)"/>
     <circle class="mug-line" pathLength="1" cx="627" cy="581" r="490" transform="rotate(90 627 581)"/><path class="mug-line" pathLength="1" fill="#f8e6c7" d="M627 120 C589 82 603 65 627 29 C651 65 665 82 627 120Z" transform="rotate(0 627 581)"/><path class="mug-line" pathLength="1" fill="#f8e6c7" d="M627 120 C589 82 603 65 627 29 C651 65 665 82 627 120Z" transform="rotate(45 627 581)"/><path class="mug-line" pathLength="1" fill="#f8e6c7" d="M627 120 C589 82 603 65 627 29 C651 65 665 82 627 120Z" transform="rotate(90 627 581)"/><path class="mug-line" pathLength="1" fill="#f8e6c7" d="M627 120 C589 82 603 65 627 29 C651 65 665 82 627 120Z" transform="rotate(135 627 581)"/><path class="mug-line" pathLength="1" fill="#f8e6c7" d="M627 120 C589 82 603 65 627 29 C651 65 665 82 627 120Z" transform="rotate(180 627 581)"/><path class="mug-line" pathLength="1" fill="#f8e6c7" d="M627 120 C589 82 603 65 627 29 C651 65 665 82 627 120Z" transform="rotate(225 627 581)"/><path class="mug-line" pathLength="1" fill="#f8e6c7" d="M627 120 C589 82 603 65 627 29 C651 65 665 82 627 120Z" transform="rotate(270 627 581)"/><path class="mug-line" pathLength="1" fill="#f8e6c7" d="M627 120 C589 82 603 65 627 29 C651 65 665 82 627 120Z" transform="rotate(315 627 581)"/></g></g></svg>
   <div class="footer-cattle">
-   <img class="footer-cattle-image" src="art/cow-and-calf.webp" alt="An illustrated cow and calf standing together" data-te-alt="పక్కపక్కన నిలిచిన ఆవు, దూడల చిత్రం" width="640" height="550" loading="lazy" decoding="async">
+   <img class="footer-cattle-image" src="art/cow-and-calf.webp" alt="పక్కపక్కన నిలిచిన ఆవు, దూడల చిత్రం" data-en-alt="An illustrated cow and calf standing together" width="640" height="550" loading="lazy" decoding="async">
    <img class="footer-grass footer-grass--back" src="art/footer-grass.webp" alt="" width="640" height="111" loading="lazy" decoding="async">
    <img class="footer-grass footer-grass--cow" src="art/footer-grass.webp" alt="" width="640" height="111" loading="lazy" decoding="async">
    <img class="footer-grass footer-grass--calf" src="art/footer-grass.webp" alt="" width="640" height="111" loading="lazy" decoding="async">
@@ -352,15 +351,15 @@
    <div class="footer-silk">
     <div class="footer-copy">
       <section class="card-families" aria-labelledby="bless-heading">
-       <h2 id="bless-heading" data-te="వీరి ఆశీస్సులతో">With the blessings of</h2>
-       <p><span data-te="శ్రీ కామిరెడ్డి వెంకటరావు">Sri Kamireddy Venkata Rao</span><br><span data-te="శ్రీమతి కామిరెడ్డి వెంకటలక్ష్మి">Smt. Kamireddy Venkatalakshmi</span></p>
-       <p><span data-te="శ్రీ చల్లా రమేష్">Sri Challa Ramesh</span><br><span data-te="శ్రీమతి చల్లా వెంకట లక్ష్మి">Smt. Challa Venkata Lakshmi</span></p>
+       <h2 id="bless-heading" data-en="With the blessings of">వీరి ఆశీస్సులతో</h2>
+       <p><span data-en="Sri Kamireddy Venkata Rao">శ్రీ కామిరెడ్డి వెంకటరావు</span><br><span data-en="Smt. Kamireddy Venkatalakshmi">శ్రీమతి కామిరెడ్డి వెంకటలక్ష్మి</span></p>
+       <p><span data-en="Sri Challa Ramesh">శ్రీ చల్లా రమేష్</span><br><span data-en="Smt. Challa Venkata Lakshmi">శ్రీమతి చల్లా వెంకట లక్ష్మి</span></p>
       </section>
-     <p class="footer-note" data-te="మీ రాక కోసం ఆత్మీయంగా ఎదురుచూస్తున్నాము.">We look forward to welcoming you.</p>
+     <p class="footer-note" data-en="We look forward to welcoming you.">మీ రాక కోసం ఆత్మీయంగా ఎదురుచూస్తున్నాము.</p>
     </div>
     <div class="footer-signature">
     <svg class="footer-flourish" viewBox="0 0 64 23" fill="none" aria-hidden="true" focusable="false"><path d="M9 17C2 21-1 12 6 9C14 5 32 17 45 17C60 17 66 7 56 3C49 0 46 8 51 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <p class="sign" data-te="యజ్ఞ – మానస">Yagna &amp; Manasa</p>
+    <p class="sign" data-en="Yagna &amp; Manasa">యజ్ఞ – మానస</p>
     <svg class="footer-flourish footer-flourish--mirror" viewBox="0 0 64 23" fill="none" aria-hidden="true" focusable="false"><path d="M9 17C2 21-1 12 6 9C14 5 32 17 45 17C60 17 66 7 56 3C49 0 46 8 51 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </div>
    </div>

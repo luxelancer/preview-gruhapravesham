@@ -16,6 +16,14 @@ test('Worker rejects requests to the retired RSVP endpoint', async () => {
   assert.equal((await worker.fetch(request, {})).status, 404);
 });
 
+test('The initial invitation HTML contains Telugu before any JavaScript runs', async () => {
+  const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /<html lang="te"/);
+  assert.match(html, /class="welcome-line" data-en="Please join us for our Gruhapravesham\.">మా నూతన గృహప్రవేశానికి/);
+  assert.match(html, /id="schedule-title"[^>]*data-en="Event Timeline">కార్యక్రమ వివరాలు<\/h2>/);
+  assert.match(html, /id="count-text"[^>]*data-en="[^"]+">[^<]*డిసెంబర్/);
+});
+
 test('Save the Date links to Google Calendar with the event prefilled', async () => {
   const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
   const [, href] = html.match(/class="muhurtham-calendar" href="([^"]+)"/);
