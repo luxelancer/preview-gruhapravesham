@@ -16,11 +16,24 @@
  :root[lang=te] .welcome .welcome-copy .date time{padding-inline:.58em}
 }
 .welcome .invocation.invocation--hero {
- font-size:clamp(1.3rem,2.15vw,1.6rem);
+ display:flex;
+ align-items:baseline;
+ justify-content:center;
+ gap:.32em;
+ font-size:clamp(1.2rem,1.98vw,1.48rem);
  line-height:1.25;
  color:#522d1e;
  text-wrap:balance;
  overflow-wrap:anywhere;
+}
+.invocation--hero .invocation-bars {
+ flex:none;
+ font:400 .78em/1 var(--font-title),serif;
+ white-space:nowrap;
+ color:#7a481e;
+}
+@media (max-width:430px) and (orientation:portrait) {
+ .welcome .welcome-copy > .invocation--hero{margin-inline:-4vw}
 }
 :root[lang=te] #schedule .schedule-intro .label {
  font-size:clamp(1.4rem,2.45vw,1.85rem);

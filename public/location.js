@@ -12,7 +12,7 @@ const preview = ['localhost','127.0.0.1'].includes(location.hostname) &&
 if (ready || preview) {
   function renderAddress() {
     const te = document.documentElement.lang === 'te';
-    place.textContent = venue.sample ? (te ? 'నమూనా స్థలం' : 'Sample location') : (te ? 'మా కొత్త ఇల్లు' : 'Our New Home');
+    place.textContent = venue.sample ? (te ? 'నమూనా స్థలం' : 'Sample location') : (te ? 'మాయా నిలయం' : 'Maya Nilayam');
     address.textContent = ready ? (te && venue.addressTe.trim() ? venue.addressTe : venue.address) :
       (te ? 'చిరునామా ఇంకా నిర్ధారించబడలేదు.' : 'Venue address to be confirmed.');
   }
