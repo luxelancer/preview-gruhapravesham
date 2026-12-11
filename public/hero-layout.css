@@ -88,11 +88,14 @@
  inline-size:max-content;max-inline-size:calc(100vw - 1.5rem);
  position:relative;left:50%;translate:-50% 0;
 }
+.hero-intro-en,.hero-connector-en{
+ color:var(--teak);
+ -webkit-text-stroke:.036em currentColor;paint-order:stroke fill;
+}
 .hero-intro-en{
  margin:.42rem 0 .32rem;
- color:#6e411f;
- font:400 clamp(.72rem,2.45vw,1.02rem)/1.35 var(--font-title);
- letter-spacing:.15em;text-transform:uppercase;text-wrap:balance;
+ font:400 clamp(.8rem,2.6vw,1.08rem)/1.35 var(--font-title);
+ letter-spacing:.08em;text-transform:uppercase;text-wrap:balance;
 }
 .hero-title-en{
  display:block;
@@ -102,7 +105,7 @@
 }
 .hero-connector-en{
  margin:.22rem auto 0;
- color:#60381b;font:italic 500 clamp(1rem,3.65vw,1.55rem)/1.2 VenueScript,Georgia,serif;
+ font:italic 500 clamp(1.12rem,3.95vw,1.65rem)/1.2 VenueScript,Georgia,serif;
 }
 :root[lang=te] :is(.hero-intro-en,.hero-title-en,.hero-connector-en),
 :root[lang=en] .welcome-copy > .welcome-line[lang=te],.hero-title-te{display:none}
@@ -110,7 +113,7 @@
 @media(max-height:30rem) and (orientation:landscape){
  .hero-intro-en{margin-block:.18rem .16rem}
  .hero-title-en{font-size:min(calc(.78rem + 6.85vw),calc(.5rem + 9.8svh))}
- .hero-connector-en{font-size:1rem}
+ .hero-connector-en{font-size:1.1rem}
 }
 
 .hero-home-name{
