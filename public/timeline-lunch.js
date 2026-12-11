@@ -20,7 +20,7 @@ import { watchTimelineReveal } from './timeline-reveal.js';
   const servedAt = lead + (portions.length - 1) * step + servingTime;
   const leaf = new Image(), atlas = new Image();
   leaf.decoding = atlas.decoding = 'async';
-  let settled, preview, served, lastProgress;
+  let atlasRequested = false, settled, preview, served, lastProgress;
 
   function maskLayer() {
     const surface = document.createElement('canvas');
@@ -39,8 +39,14 @@ import { watchTimelineReveal } from './timeline-reveal.js';
 
   function prepare() {
     if (!leaf.src) leaf.src = 'art/timeline-lunch-leaf.webp';
-    if (!atlas.src) atlas.src = 'art/timeline-lunch-matte.png';
-    if ([image,leaf,atlas].some(asset => !asset.complete || !asset.naturalWidth)) return false;
+    if (!atlasRequested) {
+      atlasRequested = true;
+      // A CDN can change PNG transparency, which would reveal the wrong areas.
+      import('./timeline-lunch-mask.js').then(({default:source}) => { atlas.src = source; }).catch(() => {});
+    }
+    if ([image,leaf,atlas].some(asset => !asset.complete || !asset.naturalWidth) ||
+      atlas.naturalWidth !== columns * tileWidth ||
+      atlas.naturalHeight !== Math.ceil((portions.length + 1) / columns) * tileHeight) return false;
     settled ??= maskLayer();
     preview ??= maskLayer();
     if (!settled || !preview) return false;
