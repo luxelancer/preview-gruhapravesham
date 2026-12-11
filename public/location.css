@@ -21,7 +21,39 @@
 @container (max-width:10rem){
  .venue-location h2 svg{display:none}
 }
-.venue-map-art{display:block;width:100%;height:auto;margin:.36rem auto 0;max-width:40.625rem}
+.venue-map-art{position:relative;width:100%;aspect-ratio:650 / 405;margin:.36rem auto 0;max-width:40.625rem}
+.venue-map-art img,.venue-map-overlay{display:block;width:100%;height:100%}
+.venue-map-overlay{position:absolute;inset:0;pointer-events:none}
+.venue-pin-ripple{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .venue-map-pin,.venue-pin-shadow,.venue-pin-ripple{transform-box:view-box;transform-origin:454px 185px}
+ .venue-map-pending .venue-route-trace{stroke-dasharray:1;stroke-dashoffset:1}
+ .venue-map-pending :is(.venue-map-pin,.venue-pin-shadow){opacity:0}
+ .venue-map-arrived .venue-route-trace{
+  animation:venue-route-draw 1.25s .12s cubic-bezier(.42,.06,.36,1) both;
+ }
+ .venue-map-arrived .venue-map-pin{animation:venue-pin-land .88s .91s both}
+ .venue-map-arrived .venue-pin-shadow{animation:venue-pin-shadow .64s .97s ease-out both}
+ .venue-map-arrived .venue-pin-ripple{animation:venue-pin-ripple .72s 1.47s ease-out both}
+ @keyframes venue-route-draw{
+  from{stroke-dasharray:1;stroke-dashoffset:1}
+  to{stroke-dasharray:1;stroke-dashoffset:0}
+ }
+ @keyframes venue-pin-land{
+  0%{opacity:0;transform:translateY(-44px) rotate(-7deg) scale(.95);animation-timing-function:cubic-bezier(.46,.03,.86,.68)}
+  58%{opacity:1;transform:scale(1.045,.94);animation-timing-function:ease-out}
+  79%{opacity:1;transform:translateY(-5px) rotate(2deg) scale(.99,1.02);animation-timing-function:ease-in-out}
+  100%{opacity:1;transform:none}
+ }
+ @keyframes venue-pin-shadow{
+  from{opacity:0;scale:1.6 1.1}
+  to{opacity:.22;scale:1}
+ }
+ @keyframes venue-pin-ripple{
+  from{opacity:.48;scale:.54}
+  to{opacity:0;scale:1.55}
+ }
+}
 .venue-details{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:clamp(.6rem,3vw,1.2rem);margin:0 auto;max-width:33rem;padding-inline:clamp(.32rem,3vw,1rem)}
 .venue-details>svg{width:100%;height:auto;color:var(--venue-red);margin-block-start:.18rem}
 .venue-details h3{color:#6d2419;font:500 clamp(1.33rem,5vw,2rem)/1.18 var(--font-utility),sans-serif;margin:0 0 .33rem}

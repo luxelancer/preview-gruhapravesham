@@ -2,7 +2,6 @@
  <defs>
   <radialGradient id="wash" cx="49%" cy="50%" r="50%"><stop offset="0" stop-color="white"/><stop offset=".7" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
   <mask id="soft"><rect width="650" height="405" fill="url(#wash)"/></mask>
-  <linearGradient id="pin" x2=".8" y2="1"><stop stop-color="#a74932"/><stop offset="1" stop-color="#79271c"/></linearGradient>
   <g id="roads" fill="none" stroke-linecap="round" stroke-linejoin="round">
    <path d="M-25 226 78 257l88 27 113 42 142 59 140 41M0 127l103-15 82-19 64-10m-44-156 54 79 44 49 74 47 119 58 101 52 79 32M531-22 490 64l-51 104-46 113-40 120M217-20l18 74 9 58 4 68-9 61-28 71-52 83M616 35l-36 64-41 86-46 98-51 132" stroke-width="13"/>
    <path d="m13 178 113-3 87 3 35 2 53-5 47 1 45 9 46 13 107 45 102 45M103 31l20 99 17 52-2 44-11 48-26 58-42 67M174 10l7 71 8 51 1 57-14 54-20 38-30 63-10 46m139-140 53 10 72 24 62 29 50 18 116 44M285 27l71 22 51 27 62 31 77 42 88 42M311 87l12 41-16 53-31 62-24 76-15 77M415 36l-37 69-17 48-16 48-32 54-22 56-34 94M506 6l76 48 67 22M487 78l73 34 81 42" stroke-width="7"/>
@@ -20,9 +19,4 @@
   <use href="#roads" stroke="#fff5dc"/>
   <g fill="#82934c" opacity=".28"><path d="m149 143 6-7 8 7-5 8h-8zm60-17 8-7 7 7-3 13-8 8-6-10zm339 141 9-8 8 9-3 9-7 5-8-6z"/><circle cx="219" cy="149" r="3"/><circle cx="158" cy="156" r="3"/><circle cx="552" cy="283" r="3"/></g>
  </g>
- <path d="M149 378c8-18 33-14 52-18 47-11 60-35 77-66 20-39 34-50 63-51 43-2 72 1 100-37 7-9 9-15 13-23" fill="none" stroke="#fff7e6" stroke-width="9" stroke-linecap="round"/>
- <path d="M149 378c8-18 33-14 52-18 47-11 60-35 77-66 20-39 34-50 63-51 43-2 72 1 100-37 7-9 9-15 13-23" fill="none" stroke="#963823" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="3 9"/>
- <ellipse cx="149" cy="378" rx="4.6" ry="7.7" fill="#963823" transform="rotate(27 149 378)"/>
- <path d="M454 185c-13-18-35-46-35-65a35 35 0 0 1 70 0c0 19-22 47-35 65Z" fill="url(#pin)" stroke="#fff4df" stroke-width="3.5"/>
- <path d="m435 120 19-17 19 17-4 5-3-3v16h-9v-10h-6v10h-9v-16l-3 3Z" fill="#fff6e7"/>
 </svg>

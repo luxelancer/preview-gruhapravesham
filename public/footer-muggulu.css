@@ -12,9 +12,9 @@
 .footer-muggulu{
  grid-area:1/1;display:block;pointer-events:none;
  width:min(94%,clamp(15rem,88vw,30rem));height:auto;
- color:#a66924;opacity:.32;
+ color:#ad6c25;opacity:.41;
 }
-.footer-muggulu :is(.mug-centre,.mug-weave){opacity:.69}
+.footer-muggulu :is(.mug-centre,.mug-weave){opacity:.76}
 .muggulu-footer .footer-cattle{
  position:relative;grid-area:1/1;z-index:1;
  width:min(100%,clamp(10.75rem,50vw,16rem));margin:0;

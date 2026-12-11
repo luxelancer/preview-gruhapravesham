@@ -28,12 +28,18 @@ if (ready || preview) {
   section.hidden = false;
   if(preview && location.hash === '#location') section.scrollIntoView({behavior:'instant'});
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const map = section.querySelector('.venue-map-art');
+    map.classList.add('venue-map-pending');
     const view = new IntersectionObserver(entries=>{
-      for (const item of entries) if(item.isIntersecting) {
-        if(!item.target.matches(':focus-within')) item.target.classList.add('motion-in');
-        view.unobserve(item.target);
+      for (const {target,isIntersecting,intersectionRatio} of entries) {
+        if (!isIntersecting) continue;
+        if (target === map) {
+          if (intersectionRatio < .48) continue;
+          target.classList.replace('venue-map-pending','venue-map-arrived');
+        } else if (!target.matches(':focus-within')) target.classList.add('motion-in');
+        view.unobserve(target);
       }
-    },{threshold:.15});
+    },{threshold:[0,.15,.48]});
     section.querySelectorAll('[data-venue-reveal]').forEach(element=>view.observe(element));
   }
 }
