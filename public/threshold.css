@@ -28,10 +28,13 @@
  :is(.synced-arrival,.hero-replaying) .welcome-copy > .invocation--hero{
   animation:threshold-type-in .7s var(--hero-reveal-delay,0s) cubic-bezier(.2,.75,.24,1) both;
  }
- :is(.synced-arrival,.hero-replaying) :is(.hero-title-main,.hero-title-script,.hero-title-te){
+ :is(.synced-arrival,.hero-replaying) :is(.hero-intro-en,.hero-connector-en){
+  animation:threshold-type-in .7s var(--hero-reveal-delay,0s) cubic-bezier(.2,.75,.24,1) both;
+ }
+ :is(.synced-arrival,.hero-replaying) :is(.hero-title-en,.hero-title-te){
   animation:threshold-type-in 1s calc(var(--hero-reveal-delay,0s) + .15s) cubic-bezier(.2,.75,.24,1) both;
  }
- :is(.synced-arrival,.hero-replaying) .hero-title-script{animation-delay:calc(var(--hero-reveal-delay,0s) + .32s)}
+ :is(.synced-arrival,.hero-replaying) .hero-connector-en{animation-delay:calc(var(--hero-reveal-delay,0s) + .32s)}
  :is(.synced-arrival,.hero-replaying) .hero-home-name{
   animation:threshold-type-in .8s calc(var(--hero-reveal-delay,0s) + .54s) cubic-bezier(.2,.75,.24,1) both;
  }

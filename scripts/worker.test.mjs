@@ -19,7 +19,7 @@ test('Worker rejects requests to the retired RSVP endpoint', async () => {
 test('The initial invitation HTML contains Telugu before any JavaScript runs', async () => {
   const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.match(html, /<html lang="te"/);
-  assert.match(html, /class="welcome-line" data-en="Please join us for our Gruhapravesham\.">మా నూతన గృహప్రవేశానికి/);
+  assert.match(html, /class="welcome-line" lang="te">మా నూతన గృహప్రవేశానికి/);
   assert.match(html, /id="schedule-title"[^>]*data-en="Event Timeline">కార్యక్రమ వివరాలు<\/h2>/);
   assert.match(html, /id="count-text"[^>]*data-en="[^"]+">[^<]*డిసెంబర్/);
 });
