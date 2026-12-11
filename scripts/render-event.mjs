@@ -6,8 +6,6 @@ const localStart = time => event.date + 'T' + time + ':00+05:30';
 const start = new Date(localStart(event.ceremonies.housewarming));
 const calendarTimestamp = date => date.toISOString().replace(/[-:]/g, '').replace('.000', '');
 const timeZone = 'Asia/Kolkata';
-const fallbackShareUrl = 'https://preview-gruhapravesham.vercel.app/';
-const escapeAttribute = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 function format(locale, options, date = start) {
   return date.toLocaleString(locale, { timeZone, ...options });
 }
@@ -34,19 +32,8 @@ export function renderEventPage(html) {
   const enDate = format('en-GB', longDate);
   const teDate = format('te-IN', longDate);
   const ceremony = times(event.ceremonies.housewarming);
-  const shareUrl = new URL(siteUrl || fallbackShareUrl);
-  shareUrl.search = '';
-  shareUrl.hash = '';
-  if (!shareUrl.pathname.endsWith('/') && !/\.html?$/i.test(shareUrl.pathname)) shareUrl.pathname += '/';
-  const social = {
-    'og:description': 'Join us at Maya Nilayam for our Gruhapravesham on ' + enDate + '.',
-    'og:url': shareUrl.href,
-    'og:image': new URL('art/housewarming-share.jpg', shareUrl).href,
-  };
   return html
     .replace(/(<meta name="description" content=")[^"]+"/, '$1A housewarming invitation. ' + enDate + '."')
-    .replace(/(<meta property="(og:description|og:url|og:image)" content=")[^"]*/g, (_, prefix, key) =>
-      prefix + escapeAttribute(social[key]))
     .replace(/<time data-event="([\w-]+)"[^>]*>[\s\S]*?<\/time>/g, (_, key) => {
       if (key === 'hero-date') {
         const label = options => `<span data-en="${format('en-GB', options)}">${format('te-IN', options)}</span>`;
