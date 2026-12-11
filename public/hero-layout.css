@@ -69,7 +69,9 @@
 /* Keep longer family names centred in the clear wall, away from the altar props. */
 @media(max-aspect-ratio:9/10){
  .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{
-  width:min(65%,32rem);padding-top:calc(var(--stage-height)*.20);
+  /* On tall screens only the floor extends. Keep the copy aligned to the original wall. */
+  --portrait-copy-height:min(var(--stage-height),calc(100vw / var(--hero-ratio)));
+  width:min(65%,32rem);padding-top:calc(var(--portrait-copy-height)*.20);
  }
  .welcome .card-families,:root[lang=te] .welcome .card-families{
   max-width:100%;overflow-wrap:normal;font-size:clamp(.82rem,2.26vw,1.04rem);
@@ -81,7 +83,7 @@
  .welcome .card-families p{margin-block:0}
 }
 @media (min-aspect-ratio:3/5) and (max-aspect-ratio:9/10){
- .welcome .welcome-copy,:root[lang=te] .welcome .welcome-copy{padding-top:calc(var(--stage-height)*.24)}
+ :root[lang=te] .welcome .welcome-copy{padding-top:calc(var(--portrait-copy-height)*.24)}
 }
 
 .hero-intro-en,.hero-title-en{
@@ -126,23 +128,32 @@
 }
 :root[lang=en] .hero-home-name{
  margin-block-start:clamp(.16rem,.6svh,.5rem);
- font-size:clamp(1.6rem,7.25vw,3.2rem);
+ font-size:clamp(1.55rem,min(8.45vw,8.4svh),5.2rem);
  font-weight:500;letter-spacing:.025em;
  -webkit-text-stroke:.025em currentColor;
  text-shadow:0 1px 4px #fff3cfb3;
 }
 :root[lang=te] .hero-home-name{
  font-family:var(--invitation-telugu);
- font-size:clamp(1.7rem,5.4vw,2.85rem);
- letter-spacing:.025em;
+ font-size:clamp(1.8rem,min(9.65vw,8.4svh),5.2rem);
+ letter-spacing:.02em;
 }
 @media(max-height:30rem) and (orientation:landscape){
  .hero-home-name{
   font-size:clamp(1.12rem,4.8svh,1.55rem);
   margin-block-start:.22rem;
  }
- :root[lang=en] .hero-home-name{font-size:clamp(1.45rem,6.7svh,2.1rem)}
- :root[lang=te] .hero-home-name{font-size:clamp(1.35rem,5.5svh,1.8rem)}
+ :root[lang=en] .hero-home-name{font-size:clamp(1.55rem,8.1svh,2.75rem)}
+ :root[lang=te] .hero-home-name{font-size:clamp(1.55rem,7.8svh,2.6rem)}
+}
+@media(max-aspect-ratio:9/10){
+ :root[lang=en] .welcome .invocation--hero{
+  inline-size:max-content;max-inline-size:calc(100vw - 4.5rem);
+  position:relative;inset-inline-start:50%;translate:-50% 0;margin-inline:0;
+ }
+ .hero-intro-en{margin-block:.25rem .22rem}
+ .hero-connector-en{margin-block-start:.13rem}
+ :root[lang=en] .hero-home-name{margin-block-start:.12rem;letter-spacing:-.012em}
 }
 
 /* A small date seal ties the hero back to the title's burgundy and gold. */
@@ -191,6 +202,9 @@
 }
 @media (orientation:portrait) {
  .welcome .welcome-copy {inset-block-start:clamp(12px,2.8svh,27px)}
+}
+@media (max-aspect-ratio:9/10) {
+ .welcome .welcome-copy {inset-block-start:clamp(3px,1.35svh,16px)}
 }
 @media (max-height:30rem) and (orientation:landscape) {
  .welcome .welcome-copy {inset-block-start:clamp(5px,2svh,10px)}
