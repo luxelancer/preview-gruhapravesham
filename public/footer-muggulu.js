@@ -26,11 +26,15 @@
   const observer = new IntersectionObserver(([entry]) => {
     inView=entry.isIntersecting;
     footer.classList.toggle('muggulu-in-view',inView);
-    if (inView) {
-      footer.classList.add('muggulu-drawn');
-      queue();
+    if (!inView) {
+      footer.classList.remove('muggulu-drawn');
+      cancelAnimationFrame(frame);
+      frame=0;
+      return;
     }
-  });
+    if (entry.intersectionRatio >= .42) footer.classList.add('muggulu-drawn');
+    queue();
+  }, {threshold:[0,.42]});
   observer.observe(vignette);
   window.addEventListener('scroll',queue,{passive:true});
   window.addEventListener('resize',queue,{passive:true});

@@ -32,11 +32,13 @@ if (ready || preview) {
     map.classList.add('venue-map-pending');
     const view = new IntersectionObserver(entries=>{
       for (const {target,isIntersecting,intersectionRatio} of entries) {
-        if (!isIntersecting) continue;
         if (target === map) {
-          if (intersectionRatio < .48) continue;
-          target.classList.replace('venue-map-pending','venue-map-arrived');
-        } else if (!target.matches(':focus-within')) target.classList.add('motion-in');
+          if (!isIntersecting) map.classList.replace('venue-map-arrived','venue-map-pending');
+          else if (intersectionRatio >= .48) map.classList.replace('venue-map-pending','venue-map-arrived');
+          continue;
+        }
+        if (!isIntersecting) continue;
+        if (!target.matches(':focus-within')) target.classList.add('motion-in');
         view.unobserve(target);
       }
     },{threshold:[0,.15,.48]});
