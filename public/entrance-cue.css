@@ -1,6 +1,7 @@
 /* Artwork coordinates keep the hinges registered to the closed scene. */
 #entrance{
  position:fixed;inset:0;z-index:10;overflow:hidden;isolation:isolate;
+ background:#41221b;
  --ratio:2;
  --walk-scale:2.65;
  --cover-art:url(art/golden-pavilion.webp);
@@ -43,19 +44,7 @@
 }
 .door-open:focus-visible{outline:2px solid #fff0c7;outline-offset:-4px}
 .door-open:disabled{pointer-events:none}
-.door-open-label{display:none}
-#entrance:not(.has-door-art) .door-open{
- inset:60% auto auto 50%;translate:-50% -50%;
- min-block-size:2.75rem;max-inline-size:90%;
- padding:.42rem clamp(1.05rem,6vw,2.1rem);border:1px solid #ffebba;border-radius:999px;
- color:#4b1321;background:linear-gradient(145deg,#fff0c4,#eec67d);
- font:500 1.05rem/1.2 var(--font-utility);
- box-shadow:0 .32rem 1rem #26071085;
-}
-#entrance:not(.has-door-art) .door-open:focus-visible{outline-offset:4px}
-#entrance:not(.has-door-art) .door-open-label{display:flex;align-items:center;gap:.55rem}
-.door-open-label [lang=te]{font:400 1.35rem/1 var(--invitation-telugu)}
-.door-open-label svg{width:.9rem;height:.9rem;flex:none}
+#entrance:not(.has-door-art) .door-open{inset:0}
 #entrance:not(.has-door-art) .door-tap-cue{display:none}
 .door-tap-cue{
  position:absolute;inset:66% auto auto 50%;translate:-50% -50%;
