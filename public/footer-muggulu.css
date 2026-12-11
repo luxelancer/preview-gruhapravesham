@@ -138,10 +138,10 @@
 }
 #invitation-footer .footer-silk .sign{
  color:#f6cf7c;margin:0;min-width:0;text-wrap:balance;
- font:italic 600 clamp(1.8rem,8.5vw,3.35rem)/1.18 VenueScript,Georgia,serif;
+ font:italic 600 clamp(2.1rem,10vw,4.15rem)/1.18 VenueScript,Georgia,serif;
 }
 :root[lang=te] #invitation-footer .footer-silk .sign{
- font:400 clamp(1.85rem,7.8vw,3rem)/1.24 var(--invitation-telugu),sans-serif;
+ font:400 clamp(2.15rem,9.4vw,3.75rem)/1.24 var(--invitation-telugu),sans-serif;
 }
 @media(max-width:35rem){
  .muggulu-footer .card-families{grid-template-columns:1fr;gap:.65rem}
@@ -154,6 +154,10 @@
  filter:drop-shadow(0 1px 1px #3f0a10);
 }
 .footer-flourish--mirror{transform:scaleX(-1)}
+@media(max-width:23rem){
+ .footer-signature{gap:.32rem}
+ .footer-flourish{flex-basis:clamp(.9rem,5vw,1.25rem)}
+}
 
 @media(prefers-reduced-motion:no-preference){
  .footer-signature-ready .sign{opacity:0}
