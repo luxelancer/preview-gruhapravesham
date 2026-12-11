@@ -137,11 +137,17 @@
  height:1px;background:linear-gradient(90deg,transparent,#dfae678f,transparent);
 }
 #invitation-footer .footer-silk .sign{
- color:#f6cf7c;margin:0;min-width:0;text-wrap:balance;
+ position:relative;color:#f6cf7c;margin:0;min-width:0;text-wrap:balance;
  font:italic 600 clamp(2.1rem,10vw,4.15rem)/1.18 VenueScript,Georgia,serif;
 }
 :root[lang=te] #invitation-footer .footer-silk .sign{
  font:400 clamp(2.15rem,9.4vw,3.75rem)/1.24 var(--invitation-telugu),sans-serif;
+}
+.signature-baseline{display:inline-block;inline-size:0;block-size:0}
+.signature-ink{
+ position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible;
+ opacity:0;pointer-events:none;
+ fill:none;stroke:currentColor;stroke-width:.022em;stroke-linecap:round;stroke-linejoin:round;
 }
 @media(max-width:35rem){
  .muggulu-footer .card-families{grid-template-columns:1fr;gap:.65rem}
@@ -160,22 +166,28 @@
 }
 
 @media(prefers-reduced-motion:no-preference){
- .footer-signature-ready .sign{opacity:0}
  .footer-signature-ready::before{scale:0 1}
  .footer-signature-ready .footer-flourish path{stroke-dasharray:1;stroke-dashoffset:1}
- .signature-in-view .sign{
-  animation:signature-arrive .95s .12s cubic-bezier(.22,.72,.25,1) both;
- }
  .signature-in-view::before{
   animation:signature-divider .78s cubic-bezier(.22,.72,.25,1) both;
  }
  .signature-in-view .footer-flourish path{
   animation:signature-stroke .8s .32s cubic-bezier(.32,.1,.28,1) both;
  }
- @keyframes signature-arrive{
-  from{opacity:0;translate:0 .52rem}
-  to{opacity:1;translate:0 0}
- }
  @keyframes signature-divider{to{scale:1 1}}
  @keyframes signature-stroke{to{stroke-dashoffset:0}}
+
+ .signature-ink-ready .signature-name{opacity:0}
+ .signature-ink-ready.signature-in-view .signature-ink{animation:signature-trace 4s linear both}
+ .signature-ink-ready.signature-in-view .signature-name{animation:signature-fill 4s linear both}
+ @keyframes signature-trace{
+  0%,1.5%{opacity:0;stroke-dasharray:0 .85em}
+  4%{opacity:.55;stroke-dasharray:.11em .74em}
+  18%,55%{opacity:1;stroke-dasharray:.85em 0}
+  65%,100%{opacity:0;stroke-dasharray:.85em 0}
+ }
+ @keyframes signature-fill{
+  0%,55%{opacity:0}
+  65%,100%{opacity:1}
+ }
 }
