@@ -19,6 +19,7 @@
   const musicControl = document.querySelector('#music-control');
   const mainMusic = music.src;
   let musicDeadline;
+  let resumeMusic = false;
   function reflectMusic(){
     const on = !music.paused && !music.ended && music.readyState >= 2;
     const te = document.documentElement.lang === 'te';
@@ -34,18 +35,48 @@
     music.loop = true;
     music.src = mainMusic;
   }
+  const pageIsActive = () => !document.hidden && document.hasFocus();
+  function playMusic() {
+    if (!pageIsActive()) {
+      resumeMusic = true;
+      return Promise.resolve();
+    }
+    return music.play().catch(reflectMusic);
+  }
+  function pauseInactiveMusic() {
+    if (music.paused || music.ended) return;
+    resumeMusic = true;
+    music.pause();
+  }
+  function syncMusicFocus() {
+    if (!pageIsActive()) {
+      pauseInactiveMusic();
+      return;
+    }
+    if (!resumeMusic) return;
+    resumeMusic = false;
+    // The opening bell belongs to the doorway. Skip its remainder after entry.
+    if (!music.loop && gate.hidden) useMainMusic();
+    playMusic();
+  }
+  window.addEventListener('blur',pauseInactiveMusic);
+  window.addEventListener('pagehide',pauseInactiveMusic);
+  window.addEventListener('focus',syncMusicFocus);
+  window.addEventListener('pageshow',syncMusicFocus);
+  document.addEventListener('visibilitychange',syncMusicFocus);
   music.addEventListener('ended', () => {
     if (music.loop || !music.ended) return;
     // Keep playback on the same element and loop only the standalone track.
     useMainMusic();
-    music.play().catch(reflectMusic);
+    playMusic();
   });
   musicControl.addEventListener('click',()=>{
     clearTimeout(musicDeadline);
+    resumeMusic = false;
     if (!music.paused && !music.ended) music.pause();
     else {
       if (!music.loop && (music.currentTime === 0 || music.ended)) useMainMusic();
-      music.play().catch(reflectMusic);
+      playMusic();
     }
   });
   reflectMusic();
@@ -117,7 +148,7 @@
       music.pause();
       useMainMusic();
     }, 850);
-    music.play().catch(reflectMusic).finally(() => clearTimeout(musicDeadline));
+    playMusic().finally(() => clearTimeout(musicDeadline));
     if (reduce.matches || !gate.classList.contains('has-door-art')) enter();
     else startVisual();
   }

@@ -1,11 +1,10 @@
 import {mkdir,cp,readFile,writeFile,rm} from 'node:fs/promises';
-import { renderEventFiles } from './render-event.mjs';
-await renderEventFiles();
+import { renderEventPage } from './render-event.mjs';
+let page = renderEventPage(await readFile('public/index.html', 'utf8'));
 await rm('dist',{recursive:true,force:true});
 for (const dir of ['dist/server','dist/.openai']) await mkdir(dir,{recursive:true});
 await cp('public','dist/client',{recursive:true});
 const client = 'dist/client/';
-let page = await readFile(client + 'index.html', 'utf8');
 
 async function bundle(pattern, output, tag, separator) {
   const tags = [...page.matchAll(pattern)];

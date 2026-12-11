@@ -6,6 +6,8 @@ const localStart = time => event.date + 'T' + time + ':00+05:30';
 const start = new Date(localStart(event.ceremonies.housewarming));
 const calendarTimestamp = date => date.toISOString().replace(/[-:]/g, '').replace('.000', '');
 const timeZone = 'Asia/Kolkata';
+const fallbackShareUrl = 'https://preview-gruhapravesham.vercel.app/';
+const escapeAttribute = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 function format(locale, options, date = start) {
   return date.toLocaleString(locale, { timeZone, ...options });
 }
@@ -19,7 +21,12 @@ function times(time) {
   };
 }
 
-function renderPage(html) {
+export function renderEventPage(html) {
+  const configured = process.env.SITE_URL?.trim() || event.siteUrl;
+  const siteUrl = configured ? new URL(configured) : null;
+  if (siteUrl && (!['http:', 'https:'].includes(siteUrl.protocol) || siteUrl.username || siteUrl.password)) {
+    throw new Error('SITE_URL must be a public HTTP or HTTPS address.');
+  }
   const calendarDate = { day: 'numeric', month: 'long', year: 'numeric' };
   const weekday = { weekday: 'long' };
   const longDate = { ...weekday, ...calendarDate };
@@ -27,8 +34,19 @@ function renderPage(html) {
   const enDate = format('en-GB', longDate);
   const teDate = format('te-IN', longDate);
   const ceremony = times(event.ceremonies.housewarming);
+  const shareUrl = new URL(siteUrl || fallbackShareUrl);
+  shareUrl.search = '';
+  shareUrl.hash = '';
+  if (!shareUrl.pathname.endsWith('/') && !/\.html?$/i.test(shareUrl.pathname)) shareUrl.pathname += '/';
+  const social = {
+    'og:description': 'Join us at Maya Nilayam for our Gruhapravesham on ' + enDate + '.',
+    'og:url': shareUrl.href,
+    'og:image': new URL('art/housewarming-share.jpg', shareUrl).href,
+  };
   return html
     .replace(/(<meta name="description" content=")[^"]+"/, '$1A housewarming invitation. ' + enDate + '."')
+    .replace(/(<meta property="(og:description|og:url|og:image)" content=")[^"]*/g, (_, prefix, key) =>
+      prefix + escapeAttribute(social[key]))
     .replace(/<time data-event="([\w-]+)"[^>]*>[\s\S]*?<\/time>/g, (_, key) => {
       if (key === 'hero-date') {
         const label = options => `<span data-en="${format('en-GB', options)}">${format('te-IN', options)}</span>`;
@@ -41,14 +59,14 @@ function renderPage(html) {
       return `<time data-event="${key}" datetime="${isDate ? event.date : localStart(time)}" data-en="${en}">${te}${isDate ? '' : ' గంటలకు'}</time>`;
     })
     .replace(/(<a class="muhurtham-calendar" href=")[^"]+/, (_, prefix) =>
-      prefix + calendarUrl().replaceAll('&', '&amp;'))
+      prefix + calendarUrl(siteUrl).replaceAll('&', '&amp;'))
     .replace(/(<section class="countdown"[^>]*data-event-end=")[^"]+/, (_, prefix) =>
       prefix + localStart(event.calendarEndsAt))
     .replace(/<p id="count-text"[^>]*>[^<]*<\/p>/,
       `<p id="count-text" class="count-caption" data-count-state="counting" data-en="${format('en-GB', shortDate)} · ${ceremony.en} IST">${format('te-IN', shortDate)} · ${ceremony.te}</p>`);
 }
 
-function calendarUrl() {
+function calendarUrl(siteUrl) {
   const location = (venue.sample ? 'Sample location: ' : '') + venue.address;
   const maps = googleMapsLink(venue.mapsUrl);
   const note = venue.sample ? 'Sample pin only. Check the invitation for confirmed directions.' : 'Directions';
@@ -60,7 +78,7 @@ function calendarUrl() {
     times(housewarming).en + ' — Gruhapravesham',
     times(pooja).en + ' — Satyanarayana Swamy Pooja',
     times(lunch).en + ' — Lunch',
-    note, maps, event.siteUrl && new URL(event.siteUrl).href,
+    note, maps, siteUrl?.href,
   ].filter(Boolean).join('\n');
   // The render entry point preserves template fields when opened from mobile.
   const url = new URL('https://calendar.google.com/calendar/render');
@@ -78,6 +96,6 @@ function calendarUrl() {
 export async function renderEventFiles() {
   const page = 'public/index.html';
   const original = await readFile(page, 'utf8');
-  const html = renderPage(original);
+  const html = renderEventPage(original);
   if (html !== original) await writeFile(page, html);
 }
