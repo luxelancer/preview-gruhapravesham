@@ -1,7 +1,7 @@
 /* The live hero stays in place behind the opening. Only the foreground moves. */
 @media(prefers-reduced-motion:no-preference){
- #entrance.is-opening{background:transparent;animation:door-fade 3.45s ease-in-out both}
- #entrance.is-opening .gate-frame{animation:door-walk 2.8s .65s cubic-bezier(.42,0,.25,1) both}
+ #entrance.is-opening{background:transparent;animation:door-fade 4s ease-in-out both}
+ #entrance.is-opening .gate-frame{animation:door-walk 3.25s .75s cubic-bezier(.42,0,.25,1) both}
  @supports (clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%)){
   .gate.is-opening .gate-art{
    clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
@@ -13,9 +13,9 @@
   }
   .gate.is-opening .portal{
    visibility:visible;box-shadow:inset 0 0 36px 12px #311d1399;
-   animation:door-shadow 2.25s .6s ease-out both;
+   animation:door-shadow 2.7s .7s ease-out both;
   }
-  .gate.is-opening .leaf{visibility:visible;animation:door-hinge 2.15s .1s cubic-bezier(.32,.06,.22,1) both}
+  .gate.is-opening .leaf{visibility:visible;animation:door-hinge 2.65s .1s cubic-bezier(.32,.06,.22,1) both}
  }
  @keyframes door-hinge{from{transform:rotateY(0deg)}to{transform:rotateY(var(--open-angle))}}
  @keyframes door-walk{
@@ -24,7 +24,7 @@
  }
  @keyframes door-shadow{from{opacity:1}to{opacity:0}}
  @keyframes door-fade{0%,55%{opacity:1}100%{opacity:0}}
- .synced-arrival{--hero-reveal-delay:1.28s}
+ .synced-arrival{--hero-reveal-delay:1.52s}
  :is(.synced-arrival,.hero-replaying) .welcome-copy > .invocation--hero{
   animation:threshold-type-in .7s var(--hero-reveal-delay,0s) cubic-bezier(.2,.75,.24,1) both;
  }

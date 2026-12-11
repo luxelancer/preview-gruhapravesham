@@ -101,7 +101,7 @@
     main.classList.add('synced-arrival');
     gate.classList.add('is-opening');
     // Complete the reveal even if the browser cancels the animation.
-    openingTimer = setTimeout(enter, 4000);
+    openingTimer = setTimeout(enter, 4600);
   }
   gate.addEventListener('animationend', event => {
     if (event.target === gate && event.animationName === 'door-fade') enter();
