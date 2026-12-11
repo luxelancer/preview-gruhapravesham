@@ -36,6 +36,15 @@
     queue();
   }, {threshold:[0,.42]});
   observer.observe(vignette);
+  const signature = footer.querySelector('.footer-signature');
+  if (signature) {
+    signature.classList.add('footer-signature-ready');
+    const revealSignature = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) signature.classList.remove('signature-in-view');
+      else if (entry.intersectionRatio >= .55) signature.classList.add('signature-in-view');
+    }, {threshold:[0,.55]});
+    revealSignature.observe(signature);
+  }
   window.addEventListener('scroll',queue,{passive:true});
   window.addEventListener('resize',queue,{passive:true});
   reduce.addEventListener?.('change',queue);

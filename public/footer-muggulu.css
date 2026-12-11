@@ -129,7 +129,7 @@
 }
 .footer-signature{
  position:relative;display:flex;align-items:center;justify-content:center;
- gap:clamp(.62rem,1.8vw,1.55rem);margin:clamp(.95rem,2.4vw,1.4rem) 0 0;
+ gap:clamp(.42rem,1.8vw,1.55rem);margin:clamp(.95rem,2.4vw,1.4rem) 0 0;
  padding-block-start:clamp(.85rem,2.4vw,1.35rem);
 }
 .footer-signature::before{
@@ -137,11 +137,11 @@
  height:1px;background:linear-gradient(90deg,transparent,#dfae678f,transparent);
 }
 #invitation-footer .footer-silk .sign{
- color:#fff4de;margin:0;min-width:0;text-wrap:balance;
- font:italic 600 clamp(1.65rem,2.8vw,2.48rem)/1.14 VenueScript,Georgia,serif;
+ color:#f6cf7c;margin:0;min-width:0;text-wrap:balance;
+ font:italic 600 clamp(1.8rem,8.5vw,3.35rem)/1.18 VenueScript,Georgia,serif;
 }
 :root[lang=te] #invitation-footer .footer-silk .sign{
- font:400 clamp(1.6rem,2.4vw,2.25rem)/1.22 var(--invitation-telugu),sans-serif;
+ font:400 clamp(1.85rem,7.8vw,3rem)/1.24 var(--invitation-telugu),sans-serif;
 }
 @media(max-width:35rem){
  .muggulu-footer .card-families{grid-template-columns:1fr;gap:.65rem}
@@ -149,8 +149,29 @@
  .muggulu-footer .card-families p+p{border:0}
 }
 .footer-flourish{
- flex:0 1 clamp(1.9rem,4.4vw,3.85rem);width:clamp(1.9rem,4.4vw,3.85rem);
+ flex:0 1 clamp(1.45rem,4.4vw,3.85rem);width:clamp(1.45rem,4.4vw,3.85rem);
  max-width:17%;height:auto;color:#f3c872;
  filter:drop-shadow(0 1px 1px #3f0a10);
 }
 .footer-flourish--mirror{transform:scaleX(-1)}
+
+@media(prefers-reduced-motion:no-preference){
+ .footer-signature-ready .sign{opacity:0}
+ .footer-signature-ready::before{scale:0 1}
+ .footer-signature-ready .footer-flourish path{stroke-dasharray:1;stroke-dashoffset:1}
+ .signature-in-view .sign{
+  animation:signature-arrive .95s .12s cubic-bezier(.22,.72,.25,1) both;
+ }
+ .signature-in-view::before{
+  animation:signature-divider .78s cubic-bezier(.22,.72,.25,1) both;
+ }
+ .signature-in-view .footer-flourish path{
+  animation:signature-stroke .8s .32s cubic-bezier(.32,.1,.28,1) both;
+ }
+ @keyframes signature-arrive{
+  from{opacity:0;translate:0 .52rem}
+  to{opacity:1;translate:0 0}
+ }
+ @keyframes signature-divider{to{scale:1 1}}
+ @keyframes signature-stroke{to{stroke-dashoffset:0}}
+}
