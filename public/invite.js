@@ -145,6 +145,10 @@
     for (const target of document.querySelectorAll('.schedule-intro, .timeline-event, .countdown > *, #invitation-footer > *')) {
       appear.observe(target);
     }
+    for (const lotus of document.querySelectorAll('.lotus-reveal')) {
+      lotus.classList.add('lotus-ready');
+      appear.observe(lotus);
+    }
   }
   const target=Date.parse(schedule.querySelector('[data-event="housewarming"]').dateTime);
   const fields=['days','hrs','mins','secs'].map(id=>document.getElementById(id));

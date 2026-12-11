@@ -29,9 +29,10 @@
 :root[lang=te] #count .clock-label{font:400 clamp(.81rem,3.45vw,1.32rem)/1.15 var(--invitation-telugu),sans-serif}
 .muhurtham-divider{display:flex;align-items:center;justify-content:center;gap:.45rem;color:#b27325;margin:.12rem auto 0;max-width:84%}
 .muhurtham-divider svg{width:clamp(1.55rem,7vw,3.8rem);height:auto}
-.muhurtham-divider i{height:1px;width:29%;position:relative;background:linear-gradient(90deg,transparent,#b87825)}
+.muhurtham-divider i{height:1px;width:29%;position:relative;transform-origin:right;background:linear-gradient(90deg,transparent,#b87825)}
 .muhurtham-divider i::after{position:absolute;right:0;top:0;transform:translateY(-50%);width:.21rem;height:.21rem;background:#b87825;border-radius:50%;content:""}
-.muhurtham-divider i:last-child{transform:scaleX(-1)}
+.muhurtham-divider i:last-child{transform-origin:left;background:linear-gradient(90deg,#b87825,transparent)}
+.muhurtham-divider i:last-child::after{left:0;right:auto}
 #count .count-caption{color:#743b23;font-size:clamp(.86rem,2.85vw,1.13rem);margin:clamp(1rem,4vw,1.4rem) auto .9rem}
 :root[lang=te] #count .count-caption{
  font-size:clamp(1.3rem,2.65vw,1.68rem);line-height:1.4;
