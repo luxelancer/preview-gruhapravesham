@@ -16,7 +16,6 @@
 }
 #count .muhurtham-frame use:nth-of-type(2){stroke-width:1.3}
 #count .muhurtham-frame use:last-of-type{stroke:#be8e53;stroke-width:.85;opacity:.57}
-#count .muhurtham-dial{filter:drop-shadow(0 .12rem .16rem #88561b20)}
 
 /* No inset poster: soften the ornaments into the full-width page paper. */
 .card > .venue-location{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(1.3rem,4.5vw,3.2rem) clamp(2.5rem,5vw,4rem)}
