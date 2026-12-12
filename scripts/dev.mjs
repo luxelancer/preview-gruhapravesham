@@ -5,7 +5,7 @@ import {Readable} from 'node:stream';
 import worker from '../worker/index.js';
 import { loadInvitationData, renderEventPage } from './render-event.mjs';
 const root=resolve('public');
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.mp3':'audio/mpeg'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.ico':'image/x-icon','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.mp3':'audio/mpeg'};
 const ASSETS={async fetch(request){
   const pathname = new URL(request.url).pathname;
   if (['/', '/index.html', '/invite.html'].includes(pathname)) {
