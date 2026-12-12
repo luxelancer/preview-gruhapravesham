@@ -1,0 +1,141 @@
+{
+  "event": {
+    "date": "2026-12-24",
+    "calendarEndsAt": "14:00",
+    "siteUrl": "",
+    "publicUrl": "https://yagna-manasa-housewarming-invitation.luxelancer.com/"
+  },
+  "hosts": {
+    "en": "Yagna & Manasa",
+    "te": "యజ్ఞ – మానస"
+  },
+  "home": {
+    "en": "Maya Nilayam",
+    "te": "మాయా నిలయం"
+  },
+  "city": {
+    "en": "Visakhapatnam",
+    "te": "విశాఖపట్నం"
+  },
+  "venue": {
+    "address": {
+      "en": "Flat No. 5011, Al Raheem Square, Sector 4, Burma Colony, Near Masjid Junction, Murali Nagar, Visakhapatnam 530007",
+      "te": "ఫ్లాట్ నం. 5011, అల్ రహీమ్ స్క్వేర్, సెక్టార్ 4, బర్మా కాలనీ, మసీదు జంక్షన్ దగ్గర, మురళీ నగర్, విశాఖపట్నం 530007"
+    },
+    "mapsUrl": "https://maps.app.goo.gl/TgMaNm4RLtqPMRBf6?g_st=aw",
+    "sample": false
+  },
+  "hero": {
+    "prayer": "ఓం శ్రీ గణేశాయ నమః",
+    "introEn": "We cordially invite you to the",
+    "titleEn": "Gruhapravesham",
+    "titleTe": "గృహప్రవేశ ఆహ్వానం",
+    "connectorEn": "of our new home",
+    "messageTe": "మా నూతన గృహప్రవేశానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము."
+  },
+  "schedule": {
+    "subtitle": {
+      "en": "Our housewarming schedule",
+      "te": "గృహప్రవేశ వేడుకల కార్యక్రమం"
+    }
+  },
+  "ceremonies": {
+    "housewarming": {
+      "time": "03:24",
+      "title": {
+        "en": "Gruhapravesham",
+        "te": "గృహప్రవేశం"
+      },
+      "description": {
+        "en": "Ceremonial home entry",
+        "te": "శుభ ముహూర్తం"
+      }
+    },
+    "pooja": {
+      "time": "06:00",
+      "title": {
+        "en": "Satyanarayana Swamy Pooja",
+        "te": "శ్రీ సత్యనారాయణ స్వామి పూజ"
+      },
+      "description": {
+        "en": "Prayer and blessings",
+        "te": "పూజ, దైవాశీస్సులు"
+      },
+      "prayer": "ఓం శ్రీ సత్యనారాయణాయ నమః"
+    },
+    "lunch": {
+      "time": "12:00",
+      "title": {
+        "en": "Lunch",
+        "te": "భోజనం"
+      },
+      "description": {
+        "en": "A meal together",
+        "te": "ఆత్మీయ విందు"
+      }
+    }
+  },
+  "countdown": {
+    "started": {
+      "title": {
+        "en": "The Gruhapravesham Has Begun",
+        "te": "గృహప్రవేశ వేడుక ప్రారంభమైంది"
+      },
+      "message": {
+        "en": "Thank you for sharing this special day with us.",
+        "te": "మా ఈ ప్రత్యేక రోజున మాతో ఉన్నందుకు ధన్యవాదాలు."
+      }
+    },
+    "complete": {
+      "title": {
+        "en": "Thank You for Celebrating With Us",
+        "te": "మీ అందరికీ హృదయపూర్వక ధన్యవాదాలు"
+      },
+      "message": {
+        "en": "Our Gruhapravesham has concluded. We’re grateful for your blessings as we begin life in our new home.",
+        "te": "మా గృహప్రవేశ వేడుక ముగిసింది. మా కొత్త ఇంటికి మీ ఆశీస్సులు అందించినందుకు కృతజ్ఞతలు."
+      }
+    },
+    "title": {
+      "en": "Until the Gruhapravesham",
+      "te": "శుభ ముహూర్తానికి ఇంకా"
+    }
+  },
+  "footer": {
+    "families": {
+      "kamireddy": {
+        "father": {
+          "en": "Sri Kamireddy Venkata Rao",
+          "te": "శ్రీ కామిరెడ్డి వెంకటరావు"
+        },
+        "mother": {
+          "en": "Smt. Kamireddy Venkatalakshmi",
+          "te": "శ్రీమతి కామిరెడ్డి వెంకటలక్ష్మి"
+        }
+      },
+      "challa": {
+        "father": {
+          "en": "Sri Challa Ramesh",
+          "te": "శ్రీ చల్లా రమేష్"
+        },
+        "mother": {
+          "en": "Smt. Challa Venkata Lakshmi",
+          "te": "శ్రీమతి చల్లా వెంకట లక్ష్మి"
+        }
+      }
+    },
+    "blessing": {
+      "en": "With the blessings of",
+      "te": "వీరి ఆశీస్సులతో"
+    },
+    "message": {
+      "en": "We look forward to welcoming you.",
+      "te": "మీ రాక కోసం ఆత్మీయంగా ఎదురుచూస్తున్నాము."
+    }
+  },
+  "share": {
+    "image": "art/maya-nilayam-wide.jpg",
+    "imageAlt": "పూలతో అలంకరించిన గుమ్మం, వెలిగించిన దీపం, రంగుల ముగ్గు",
+    "open": "ఆహ్వానం తెరవండి."
+  }
+}

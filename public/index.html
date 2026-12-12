@@ -6,20 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#263527">
-<meta name="description" content="గురువారం, 24 డిసెంబర్ 2026 · మాయా నిలయం, విశాఖపట్నం. ఆహ్వానం తెరవండి.">
+<meta name="description" content="{{rendered.previewDescription}}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="te_IN">
-<meta property="og:title" content="యజ్ఞ – మానస · గృహప్రవేశ ఆహ్వానం">
-<meta property="og:description" content="గురువారం, 24 డిసెంబర్ 2026 · మాయా నిలయం, విశాఖపట్నం. ఆహ్వానం తెరవండి.">
-<meta property="og:url" content="https://yagna-manasa-housewarming-invitation.luxelancer.com/">
-<meta property="og:image" content="https://yagna-manasa-housewarming-invitation.luxelancer.com/art/maya-nilayam-wide.jpg">
-<meta property="og:image:secure_url" content="https://yagna-manasa-housewarming-invitation.luxelancer.com/art/maya-nilayam-wide.jpg">
+<meta property="og:title" content="{{rendered.title.te}}">
+<meta property="og:description" content="{{rendered.previewDescription}}">
+<meta property="og:url" content="{{rendered.previewUrl}}">
+<meta property="og:image" content="{{rendered.previewImage}}">
+<meta property="og:image:secure_url" content="{{rendered.previewImage}}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="పూలతో అలంకరించిన గుమ్మం, వెలిగించిన దీపం, రంగుల ముగ్గు">
+<meta property="og:image:alt" content="{{share.imageAlt}}">
 <meta name="twitter:card" content="summary_large_image">
-<title data-en="Yagna &amp; Manasa · Gruhapravesham">యజ్ఞ – మానస · గృహప్రవేశ ఆహ్వానం</title>
+<title data-en="{{rendered.title.en}}">{{rendered.title.te}}</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
  html:not(.at-entrance) #entrance{display:none}
@@ -160,16 +160,16 @@
   <div class="invitation-paper">
    <div class="welcome-copy">
     <svg class="lotus lotus-outline" viewBox="0 0 72 44" aria-hidden="true"><use href="#lotus-center"/><use href="#lotus-inner"/><use href="#lotus-outer"/></svg>
-    <p class="invocation invocation--hero" lang="te"><span class="invocation-bars" aria-hidden="true">||</span><span>ఓం శ్రీ గణేశాయ నమః</span><span class="invocation-bars" aria-hidden="true">||</span></p>
-    <p class="hero-intro-en" lang="en">We cordially invite you to the</p>
+    <p class="invocation invocation--hero" lang="te"><span class="invocation-bars" aria-hidden="true">||</span><span>{{hero.prayer}}</span><span class="invocation-bars" aria-hidden="true">||</span></p>
+    <p class="hero-intro-en" lang="en">{{hero.introEn}}</p>
     <h1 id="heading" tabindex="-1">
-     <span class="hero-title-en" lang="en">Gruhapravesham</span>
-     <span class="hero-title-te" lang="te">గృహప్రవేశ ఆహ్వానం</span>
+     <span class="hero-title-en" lang="en">{{hero.titleEn}}</span>
+     <span class="hero-title-te" lang="te">{{hero.titleTe}}</span>
     </h1>
-    <p class="hero-connector-en" lang="en">of our new home</p>
-    <h2 class="hero-home-name"><span data-en="Maya Nilayam">మాయా నిలయం</span></h2>
-    <p class="welcome-line" lang="te">మా నూతన గృహప్రవేశానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.</p>
-    <p class="date"><time data-event="hero-date" datetime="2026-12-24"><span data-en="Thursday">గురువారం</span> <span data-en="24 December 2026">24 డిసెంబర్, 2026</span></time></p>
+    <p class="hero-connector-en" lang="en">{{hero.connectorEn}}</p>
+    <h2 class="hero-home-name"><span data-en="{{home.en}}">{{home.te}}</span></h2>
+    <p class="welcome-line" lang="te">{{hero.messageTe}}</p>
+    <p class="date"><time data-event="hero-date" datetime="{{event.date}}"><span data-en="{{rendered.weekday.en}}">{{rendered.weekday.te}}</span> <span data-en="{{rendered.date.en}}">{{rendered.date.te}}</span></time></p>
 
    </div>
   </div>
@@ -195,9 +195,9 @@
   </div>
   <div class="schedule-intro">
    <h2 id="schedule-title" tabindex="-1" data-en="Event Timeline">కార్యక్రమ వివరాలు</h2>
-   <p class="label" data-en="Our housewarming schedule">గృహప్రవేశ వేడుకల కార్యక్రమం</p>
+   <p class="label" data-en="{{schedule.subtitle.en}}">{{schedule.subtitle.te}}</p>
    <div class="timeline-divider lotus-reveal" aria-hidden="true"><svg class="lotus-outline" viewBox="0 0 72 44"><use href="#lotus-center"/><use href="#lotus-inner"/><use href="#lotus-outer"/></svg></div>
-   <p class="section-date"><time data-event="date" datetime="2026-12-24" data-en="Thursday, 24 December 2026">24, డిసెంబర్ 2026, గురువారం</time></p>
+   <p class="section-date"><time data-event="date" datetime="{{event.date}}" data-en="{{rendered.longDate.en}}">{{rendered.longDate.te}}</time></p>
   </div>
   <div class="timeline-sequence">
   <ol class="events timeline-events" role="list">
@@ -205,9 +205,9 @@
     <span class="timeline-medallion" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#timeline-home"/></svg></span>
     <svg class="timeline-plate" viewBox="0 0 240 264" preserveAspectRatio="none" aria-hidden="true"><use href="#timeline-card"/><use href="#timeline-card"/></svg>
     <div class="timeline-copy">
-     <time data-event="housewarming" datetime="2026-12-24T03:24:00+05:30" data-en="3:24 AM">తెల్లవారుజామున 3:24 గంటలకు</time>
-     <h3 data-en="Gruhapravesham">గృహప్రవేశం</h3>
-     <p data-en="Ceremonial home entry">శుభ ముహూర్తం</p>
+     <time data-event="housewarming" datetime="{{rendered.times.housewarming.iso}}" data-en="{{rendered.times.housewarming.en}}">{{rendered.times.housewarming.te}}</time>
+     <h3 data-en="{{ceremonies.housewarming.title.en}}">{{ceremonies.housewarming.title.te}}</h3>
+     <p data-en="{{ceremonies.housewarming.description.en}}">{{ceremonies.housewarming.description.te}}</p>
      <figure class="timeline-event-art timeline-home-art">
       <img src="art/timeline-home-420.webp"
            srcset="art/timeline-home-420.webp 420w, art/timeline-home-760.webp 760w"
@@ -223,9 +223,9 @@
     <span class="timeline-medallion" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#timeline-kalash"/></svg></span>
     <span class="timeline-plate" aria-hidden="true"></span>
     <div class="timeline-copy">
-     <time data-event="pooja" datetime="2026-12-24T06:00:00+05:30" data-en="6:00 AM">ఉదయం 6:00 గంటలకు</time>
-     <h3 data-en="Satyanarayana Swamy Pooja">శ్రీ సత్యనారాయణ స్వామి పూజ</h3>
-     <p data-en="Prayer and blessings">పూజ, దైవాశీస్సులు</p>
+     <time data-event="pooja" datetime="{{rendered.times.pooja.iso}}" data-en="{{rendered.times.pooja.en}}">{{rendered.times.pooja.te}}</time>
+     <h3 data-en="{{ceremonies.pooja.title.en}}">{{ceremonies.pooja.title.te}}</h3>
+     <p data-en="{{ceremonies.pooja.description.en}}">{{ceremonies.pooja.description.te}}</p>
      <figure class="pooja-portrait">
       <img src="art/sri-satyanarayana-full-480.webp"
            srcset="art/sri-satyanarayana-full-480.webp 480w, art/sri-satyanarayana-full-900.webp 900w"
@@ -233,16 +233,16 @@
            width="480" height="480" loading="lazy" decoding="async"
            alt="బంగారు తోరణం కింద పద్మపీఠంపై నిలిచిన శ్రీ సత్యనారాయణ స్వామి పూర్తి చిత్రం." data-en-alt="Full-length painting of Sri Satyanarayana Swamy on a lotus pedestal beneath a golden arch.">
      </figure>
-     <p class="invocation invocation--pooja" lang="te">ఓం శ్రీ సత్యనారాయణాయ నమః</p>
+     <p class="invocation invocation--pooja" lang="te">{{ceremonies.pooja.prayer}}</p>
     </div>
    </li>
    <li class="timeline-event">
     <span class="timeline-medallion" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#timeline-meal"/></svg></span>
     <svg class="timeline-plate" viewBox="0 0 240 264" preserveAspectRatio="none" aria-hidden="true"><use href="#timeline-card"/><use href="#timeline-card"/></svg>
     <div class="timeline-copy">
-     <time data-event="lunch" datetime="2026-12-24T12:00:00+05:30" data-en="12:00 PM">మధ్యాహ్నం 12:00 గంటలకు</time>
-     <h3 data-en="Lunch">భోజనం</h3>
-     <p data-en="A meal together">ఆత్మీయ విందు</p>
+     <time data-event="lunch" datetime="{{rendered.times.lunch.iso}}" data-en="{{rendered.times.lunch.en}}">{{rendered.times.lunch.te}}</time>
+     <h3 data-en="{{ceremonies.lunch.title.en}}">{{ceremonies.lunch.title.te}}</h3>
+     <p data-en="{{ceremonies.lunch.description.en}}">{{ceremonies.lunch.description.te}}</p>
      <figure class="timeline-event-art timeline-lunch-art">
       <div class="timeline-lunch-scene">
        <img src="art/timeline-lunch-420.webp"
@@ -257,14 +257,14 @@
     </div>
    </li>
   </ol>
-  <a class="muhurtham-calendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Yagna+%26+Manasa%27s+Gruhapravesham&amp;dates=20261223T215400Z%2F20261224T083000Z&amp;stz=Asia%2FKolkata&amp;etz=Asia%2FKolkata&amp;details=Schedule+%28India+Standard+Time%29%0A3%3A24+AM+%E2%80%94+Gruhapravesham%0A6%3A00+AM+%E2%80%94+Satyanarayana+Swamy+Pooja%0A12%3A00+PM+%E2%80%94+Lunch%0ADirections%0Ahttps%3A%2F%2Fmaps.app.goo.gl%2FTgMaNm4RLtqPMRBf6%3Fg_st%3Daw&amp;location=Flat+No.+5011%2C+Al+Raheem+Square%2C+Sector+4%2C+Burma+Colony%2C+Near+Masjid+Junction%2C+Murali+Nagar%2C+Visakhapatnam+530007" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M7.8 3v4M16.2 3v4M3.5 9.5h17m-12 5.5 2.1 2.1 4.7-4.8"/></svg><span data-en="Save the Date">తేదీని క్యాలెండర్‌లో చేర్చుకోండి</span></a>
+  <a class="muhurtham-calendar" href="{{rendered.calendarUrl}}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M7.8 3v4M16.2 3v4M3.5 9.5h17m-12 5.5 2.1 2.1 4.7-4.8"/></svg><span data-en="Save the Date">తేదీని క్యాలెండర్‌లో చేర్చుకోండి</span></a>
   </div>
  </section>
- <section class="countdown" aria-labelledby="count-title" id="count" data-event-end="2026-12-24T14:00:00+05:30" hidden>
+ <section class="countdown" aria-labelledby="count-title" id="count" data-event-end="{{rendered.end}}" hidden>
   <h2 id="count-title">
-   <span data-count-state="counting" data-en="Until the Gruhapravesham">శుభ ముహూర్తానికి ఇంకా</span>
-   <span data-count-state="started" data-en="The Gruhapravesham Has Begun" hidden>గృహప్రవేశ వేడుక ప్రారంభమైంది</span>
-   <span data-count-state="complete" data-en="Thank You for Celebrating With Us" hidden>మీ అందరికీ హృదయపూర్వక ధన్యవాదాలు</span>
+   <span data-count-state="counting" data-en="{{countdown.title.en}}">{{countdown.title.te}}</span>
+   <span data-count-state="started" data-en="{{countdown.started.title.en}}" hidden>{{countdown.started.title.te}}</span>
+   <span data-count-state="complete" data-en="{{countdown.complete.title.en}}" hidden>{{countdown.complete.title.te}}</span>
   </h2>
   <div class="muhurtham-plaque">
    <svg class="muhurtham-frame" viewBox="0 0 610 196" preserveAspectRatio="none" aria-hidden="true">
@@ -297,12 +297,12 @@
    <div class="clock-unit"><svg class="muhurtham-dial" viewBox="0 0 108 108" aria-hidden="true"><use href="#clock-dial"/><g class="dial-bead"><circle cx="54" cy="8.5" r="3.3" fill="#ffd05e"/><circle cx="54" cy="8.5" r="1.4" fill="#fffce3"/></g></svg><span class="clock-value" id="secs" aria-hidden="true">00</span><span class="clock-label" aria-hidden="true" data-en="Seconds">సెకన్లు</span></div>
   </div>
    <div role="status" aria-atomic="true">
-    <p class="count-caption count-message" data-count-state="started" data-en="Thank you for sharing this special day with us." hidden>మా ఈ ప్రత్యేక రోజున మాతో ఉన్నందుకు ధన్యవాదాలు.</p>
-    <p class="count-caption count-message" data-count-state="complete" data-en="Our Gruhapravesham has concluded. We’re grateful for your blessings as we begin life in our new home." hidden>మా గృహప్రవేశ వేడుక ముగిసింది. మా కొత్త ఇంటికి మీ ఆశీస్సులు అందించినందుకు కృతజ్ఞతలు.</p>
+    <p class="count-caption count-message" data-count-state="started" data-en="{{countdown.started.message.en}}" hidden>{{countdown.started.message.te}}</p>
+    <p class="count-caption count-message" data-count-state="complete" data-en="{{countdown.complete.message.en}}" hidden>{{countdown.complete.message.te}}</p>
    </div>
    <div class="muhurtham-divider lotus-reveal" aria-hidden="true"><i></i><svg class="lotus-outline" viewBox="0 0 72 44"><use href="#lotus-center"/><use href="#lotus-inner"/><use href="#lotus-outer"/></svg><i></i></div>
   </div>
-  <p id="count-text" class="count-caption" data-count-state="counting" data-en="24 December · 3:24 AM IST">24 డిసెంబర్ · తెల్లవారుజామున 3:24</p>
+  <p id="count-text" class="count-caption" data-count-state="counting" data-en="{{rendered.countdownCaption.en}}">{{rendered.countdownCaption.te}}</p>
  </section>
  <section id="location" class="venue-location" aria-labelledby="venue-heading" hidden>
   <div class="venue-paper">
@@ -336,10 +336,10 @@
    </div>
    <div class="venue-details" data-venue-reveal>
     <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31C7 24 1 16 1 11a11 11 0 1 1 22 0c0 5-6 13-11 20Z" fill="currentColor"/><circle cx="12" cy="11" r="4.4" fill="#fff2d6"/></svg>
-    <div><h3 id="venue-place-name">మాయా నిలయం</h3><address id="venue-address"></address></div>
+    <div><h3 id="venue-place-name" data-en="{{rendered.venueName.en}}">{{rendered.venueName.te}}</h3><address id="venue-address" data-en="{{rendered.venueAddress.en}}">{{rendered.venueAddress.te}}</address></div>
    </div>
    <div class="venue-action" data-venue-reveal>
-    <a class="venue-maps-button" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 10c0 5-7.2 10.6-7.2 10.6S4.8 15 4.8 10a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.9" r="2.45"/></svg><span data-en="Open in Maps">మ్యాప్స్‌లో తెరవండి</span></a>
+    <a class="venue-maps-button" href="{{rendered.mapsUrl}}" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 10c0 5-7.2 10.6-7.2 10.6S4.8 15 4.8 10a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.9" r="2.45"/></svg><span data-en="Open in Maps">మ్యాప్స్‌లో తెరవండి</span></a>
     <button type="button" class="venue-maps-button" disabled hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 10c0 5-7.2 10.6-7.2 10.6S4.8 15 4.8 10a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.9" r="2.45"/></svg><span data-en="Open in Maps">మ్యాప్స్‌లో తెరవండి</span></button>
     <p class="venue-pending" data-en="Design preview only. The Maps pin isn’t confirmed yet." hidden>ముందస్తు వీక్షణ మాత్రమే · మ్యాప్స్ పిన్ ఇంకా నిర్ధారించబడలేదు.</p>
    </div>
@@ -368,15 +368,15 @@
    <div class="footer-silk">
     <div class="footer-copy">
       <section class="card-families" aria-labelledby="bless-heading">
-       <h2 id="bless-heading" data-en="With the blessings of">వీరి ఆశీస్సులతో</h2>
-       <p><span data-en="Sri Kamireddy Venkata Rao">శ్రీ కామిరెడ్డి వెంకటరావు</span><br><span data-en="Smt. Kamireddy Venkatalakshmi">శ్రీమతి కామిరెడ్డి వెంకటలక్ష్మి</span></p>
-       <p><span data-en="Sri Challa Ramesh">శ్రీ చల్లా రమేష్</span><br><span data-en="Smt. Challa Venkata Lakshmi">శ్రీమతి చల్లా వెంకట లక్ష్మి</span></p>
+       <h2 id="bless-heading" data-en="{{footer.blessing.en}}">{{footer.blessing.te}}</h2>
+       <p><span data-en="{{footer.families.kamireddy.father.en}}">{{footer.families.kamireddy.father.te}}</span><br><span data-en="{{footer.families.kamireddy.mother.en}}">{{footer.families.kamireddy.mother.te}}</span></p>
+       <p><span data-en="{{footer.families.challa.father.en}}">{{footer.families.challa.father.te}}</span><br><span data-en="{{footer.families.challa.mother.en}}">{{footer.families.challa.mother.te}}</span></p>
       </section>
-     <p class="footer-note" data-en="We look forward to welcoming you.">మీ రాక కోసం ఆత్మీయంగా ఎదురుచూస్తున్నాము.</p>
+     <p class="footer-note" data-en="{{footer.message.en}}">{{footer.message.te}}</p>
     </div>
     <div class="footer-signature">
     <svg class="footer-flourish" viewBox="0 0 64 23" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M9 17C2 21-1 12 6 9C14 5 32 17 45 17C60 17 66 7 56 3C49 0 46 8 51 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <p class="sign"><span class="signature-name" data-en="Yagna &amp; Manasa">యజ్ఞ – మానస</span><span class="signature-baseline" aria-hidden="true"></span><svg class="signature-ink" aria-hidden="true" focusable="false"><text/></svg></p>
+    <p class="sign"><span class="signature-name" data-en="{{hosts.en}}">{{hosts.te}}</span><span class="signature-baseline" aria-hidden="true"></span><svg class="signature-ink" aria-hidden="true" focusable="false"><text/></svg></p>
     <svg class="footer-flourish footer-flourish--mirror" viewBox="0 0 64 23" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M9 17C2 21-1 12 6 9C14 5 32 17 45 17C60 17 66 7 56 3C49 0 46 8 51 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </div>
    </div>

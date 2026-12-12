@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
 import {mkdir,cp,readFile,readdir,rename,writeFile,rm} from 'node:fs/promises';
-import { renderEventPage } from './render-event.mjs';
-let page = renderEventPage(await readFile('public/index.html', 'utf8'));
+import { loadInvitationData, renderEventPage } from './render-event.mjs';
+const data = await loadInvitationData();
+let page = await readFile('public/index.html', 'utf8');
 await rm('dist',{recursive:true,force:true});
 for (const dir of ['dist/server','dist/.openai']) await mkdir(dir,{recursive:true});
 await cp('public','dist/client',{recursive:true});
@@ -36,11 +37,9 @@ await mkdir(client + modulePath);
 await Promise.all(modules.map(file => rename(client + file, client + modulePath + '/' + file)));
 page = page.replace(/(<script src=")([\w-]+\.js)(" type="module"><\/script>)/g,
   (_, prefix, file, suffix) => prefix + modulePath + '/' + file + suffix);
-await writeFile(client + 'index.html', page);
+await writeFile(client + 'index.html', renderEventPage(page, data));
 // Keep a fresh, directly shareable URL for apps that cached the home page's preview.
-const sharePage = page.replace(/(<meta property="og:url" content=")([^"]+)/,
-  (_, prefix, url) => prefix + new URL('invite.html', url).href);
-await writeFile(client + 'invite.html', sharePage);
+await writeFile(client + 'invite.html', renderEventPage(page, data, { share:true }));
 await cp('worker/index.js','dist/server/index.js');
 await cp('.openai/hosting.json','dist/.openai/hosting.json');
 await writeFile('dist/server/wrangler.json',JSON.stringify({

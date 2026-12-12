@@ -13,8 +13,8 @@ Run `npm test` for the routing checks.
 
 ## Configuration and hosting
 
-Edit `event-config.js` for ceremony times and the calendar end time. Set `siteUrl` there when the public invitation URL is confirmed. Edit `public/location-config.js` for the venue address and Google Maps link. The preview and build refresh the bilingual HTML and prefilled Google Calendar link from these settings.
+Edit [data.json](data.json) for the invitation copy, host and family names, ceremony schedule, venue, Maps pin, and share artwork. Times use 24-hour India Standard Time. Refresh the local preview after editing. The build renders the bilingual HTML, countdown, share metadata, and prefilled Google Calendar link from the same file.
 
 Run `npm run build` and publish `dist/client/` to a static host. The build also includes a Cloudflare Worker entry point at `dist/server/index.js` for hosting with the `ASSETS` binding. The included audio is the track supplied for this invitation. Confirm usage rights before republishing it elsewhere.
 
-Set `SITE_URL` in the build environment to override `siteUrl` in the prefilled calendar details and link preview. The preview defaults to the live Hostinger invitation address.
+Set `event.publicUrl` in `data.json` to the canonical share domain. Set `event.siteUrl` to also include an invitation link in Google Calendar. The `SITE_URL` environment variable overrides both URLs when set.
